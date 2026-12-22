@@ -1,0 +1,56 @@
+{
+  "name": "lowmoq",
+  "description": "Verified catalog of US small-batch and low-MOQ manufacturers.",
+  "license": "MIT",
+  "private": true,
+  "homepage": "https://lowmoq.org",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/giuseppecrj/lowmoq.git"
+  },
+  "bugs": {
+    "url": "https://github.com/giuseppecrj/lowmoq/issues"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build && node scripts/migrate.mjs",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint . --max-warnings 0",
+    "test": "tsx --import ./tests/cf-register.mjs --test tests/*.test.ts",
+    "validate": "tsx scripts/validate-shops.ts && tsx scripts/validate-notes.ts",
+    "verify": "node scripts/verify.mjs",
+    "dev:vinext": "vite dev --port 3001",
+    "build:cf": "vite build",
+    "build:vinext": "vite build",
+    "start:vinext": "wrangler dev --config dist/server/wrangler.json",
+    "deploy:vinext": "vinext-cloudflare deploy --config dist/server/wrangler.json"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.6.3",
+    "@vinext/cloudflare": "^1.5.1",
+    "next": "^16.5.3",
+    "pg": "^8.23.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-server-dom-webpack": "^19.3.1",
+    "vinext": "^1.4.9",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "^1.72.3",
+    "@types/node": "^22.19.3",
+    "@types/pg": "^8.15.6",
+    "@types/react": "^19.2.7",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.3.1",
+    "@vitejs/plugin-rsc": "^0.5.41",
+    "eslint": "^9.39.2",
+    "eslint-config-next": "^16.5.3",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.4",
+    "wrangler": "^4.176.0"
+  },
+  "type": "module"
+}

@@ -1,0 +1,352 @@
+import { z } from "zod";
+
+const linkSchema = z
+  .object({
+    href: z.string().regex(/^\/(?:[a-z0-9][a-z0-9/-]*)?$/),
+    label: z.string().min(2).max(80),
+  })
+  .strict();
+
+const sourceSchema = z
+  .object({
+    href: z.string().url(),
+    label: z.string().min(2).max(120),
+  })
+  .strict();
+
+const fieldNoteSchema = z
+  .object({
+    slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
+    title: z.string().min(12).max(140),
+    dek: z.string().min(40).max(320),
+    published: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+    sourceHref: z.string().url().optional(),
+    sourceLabel: z.string().min(2).max(120).optional(),
+    sources: z.array(sourceSchema).max(4).optional(),
+    links: z.array(linkSchema).min(1),
+    sections: z
+      .array(
+        z
+          .object({
+            heading: z.string().min(2).max(80),
+            paragraphs: z.array(z.string().min(40)).min(1),
+          })
+          .strict(),
+      )
+      .min(2),
+  })
+  .strict()
+  .superRefine((note, ctx) => {
+    const blob = JSON.stringify(note);
+    if (blob.includes("@")) {
+      ctx.addIssue({ code: "custom", message: `${note.slug} contains an email` });
+    }
+  });
+
+export type FieldNote = z.infer<typeof fieldNoteSchema>;
+
+export const fieldNotes = [
+  {
+    slug: "starship-stainless",
+    title: "Why Starship switched from carbon fiber to 300-series stainless steel",
+    dek: "Revision frequency comes first. A vehicle that still changes shape favors plate you can cut and weld over a laminate you have to lay up and cure.",
+    published: "2026-12-18",
+    sourceHref: "https://x.com/elonmusk/status/2133993902692548961",
+    sourceLabel: "Elon Musk on the stainless switch",
+    links: [
+      { href: "/process/sheet-metal", label: "Sheet metal" },
+      { href: "/process/cnc-machining", label: "CNC machining" },
+    ],
+    sections: [
+      {
+        heading: "Revision rate comes first",
+        paragraphs: [
+          "The useful question is how often the geometry will change before the next flight article. Carbon fiber structure is a layup. Cloth goes into a mold, resin wets it out, and a cure cycle locks the shape. A mistake is a scarf repair or scrap. Stainless structure is plate: cut, form, weld. A bad weld can be ground out and run again on the same stand, which matters while the vehicle outline is still moving.",
+          "300-series stainless is a commodity sheet product. The labor sits in cutting, forming, and welding, which are ordinary shop operations. Composite labor sits in the ply book, the bag, and the oven. For a prototype that will be cut apart next month, the weldable plate is the process that matches the revision rate.",
+        ],
+      },
+      {
+        heading: "Cold propellant and the hot side",
+        paragraphs: [
+          "Liquid oxygen and liquid methane are cryogenic. 300-series stainless gains strength as it gets cold and stays tough enough to weld into a tank. A carbon-fiber and epoxy laminate is limited by the resin: the matrix is what turns brittle in the cold and what gives up first when the windward skin gets hot.",
+          "Steel can run hotter before the skin itself is the thermal limit, so the heat-shield stack can be argued down. That is not a claim that a steel ship needs no protection. It is the trade between a resin that sets the temperature window and a metal that moves that window. Public materials notes from NASA and the switch post linked above are the sources used here. No thickness, alloy temper, or shop quote is invented on this page.",
+        ],
+      },
+      {
+        heading: "What transfers to a short run",
+        paragraphs: [
+          "The lesson is not that every enclosure should be stainless. It is that the process has to match how often the geometry will change and what temperature the part actually sees. Sheet cutting, forming, and welding are the catalog path for a metal shell that is still being revised. Machined fixtures, weld fixtures, and the parts that must be round or flat to a number are the CNC half.",
+          "Ask the shop which of those they will do in-house. A sheet house that outsources machining, and a machine shop that outsources the brake, will quote different lead times for the same weldment.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "small-batch-plastics",
+    title: "Small-batch plastics: 3D printing vs. urethane casting vs. bridge tooling",
+    dek: "There is no universal piece count where one process wins. Break-even is tooling cost divided by the difference in unit cost, using the quantity you will actually ship.",
+    published: "2026-12-18",
+    links: [
+      { href: "/moq/1-10", label: "MOQ 1–10" },
+      { href: "/moq/11-50", label: "MOQ 11–50" },
+      { href: "/moq/50-plus", label: "MOQ 50+" },
+      { href: "/process/3d-printing", label: "3D printing" },
+      { href: "/process/urethane-casting", label: "Urethane casting" },
+      { href: "/process/injection-molding", label: "Injection molding" },
+    ],
+    sections: [
+      {
+        heading: "One to ten",
+        paragraphs: [
+          "In the 1–10 band the geometry is usually still moving. A printed part, or one cast pulled from a printed pattern, spends the money on the piece. There is no steel tool to amortize and no reason to freeze a parting line. Printing wins when you need the shape this week and the material can be a print resin. It loses when the buyer needs the production plastic, a cosmetic surface, or several copies that match.",
+        ],
+      },
+      {
+        heading: "Eleven to fifty",
+        paragraphs: [
+          "In the 11–50 band, ask for a silicone-tool quote and a per-piece cast quote beside the printed piece price. Urethane and silicone casting exist so a short run can use a resin that is closer to the product, with a tool you can cut again when the CAD moves. Break-even quantity is the tool cost divided by the difference in unit cost, assuming comparable scope and no other fixed cost. A $600 tool, a $45 printed part, and a $15 cast part break even at 20 units: $600 / ($45 − $15) = 20. Do not borrow someone else's crossover quantity. The shops in this index publish different floors, and an unpublished floor is not a price.",
+        ],
+      },
+      {
+        heading: "Fifty and up",
+        paragraphs: [
+          "Past 50 pieces, a silicone tool may wear out before the run is done, and the cast piece price often stays high because each part is still poured. That is when an aluminum or other soft-metal bridge tool belongs in the comparison: tool charge divided by the follow-on quantity, against another round of casts or prints. Injection houses in the catalog will say whether they will cut that tool for a short run or only for production. Get the number in writing. The band is a filter, not a law.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "forty-eight-hour-rfq",
+    title: "What to send a machine shop for a faster quote",
+    dek: "A small-batch quote stalls on missing geometry, a tolerance on every surface, and a ship date that says ASAP. Send the package a programmer can start from.",
+    published: "2026-12-18",
+    links: [
+      { href: "/", label: "Directory RFQ builder" },
+      { href: "/process/cnc-machining", label: "CNC machining" },
+    ],
+    sections: [
+      {
+        heading: "Geometry",
+        paragraphs: [
+          "Send one STEP model and one unit system, inch or millimeter, and say which one governs. Add a 2D drawing that calls out only the tolerances that matter: a bore, a mating face, a true position. A title block full of a general tolerance on every edge forces the shop to assume the tight number everywhere, and the quote either inflates or waits for a question.",
+        ],
+      },
+      {
+        heading: "Quantity, material, date",
+        paragraphs: [
+          "State the quantity you will buy now and the follow-on band you might buy next. A one-off and a possible run of fifty are different fixtures. Name the alloy or resin and the finish, including as-machined if that is acceptable. Give a calendar ship date. ASAP is not a date a scheduler can promise against, and it is the line that pushes a small shop's quote to the bottom of the pile.",
+          "Copy the checklist below into the shop form, or build the same request from the directory. A house that already publishes a one-piece minimum and a lead in days can answer this list without a meeting. If they cannot, the listing is the wrong process, not a slow inbox. The 48-hour figure is a target for a complete package, not a promise that every shop will reply on that clock.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "us-cnc-backlog-margin",
+    title: "US CNC backlog is up while shops absorb cost increases",
+    dek: "November machining backlog hit the high for the year while employment slipped. A busy shop that is also eating cost increases is a poor place to squeeze a rush quote.",
+    published: "2026-12-21",
+    sources: [
+      { href: "https://x.com/BuyTheNumbers_/status/2134623189749596261", label: "Buy the Numbers on November machining backlog" },
+      { href: "https://x.com/BuyTheNumbers_/status/2134976901210943684", label: "Buy the Numbers on Fed price and cost surveys" },
+    ],
+    links: [
+      { href: "/process/cnc-machining", label: "CNC machining" },
+      { href: "/compare/xometry-alternatives", label: "Xometry alternatives" },
+      { href: "/blog/forty-eight-hour-rfq", label: "What to send a machine shop" },
+    ],
+    sections: [
+      {
+        heading: "Backlog up, employment down",
+        paragraphs: [
+          "The Gardner Business Index for precision machining put November backlog at 59.4, the strongest reading of the year. Employment in the same index fell 6.2 points to 52.6. New orders and production stayed in expansion. The useful reading for a buyer is narrower: more work is sitting in the queue, and fewer shops are adding people to clear it.",
+          "Those index numbers are diffusion readings, not a promise that every job shop is late. They do say the labor constraint is real enough to show up in a national machining survey. A shop that is hiring, or that already publishes a day-count lead, is a different quote from a shop that is only saying it is busy.",
+        ],
+      },
+      {
+        heading: "Who is eating the cost increase",
+        paragraphs: [
+          "The Kansas City Fed's December Tenth District survey asked how plants had responded to customer price sensitivity over the past 12 months. 58 percent said they had absorbed a greater share of input-cost increases. That is a regional factory survey, not a CNC-only census, and it is the figure the cited post used.",
+          "The same post set that against the New York Fed. December Empire State prices received rose to 35.5, the highest reading since June 2022. One district is passing more of the increase through. Another is reporting that most plants ate more of it. A buyer should not assume every quote already includes this year's material and wage move.",
+        ],
+      },
+      {
+        heading: "What to send, and where",
+        paragraphs: [
+          "Lead times tighten first where the backlog is up and the bench is thin. Send one STEP file and a 2D drawing that marks only the tolerances that matter. A clean package is what lets a loaded programmer start without a week of questions.",
+          "If the first shops you know are in an overloaded metro, quote a second floor outside that cluster. The directory lists US CNC shops by published minimum and lead. Do not ask a shop that is already absorbing material and wage increases to also absorb an incomplete RFQ.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "instant-quote-tolerance-trap",
+    title: "The ±0.005\" instant-quote dropdown trap",
+    dek: "On an instant CNC portal, the tolerance dropdown can override a tighter number on the drawing. The PDF does not win unless the quote option says the shop will read it.",
+    published: "2026-12-21",
+    sourceHref: "https://www.reddit.com/r/Machinists/comments/1tkyjw5/amateur_designer_questions_about_xometry_and/",
+    sourceLabel: "Machinists thread quoting the Xometry tolerance dropdown",
+    links: [
+      { href: "/process/cnc-machining", label: "CNC machining" },
+      { href: "/shop/xometry", label: "Xometry" },
+      { href: "/compare/xometry-alternatives", label: "Xometry alternatives" },
+    ],
+    sections: [
+      {
+        heading: "The dropdown overrides the print",
+        paragraphs: [
+          "A designer asked how to get a few features held to half a thousandth on an Xometry quote. The thread quotes the portal's Precision Tolerance options. The ±0.010 inch and ±0.005 inch choices both say they override tighter tolerances on the drawing, except reamed holes under ø1 inch, which stay on the drawing.",
+          "That is the trap. Uploading a PDF with a tight bore does not change a quote that was priced to the dropdown. The ±0.010 inch option also limits inspection to Standard. If the quote was placed on either of those two lines, the tighter callout on the print is not the contract.",
+        ],
+      },
+      {
+        heading: "When the drawing is actually read",
+        paragraphs: [
+          "The third option is the one that sends the shop to the drawing: the part requires tolerances tighter than ±0.005 inch, and those critical features and their tolerances have to be marked on the drawing. Reamed holes under ø1 inch are still held to the drawing even on the looser options.",
+          "The same thread asks whether every unmarked surface then has to be fully toleranced. The quoted portal text does not say that. It says the critical features and their required tolerance have to be indicated. A general title-block tolerance is a different document from two marked bearing bores.",
+        ],
+      },
+      {
+        heading: "How to quote two tight bores",
+        paragraphs: [
+          "If only two bearing bores need ±0.0005 inch, do not request a blanket tight tolerance on the whole part, and do not assume the PDF overrides the dropdown. Select the option for tolerances tighter than ±0.005 inch, and call out only those two or three critical features on the print.",
+          "A direct machine shop that quotes from the drawing is the other path. Ask them to confirm the marked features in the quote. The directory's CNC list is the place to find those floors. The portal is still usable when the dropdown and the print say the same thing.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "5052-vs-6061-vs-7075-press-brake",
+    title: "5052-H32 vs. 6061-T6 vs. 7075-T6 on the press brake",
+    dek: "5052-H32 is the sheet that bends. 6061-T6 and 7075-T6 are stronger alloys that belong on a machined billet more often than on a tight formed enclosure.",
+    published: "2026-12-21",
+    sourceHref: "https://sendcutsend.com/blog/aluminum-alloy-comparison/",
+    sourceLabel: "SendCutSend aluminum alloy comparison",
+    links: [
+      { href: "/process/sheet-metal", label: "Sheet metal" },
+      { href: "/process/laser-cutting", label: "Laser cutting" },
+      { href: "/compare/sendcutsend-alternatives", label: "SendCutSend alternatives" },
+    ],
+    sections: [
+      {
+        heading: "What the three tempers actually are",
+        paragraphs: [
+          "SendCutSend's alloy note puts 5052-H32 at about 220 MPa tensile. The H32 temper is cold-worked, and the note says the sheet is ductile enough to bend without cracking. Weldability is listed as excellent, and 5052 is the grade they call out for saltwater corrosion resistance.",
+          "6061-T6 is about 310 MPa. T6 means the alloy was heat treated and artificially aged. 7075-T6 is about 572 MPa, the strongest of the three, and the same note gives it the lowest toughness of the three because of that strength and stiffness.",
+        ],
+      },
+      {
+        heading: "Bending and welding are not the same job",
+        paragraphs: [
+          "Formability follows the temper. 5052 has excellent formability for bending, shaping, or drawing. 6061 is described as good, with more effort than 5052. SendCutSend also says it does not currently bend 6061, because that alloy wants a larger inside bend radius and is tricky at larger die ratios. 7075-T6 was made for hardness, and they say it is almost never a good idea to bend it near a typical sheet-metal radius.",
+          "Welding splits the same way. 5052 welds well. 6061 can be welded, and the note says preheat and post-weld heat treatment may be needed for the best result. 7075 is generally not recommended for welding because it cracks.",
+        ],
+      },
+      {
+        heading: "Default the bent part to 5052-H32",
+        paragraphs: [
+          "For a bent enclosure or bracket, start with 5052-H32 unless the load case actually needs the stronger alloy. Keep 6061-T6 and 7075-T6 for machined billet parts, where the extra strength is used and nobody is asking the sheet to take a tight brake radius.",
+          "If a drawing already calls 6061 and a bend, ask the shop for the minimum inside radius before you freeze the flange length. A laser-and-bend portal and a local sheet shop can both cut the blank. The alloy choice is what decides whether that blank survives the brake.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "why-die-casters-add-silicon",
+    title: "Why you can't die-cast wrought aluminum scrap",
+    dek: "Molten 6061 chips are not a die-casting alloy. Thin cavities need silicon for fluidity, and a foundry should be able to say how it watches each shot.",
+    published: "2026-12-21",
+    sources: [
+      { href: "https://x.com/Tyler_Plummer/status/2134757568988012950", label: "Tyler Plummer on silicon, magnesium, and auto scrap" },
+      { href: "https://x.com/Tyler_Plummer/status/2134997843769426094", label: "Tyler Plummer on Visi-Trak process monitoring" },
+    ],
+    links: [
+      { href: "/process/casting", label: "Casting" },
+      { href: "/process/cnc-machining", label: "CNC machining" },
+    ],
+    sections: [
+      {
+        heading: "Silicon is what fills the cavity",
+        paragraphs: [
+          "A shop cutting 6061 asked what to do with hundreds of pounds of chips an hour. The reply from a die caster was direct: add magnesium and silicon. Without silicon, the melt does not have the fluidity to fill the mold. Wrought billet and machining scrap are not already that alloy.",
+          "The same reply said automotive scrap is different. It already carries what the melt needs, and the smelter's job is to add the silicon. That is a recycling path through a smelter, not a recipe for pouring chips from a machine shop into a die.",
+        ],
+      },
+      {
+        heading: "Watch the shot, not only the last part",
+        paragraphs: [
+          "A later post from the same caster named Visi-Trak and said a die-casting floor that is not monitoring the process is guessing. Shot monitoring is how a foundry sees plunger motion and fill while the run is happening, instead of finding porosity after the parts are already cast.",
+          "The catalog's casting rows are investment and prototype foundries, plus one shop that lists graphite die casting among several routes. None of those listings is a substitute for asking the quoting foundry which alloy it will pour and what shot record it keeps.",
+        ],
+      },
+      {
+        heading: "Change the alloy before you change the process",
+        paragraphs: [
+          "Moving a machined 6061 part to low-volume casting means switching to a cast alloy, such as A380 or A356, and redesigning walls, draft, and radii for that pour. Keeping the wrought alloy name on the casting drawing is how a quote comes back as a no.",
+          "Ask the foundry what shot monitoring it runs, and ask for that answer in the quote. A prototype casting can still be the right short-run path. It is a different metal and a different process record from the billet part you machined last month.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "mold-quote-tooling-lock-in",
+    title: "Tooling lock-in behind a $3.4k–$5.4k mold quote",
+    dek: "A low mold price can still leave the tool at one factory. At short-run quantities, the cost of moving that tool belongs next to the upfront quote.",
+    published: "2026-12-21",
+    sourceHref: "https://www.reddit.com/r/hwstartups/comments/1x3wy4e/what_do_molds_and_tooling_actually_cost_in_china/",
+    sourceLabel: "Hardware founder on Shenzhen mold quotes",
+    links: [
+      { href: "/process/injection-molding", label: "Injection molding" },
+      { href: "/process/silicone", label: "Silicone" },
+      { href: "/process/urethane-casting", label: "Urethane casting" },
+      { href: "/blog/small-batch-plastics", label: "Small-batch plastics" },
+    ],
+    sections: [
+      {
+        heading: "The quote, and the catch after it",
+        paragraphs: [
+          "A hardware founder posted real numbers for a small consumer electronics accessory: two custom injection molds plus one silicone gasket mold. Three Shenzhen factories quoted $3,400 to $5,400 total. That is a tooling price, not a piece price, and it is one project's quote, not a market average.",
+          "The catch in the same post is the one that does not show up in the total. The molds stay at the factory, and moving them is complicated. The shop you pick to cut the tool is, in practice, the shop you are tied to for the parts that tool produces.",
+        ],
+      },
+      {
+        heading: "Lock-in is a design cost",
+        paragraphs: [
+          "While the geometry is still moving, a tool that cannot leave the building makes the next revision a negotiation with one supplier. Freight, export paperwork, and a tool that was built to that factory's press are the usual reasons a move is messy and expensive. The founder's note does not price those steps. It does say the move is the problem.",
+          "A silicone gasket mold in the same quote has the same ownership question. Ask who holds the tool, whether you can take it, and what the factory charges to release it. If those answers are missing, the low number is only the first invoice.",
+        ],
+      },
+      {
+        heading: "Buy iteration before you marry a factory",
+        paragraphs: [
+          "At 10 to 500 units, weigh supplier lock-in beside the upfront mold price. US bridge tooling, or urethane casting from a silicone tool, often buys another design loop before you commit a production mold to one plant. The small-batch plastics note is the quantity math for that choice.",
+          "US injection and silicone shops in the directory publish their own floors and lead times. Get the tool-ownership line in writing from any factory, domestic or overseas. A cheap mold that cannot move is a different purchase from a mold you can carry to the next quote.",
+        ],
+      },
+    ],
+  },
+] satisfies FieldNote[];
+
+export function fieldNoteBySlug(slug: string): FieldNote | undefined {
+  return fieldNotes.find((note) => note.slug === slug);
+}
+
+export function noteSources(note: FieldNote): { href: string; label: string }[] {
+  if (note.sources?.length) return note.sources;
+  if (note.sourceHref) return [{ href: note.sourceHref, label: note.sourceLabel || note.sourceHref }];
+  return [];
+}
+
+export function validateFieldNotes(notes: readonly FieldNote[] = fieldNotes): string[] {
+  const parsed = z.array(fieldNoteSchema).safeParse(notes);
+  if (!parsed.success) {
+    return parsed.error.issues.map((issue) => `${issue.path.join(".") || "notes"}: ${issue.message}`);
+  }
+  const slugs = new Set<string>();
+  const errors: string[] = [];
+  for (const note of parsed.data) {
+    if (slugs.has(note.slug)) errors.push(`${note.slug}: duplicate slug`);
+    slugs.add(note.slug);
+  }
+  if (parsed.data.length < 8) errors.push("expected at least 8 field notes");
+  return errors;
+}

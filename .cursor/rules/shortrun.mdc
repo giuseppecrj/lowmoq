@@ -1,0 +1,10 @@
+---
+description: LOWMOQ invariants
+alwaysApply: true
+---
+
+Follow AGENTS.md. Hard rules:
+
+- Do not fabricate shops, reviews, customer counts, or a piece minimum the shop did not print. An unpublished floor is `moqBasis: "classified"`.
+- Run `npm run verify` and get a clean exit before committing.
+- Keep the spec-sheet palette: `#F5F4F0` `#D6D3CB` `#141413` `#62605B` `#E04F16`. No gradients, glass, or filler copy.

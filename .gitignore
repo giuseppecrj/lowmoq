@@ -1,0 +1,14 @@
+node_modules
+.next
+.pglite
+dist
+.wrangler
+.cloudflare
+.env
+.env.*
+!.env.example
+*.log
+tsconfig.tsbuildinfo
+.DS_Store
+.vinext/
+coverage/

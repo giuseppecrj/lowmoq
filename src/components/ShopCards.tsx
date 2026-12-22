@@ -1,0 +1,72 @@
+"use client";
+
+import Link from "next/link";
+import {
+  kindLabel,
+  leadBand,
+  orderedProcesses,
+  processMeta,
+  type Shop,
+} from "@/lib/catalog";
+import { ShortlistButton } from "./ShortlistButton";
+
+function processLine(shop: Shop): string {
+  const labels = orderedProcesses(shop.processes).map((id) => processMeta(id).label);
+  if (labels.length <= 2) return labels.join(" · ");
+  return `${labels.slice(0, 2).join(" · ")} +${labels.length - 2}`;
+}
+
+function leadLine(shop: Shop): string {
+  const text = shop.typicalLeadTime.trim();
+  if (leadBand(text) === "quoted" || /^quoted\b/i.test(text)) return "Ask for quote";
+  const first = text.split(/(?<=\.)\s+/)[0] ?? text;
+  return first.length > 52 ? `${first.slice(0, 50).trim()}…` : first;
+}
+
+function moqLine(shop: Shop): string {
+  if (shop.moqBasis === "classified") return "Not published";
+  return String(shop.minMoq);
+}
+
+export function ShopCards({ rows, claimedIds = [] }: { rows: Shop[]; claimedIds?: string[] }) {
+  return (
+    <ul className="phone-cards shop-index">
+      {rows.map((shop) => (
+        <li key={shop.id}>
+          <article className="phone-card shop-entry">
+            <Link href={`/shop/${shop.id}`} className="phone-card-hit shop-entry-hit">
+              <span className="shop-entry-meta">
+                <span className="shop-code">{shop.code}</span>
+                <span className="phone-place">
+                  {shop.city}, {shop.state}
+                </span>
+              </span>
+              <span className="phone-card-name shop-entry-name">
+                <span className="phone-card-title">{shop.name}</span>
+                {claimedIds.includes(shop.id) ? <span className="claimed-mark">Claimed</span> : null}
+              </span>
+              <span className="shop-entry-kind">{kindLabel(shop)}</span>
+              <dl className="shop-entry-specs">
+                <div>
+                  <dt>Process</dt>
+                  <dd>{processLine(shop)}</dd>
+                </div>
+                <div>
+                  <dt>Minimum</dt>
+                  <dd>{moqLine(shop)}</dd>
+                </div>
+                <div>
+                  <dt>Lead</dt>
+                  <dd>{leadLine(shop)}</dd>
+                </div>
+              </dl>
+            </Link>
+            <div className="phone-card-action shop-entry-action">
+              <ShortlistButton shopId={shop.id} quiet />
+            </div>
+          </article>
+        </li>
+      ))}
+    </ul>
+  );
+}

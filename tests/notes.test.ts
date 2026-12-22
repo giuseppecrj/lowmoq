@@ -1,0 +1,89 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { fieldNotes, validateFieldNotes } from "../src/data/field-notes";
+import { notesRedirectResponse, notesToBlogLocation } from "../src/lib/blog-redirect";
+import { articleJsonLd } from "../src/lib/jsonld";
+import nextConfig from "../next.config";
+
+test("field notes validate and link the catalog", () => {
+  assert.deepEqual(validateFieldNotes(), []);
+  const bySlug = new Map(fieldNotes.map((note) => [note.slug, note]));
+  assert.equal(bySlug.get("starship-stainless")?.sourceHref, "https://x.com/elonmusk/status/2133993902692548961");
+  assert.ok(bySlug.get("starship-stainless")?.links.some((link) => link.href === "/process/sheet-metal"));
+  assert.ok(bySlug.get("starship-stainless")?.links.some((link) => link.href === "/process/cnc-machining"));
+  assert.ok(bySlug.get("small-batch-plastics")?.links.some((link) => link.href === "/moq/1-10"));
+  assert.ok(bySlug.get("small-batch-plastics")?.links.some((link) => link.href === "/moq/11-50"));
+  assert.ok(bySlug.get("small-batch-plastics")?.links.some((link) => link.href === "/moq/50-plus"));
+  assert.equal(bySlug.get("forty-eight-hour-rfq")?.title, "What to send a machine shop for a faster quote");
+  assert.ok(bySlug.get("forty-eight-hour-rfq")?.links.some((link) => link.href === "/"));
+  assert.equal(fieldNotes.length, 8);
+  for (const slug of [
+    "us-cnc-backlog-margin",
+    "instant-quote-tolerance-trap",
+    "5052-vs-6061-vs-7075-press-brake",
+    "why-die-casters-add-silicon",
+    "mold-quote-tooling-lock-in",
+  ]) {
+    const note = bySlug.get(slug);
+    assert.ok(note, slug);
+    assert.equal(note.published, "2026-12-21");
+  }
+  assert.ok(bySlug.get("us-cnc-backlog-margin")?.links.some((link) => link.href === "/process/cnc-machining"));
+  assert.ok(bySlug.get("instant-quote-tolerance-trap")?.links.some((link) => link.href === "/process/cnc-machining"));
+  assert.ok(bySlug.get("5052-vs-6061-vs-7075-press-brake")?.links.some((link) => link.href === "/process/sheet-metal"));
+  assert.ok(bySlug.get("why-die-casters-add-silicon")?.links.some((link) => link.href === "/process/casting"));
+  assert.ok(bySlug.get("mold-quote-tooling-lock-in")?.links.some((link) => link.href === "/process/injection-molding"));
+  assert.ok(bySlug.get("mold-quote-tooling-lock-in")?.links.some((link) => link.href === "/process/silicone"));
+  assert.match(bySlug.get("us-cnc-backlog-margin")?.sections[0]?.paragraphs.join(" ") ?? "", /59\.4/);
+  assert.match(bySlug.get("instant-quote-tolerance-trap")?.sections[0]?.paragraphs.join(" ") ?? "", /reamed holes/);
+  assert.match(bySlug.get("5052-vs-6061-vs-7075-press-brake")?.sections[0]?.paragraphs.join(" ") ?? "", /220 MPa/);
+  assert.match(bySlug.get("mold-quote-tooling-lock-in")?.sections[0]?.paragraphs.join(" ") ?? "", /\$3,400/);
+  assert.match(bySlug.get("small-batch-plastics")?.sections[1]?.paragraphs.join(" ") ?? "", /\$600/);
+  assert.match(bySlug.get("small-batch-plastics")?.sections[1]?.paragraphs.join(" ") ?? "", /20 units/);
+  const article = articleJsonLd(fieldNotes[0]);
+  assert.equal(article["@type"], "Article");
+  assert.match(String(article.url), /^https:\/\/lowmoq.org\/blog\//);
+});
+
+test("legacy notes URLs permanently map to the blog", async () => {
+  assert.equal(notesToBlogLocation("/notes"), "/blog");
+  assert.equal(notesToBlogLocation("/notes/"), "/blog");
+  assert.equal(notesToBlogLocation("/notes/starship-stainless"), "/blog/starship-stainless");
+  assert.equal(notesToBlogLocation("/notes/starship-stainless", "?utm_source=alertsmail"), "/blog/starship-stainless?utm_source=alertsmail");
+  assert.equal(
+    notesToBlogLocation("/notes/starship-stainless&utm_source=alertsmail"),
+    "/blog/starship-stainless?utm_source=alertsmail",
+  );
+  assert.equal(notesToBlogLocation("/blog"), null);
+
+  const index = notesRedirectResponse(new Request("https://lowmoq.org/notes"));
+  assert.equal(index.status, 301);
+  assert.equal(index.headers.get("Location"), "/blog");
+
+  const post = notesRedirectResponse(new Request("https://lowmoq.org/notes/forty-eight-hour-rfq"));
+  assert.equal(post.status, 301);
+  assert.equal(post.headers.get("Location"), "/blog/forty-eight-hour-rfq");
+
+  const { GET: notesIndex } = await import("../src/app/notes/route");
+  const { GET: notesSlug } = await import("../src/app/notes/[slug]/route");
+  const indexRoute = notesIndex(new Request("https://lowmoq.org/notes"));
+  assert.equal(indexRoute.status, 301);
+  assert.equal(indexRoute.headers.get("Location"), "/blog");
+  const slugRoute = notesSlug(new Request("https://lowmoq.org/notes/small-batch-plastics"));
+  assert.equal(slugRoute.status, 301);
+  assert.equal(slugRoute.headers.get("Location"), "/blog/small-batch-plastics");
+
+  const redirects = await nextConfig.redirects?.();
+  assert.deepEqual(redirects, [
+    { source: "/notes", destination: "/blog", statusCode: 301 },
+    { source: "/notes/:slug", destination: "/blog/:slug", statusCode: 301 },
+  ]);
+});
+
+test("blog pages keep canonical URLs on /blog", async () => {
+  const { metadata } = await import("../src/app/blog/page");
+  assert.equal(metadata.alternates?.canonical, "https://lowmoq.org/blog");
+  const { generateMetadata } = await import("../src/app/blog/[slug]/page");
+  const meta = await generateMetadata({ params: Promise.resolve({ slug: "starship-stainless" }) });
+  assert.equal(meta.alternates?.canonical, "https://lowmoq.org/blog/starship-stainless");
+});
