@@ -29,7 +29,7 @@ Read endpoints need no key.
 
 - `GET /api/shops` — list. Query: `process`, `state`, `maxMoq`, `cert`, `directOnly`, `q`.
 - `GET /api/shops/{slug}` — one shop.
-- `POST /api/mcp` — Streamable HTTP MCP. Tools: `search_shops`, `get_shop`, `draft_rfq`. Shop JSON includes `rfqEmail`, `acceptedFormats`, and `quoteMethod` when verified.
+- `POST /api/mcp` — Streamable HTTP MCP. Tools: `search_shops`, `get_shop`, `draft_rfq`, `check_rfq`. A browser `GET` redirects to `/agents`. Shop JSON includes `rfqEmail`, `acceptedFormats`, and `quoteMethod` when verified.
 - `GET /openapi.json`
 - `GET /llms.txt`, `GET /llms-full.txt`
 

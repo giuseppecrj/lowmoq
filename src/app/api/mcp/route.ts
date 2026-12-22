@@ -6,7 +6,11 @@ export function OPTIONS() {
   return new Response(null, { status: 204, headers: MCP_CORS });
 }
 
-export function GET() {
+export function GET(req: Request) {
+  const accept = req.headers.get("accept") ?? "";
+  if (accept.toLowerCase().includes("text/html")) {
+    return new Response(null, { status: 307, headers: { ...MCP_CORS, Location: "/agents" } });
+  }
   return new Response(null, { status: 405, headers: { ...MCP_CORS, Allow: "POST, OPTIONS" } });
 }
 

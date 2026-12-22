@@ -48,6 +48,7 @@ export function llmsText(): string {
 - JSON list: ${SITE_ORIGIN}/api/shops
 - JSON shop: ${SITE_ORIGIN}/api/shops/{slug}
 - MCP: ${SITE_ORIGIN}/api/mcp
+- MCP tools: search_shops, get_shop, draft_rfq, check_rfq
 - OpenAPI: ${SITE_ORIGIN}/openapi.json
 - Full catalog: ${SITE_ORIGIN}/llms-full.txt
 - Example: ${SITE_ORIGIN}/api/shops?process=cnc-machining&directOnly=true&maxMoq=10

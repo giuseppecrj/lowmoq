@@ -43,7 +43,7 @@ const spec = {
     "/api/mcp": {
       post: {
         summary: "Read-only MCP (JSON-RPC 2.0)",
-        description: "Streamable HTTP. Tools: search_shops, get_shop, draft_rfq. Same catalog filter as GET /api/shops.",
+        description: "Streamable HTTP. Tools: search_shops, get_shop, draft_rfq, check_rfq. Same catalog filter as GET /api/shops. GET with Accept: text/html redirects to /agents.",
         responses: {
           "200": { description: "JSON-RPC result" },
           "202": { description: "Notification accepted" },

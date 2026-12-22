@@ -20,9 +20,32 @@ test("MCP OPTIONS and CORS headers", async () => {
   assert.equal(options.headers.get("Access-Control-Allow-Methods"), "POST, OPTIONS");
   assert.equal(options.headers.get("Access-Control-Allow-Headers"), "Content-Type, Accept, Mcp-Session-Id");
 
-  const get = mcpGet();
+  const get = mcpGet(new Request("https://lowmoq.org/api/mcp"));
   assert.equal(get.status, 405);
+  assert.equal(get.headers.get("Allow"), "POST, OPTIONS");
   assert.equal(get.headers.get("Access-Control-Allow-Origin"), "*");
+});
+
+test("MCP GET redirects browsers and keeps 405 for API Accept headers", () => {
+  const html = mcpGet(
+    new Request("https://lowmoq.org/api/mcp", {
+      headers: { accept: "text/html,application/xhtml+xml" },
+    }),
+  );
+  assert.equal(html.status, 307);
+  assert.equal(html.headers.get("Location"), "/agents");
+  assert.equal(html.headers.get("Access-Control-Allow-Origin"), "*");
+
+  for (const accept of ["application/json", "text/event-stream", "application/json, text/event-stream", ""]) {
+    const response = mcpGet(
+      new Request("https://lowmoq.org/api/mcp", {
+        headers: accept ? { accept } : {},
+      }),
+    );
+    assert.equal(response.status, 405);
+    assert.equal(response.headers.get("Allow"), "POST, OPTIONS");
+    assert.equal(response.headers.get("Access-Control-Allow-Methods"), "POST, OPTIONS");
+  }
 });
 
 test("MCP initialize, ping, and initialized notification", async () => {
@@ -51,14 +74,18 @@ test("MCP initialize, ping, and initialized notification", async () => {
   assert.equal(await note.text(), "");
 });
 
-test("MCP tools/list exposes search_shops, get_shop, and draft_rfq", async () => {
+test("MCP tools/list exposes search_shops, get_shop, draft_rfq, and check_rfq", async () => {
   const response = await rpc({ jsonrpc: "2.0", id: 3, method: "tools/list" });
   assert.equal(response.status, 200);
-  const payload = (await response.json()) as { result: { tools: { name: string }[] } };
+  const payload = (await response.json()) as {
+    result: { tools: { name: string; inputSchema: { properties: { quantity?: { oneOf?: unknown[] } } } }[] };
+  };
   assert.deepEqual(
     payload.result.tools.map((tool) => tool.name),
-    ["search_shops", "get_shop", "draft_rfq"],
+    ["search_shops", "get_shop", "draft_rfq", "check_rfq"],
   );
+  const draft = payload.result.tools.find((tool) => tool.name === "draft_rfq");
+  assert.ok(draft?.inputSchema.properties.quantity?.oneOf);
 });
 
 test("MCP search_shops reuses the public shop filter", async () => {
@@ -186,6 +213,108 @@ test("MCP draft_rfq returns a mailto draft or a not-found error", async () => {
   const missingPayload = (await missing.json()) as { result: { isError?: boolean; content: { text: string }[] } };
   assert.equal(missingPayload.result.isError, true);
   assert.match(missingPayload.result.content[0]?.text ?? "", /Shop not found/);
+});
+
+test("MCP draft_rfq accepts a numeric quantity and rejects invalid numbers", async () => {
+  const numeric = await rpc({
+    jsonrpc: "2.0",
+    id: 12,
+    method: "tools/call",
+    params: {
+      name: "draft_rfq",
+      arguments: { slug: "meer-precision", process: "cnc-machining", quantity: 10, material: "6061-T6" },
+    },
+  });
+  const numericPayload = (await numeric.json()) as { result: { content: { text: string }[] } };
+  const draft = JSON.parse(numericPayload.result.content[0]?.text ?? "{}") as { body: string; subject: string };
+  assert.match(draft.body, /Quantity: 10/);
+  assert.match(draft.subject, /10 pcs/);
+
+  for (const quantity of [0, -4, true, { n: 10 }]) {
+    const bad = await rpc({
+      jsonrpc: "2.0",
+      id: 13,
+      method: "tools/call",
+      params: { name: "draft_rfq", arguments: { slug: "meer-precision", quantity } },
+    });
+    const badPayload = (await bad.json()) as { error: { code: number; message: string } };
+    assert.equal(badPayload.error.code, -32602);
+    assert.match(badPayload.error.message, /quantity must be a positive finite number or a string/);
+  }
+});
+
+test("MCP check_rfq pre-flights an RFQ over JSON-RPC", async () => {
+  const ready = await rpc({
+    jsonrpc: "2.0",
+    id: 14,
+    method: "tools/call",
+    params: {
+      name: "check_rfq",
+      arguments: {
+        process: "cnc-machining",
+        files: ["housing.step"],
+        material: "6061-T6 aluminum",
+        quantity: 25,
+        finish: "as-machined",
+        needBy: "2027-01-15",
+        tolerance: "ISO 2768-m",
+        slug: "sendcutsend",
+      },
+    },
+  });
+  const readyPayload = (await ready.json()) as { result: { content: { text: string }[]; isError?: boolean } };
+  assert.equal(readyPayload.result.isError, undefined);
+  const readyBody = JSON.parse(readyPayload.result.content[0]?.text ?? "{}") as {
+    status: string;
+    blockers: string[];
+    shopCheck?: { found: boolean; unmatchedFiles: string[] };
+  };
+  assert.equal(readyBody.status, "ready");
+  assert.deepEqual(readyBody.blockers, []);
+  assert.equal(readyBody.shopCheck?.found, true);
+  assert.deepEqual(readyBody.shopCheck?.unmatchedFiles, []);
+
+  const bounce = await rpc({
+    jsonrpc: "2.0",
+    id: 15,
+    method: "tools/call",
+    params: {
+      name: "check_rfq",
+      arguments: {
+        process: "injection-molding",
+        files: ["part.stl"],
+        material: "plastic",
+        quantity: "5",
+        needBy: "rush",
+      },
+    },
+  });
+  const bouncePayload = (await bounce.json()) as { result: { content: { text: string }[] } };
+  const bounceBody = JSON.parse(bouncePayload.result.content[0]?.text ?? "{}") as {
+    status: string;
+    blockers: string[];
+  };
+  assert.equal(bounceBody.status, "will_likely_bounce");
+  assert.ok(bounceBody.blockers.length >= 2);
+
+  const empty = await rpc({
+    jsonrpc: "2.0",
+    id: 16,
+    method: "tools/call",
+    params: { name: "check_rfq", arguments: {} },
+  });
+  const emptyPayload = (await empty.json()) as { error: { code: number; message: string } };
+  assert.equal(emptyPayload.error.code, -32602);
+  assert.match(emptyPayload.error.message, /process or at least one RFQ field/);
+
+  const badFiles = await rpc({
+    jsonrpc: "2.0",
+    id: 17,
+    method: "tools/call",
+    params: { name: "check_rfq", arguments: { process: "cnc-machining", files: "housing.step" } },
+  });
+  const badFilesPayload = (await badFiles.json()) as { error: { code: number } };
+  assert.equal(badFilesPayload.error.code, -32602);
 });
 
 test("MCP rejects an unknown method and invalid params", async () => {

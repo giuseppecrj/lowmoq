@@ -1,5 +1,6 @@
 import { shops } from "@/data/shops";
 import { SITE_ORIGIN, type Shop } from "./catalog";
+import { checkRfq, coerceQuantity, hasMeaningfulRfqField, type RfqCheckInput } from "./rfq-check";
 import { buildRfqEmail } from "./rfq-email";
 import { shopPath } from "./site";
 import { filterPublicShops, publicShop, type ShopQuery } from "./shops-api";
@@ -67,12 +68,47 @@ const TOOLS = [
       properties: {
         slug: { type: "string", description: "Shop slug, for example meer-precision." },
         process: { type: "string", description: "Process id or label, for example cnc-machining." },
-        quantity: { type: "string", description: "Piece quantity for this RFQ." },
+        quantity: {
+          description: 'Piece quantity as a string ("10", "10 / 50") or a positive number (10).',
+          oneOf: [{ type: "string" }, { type: "number", exclusiveMinimum: 0 }],
+        },
         material: { type: "string", description: "Material and finish." },
         targetDate: { type: "string", description: "Target ship date." },
         notes: { type: "string", description: "Extra notes for the shop." },
       },
       required: ["slug"],
+    },
+  },
+  {
+    name: "check_rfq",
+    description:
+      "Pre-flight an RFQ before sending it to a US shop. Read-only. Flags mesh-only files, missing drawings, vague materials, ASAP dates, missing quantity, and shop file-format mismatches.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        process: {
+          type: "string",
+          description: "Process id, for example cnc-machining, sheet-metal, 3d-printing, injection-molding.",
+        },
+        files: {
+          type: "array",
+          items: { type: "string" },
+          description: 'Filenames or extensions, for example ["housing.step", "housing.pdf"].',
+        },
+        material: { type: "string", description: 'Alloy or grade, for example "6061-T6 aluminum".' },
+        tolerance: { type: "string", description: 'Tolerance, for example "±0.005 in" or "ISO 2768-m".' },
+        quantity: {
+          description: 'Piece quantity as a string ("10", "1 / 10 / 50") or a positive number.',
+          oneOf: [{ type: "string" }, { type: "number", exclusiveMinimum: 0 }],
+        },
+        finish: { type: "string", description: 'Finish, for example "as-machined" or "clear anodize".' },
+        needBy: { type: "string", description: 'Target date, for example "2027-01-15".' },
+        hasThreadsOrCriticalDims: {
+          type: "boolean",
+          description: "True when the part has threads, GD&T, or other critical datums.",
+        },
+        slug: { type: "string", description: "Optional catalog shop slug." },
+      },
     },
   },
 ] as const;
@@ -194,13 +230,31 @@ function optionalText(args: Record<string, unknown>, key: string): string | { er
   return args[key];
 }
 
+function optionalQuantity(args: Record<string, unknown>): string | { error: string } | undefined {
+  return coerceQuantity(args.quantity);
+}
+
+function optionalFiles(args: Record<string, unknown>): string[] | { error: string } | undefined {
+  if (args.files == null) return undefined;
+  if (!Array.isArray(args.files) || args.files.some((item) => typeof item !== "string")) {
+    return { error: "files must be an array of strings." };
+  }
+  return args.files;
+}
+
+function optionalBoolean(args: Record<string, unknown>, key: string): boolean | { error: string } | undefined {
+  if (args[key] == null) return undefined;
+  if (typeof args[key] !== "boolean") return { error: `${key} must be a boolean.` };
+  return args[key];
+}
+
 function callDraft(args: Record<string, unknown>): ToolResult | { error: string } {
   const slug = typeof args.slug === "string" ? args.slug.trim() : "";
   if (!slug) return { error: "slug is required." };
   const shop = shops.find((item) => item.id === slug);
   if (!shop) return textResult({ error: "Shop not found." }, true);
   const process = optionalText(args, "process");
-  const quantity = optionalText(args, "quantity");
+  const quantity = optionalQuantity(args);
   const material = optionalText(args, "material");
   const targetDate = optionalText(args, "targetDate");
   const notes = optionalText(args, "notes");
@@ -225,6 +279,36 @@ function callDraft(args: Record<string, unknown>): ToolResult | { error: string 
     mailtoUrl: draft.mailtoUrl || null,
     websiteUrl: shop.websiteUrl,
   });
+}
+
+function callCheck(args: Record<string, unknown>): ToolResult | { error: string } {
+  const process = optionalText(args, "process");
+  const files = optionalFiles(args);
+  const material = optionalText(args, "material");
+  const tolerance = optionalText(args, "tolerance");
+  const quantity = optionalQuantity(args);
+  const finish = optionalText(args, "finish");
+  const needBy = optionalText(args, "needBy");
+  const hasThreadsOrCriticalDims = optionalBoolean(args, "hasThreadsOrCriticalDims");
+  const slug = optionalText(args, "slug");
+  for (const value of [process, files, material, tolerance, quantity, finish, needBy, hasThreadsOrCriticalDims, slug]) {
+    if (value && typeof value === "object" && !Array.isArray(value) && "error" in value) return value;
+  }
+  const input: RfqCheckInput = {
+    process: typeof process === "string" ? process : undefined,
+    files: Array.isArray(files) ? files : undefined,
+    material: typeof material === "string" ? material : undefined,
+    tolerance: typeof tolerance === "string" ? tolerance : undefined,
+    quantity: typeof quantity === "string" ? quantity : undefined,
+    finish: typeof finish === "string" ? finish : undefined,
+    needBy: typeof needBy === "string" ? needBy : undefined,
+    hasThreadsOrCriticalDims: typeof hasThreadsOrCriticalDims === "boolean" ? hasThreadsOrCriticalDims : undefined,
+    slug: typeof slug === "string" ? slug : undefined,
+  };
+  if (!hasMeaningfulRfqField(input)) {
+    return { error: "check_rfq needs a process or at least one RFQ field." };
+  }
+  return textResult(checkRfq(input));
 }
 
 function initialize(id: JsonRpcId, params: unknown) {
@@ -256,6 +340,11 @@ function toolsCall(id: JsonRpcId, params: unknown) {
   }
   if (params.name === "draft_rfq") {
     const result = callDraft(args);
+    if ("error" in result && !("content" in result)) return rpcError(id, -32602, result.error);
+    return rpcResult(id, result);
+  }
+  if (params.name === "check_rfq") {
+    const result = callCheck(args);
     if ("error" in result && !("content" in result)) return rpcError(id, -32602, result.error);
     return rpcResult(id, result);
   }
