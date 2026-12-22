@@ -51,13 +51,13 @@ test("MCP initialize, ping, and initialized notification", async () => {
   assert.equal(await note.text(), "");
 });
 
-test("MCP tools/list exposes search_shops and get_shop", async () => {
+test("MCP tools/list exposes search_shops, get_shop, and draft_rfq", async () => {
   const response = await rpc({ jsonrpc: "2.0", id: 3, method: "tools/list" });
   assert.equal(response.status, 200);
   const payload = (await response.json()) as { result: { tools: { name: string }[] } };
   assert.deepEqual(
     payload.result.tools.map((tool) => tool.name),
-    ["search_shops", "get_shop"],
+    ["search_shops", "get_shop", "draft_rfq"],
   );
 });
 
@@ -85,6 +85,9 @@ test("MCP search_shops reuses the public shop filter", async () => {
       moqBasis: string;
       websiteUrl: string;
       url: string;
+      rfqEmail: string | null;
+      acceptedFormats: string[];
+      quoteMethod: string | null;
     }[];
   };
   assert.ok(body.count >= 1);
@@ -99,6 +102,8 @@ test("MCP search_shops reuses the public shop filter", async () => {
   assert.match(badger.websiteUrl, /utm_source=lowmoq/);
   assert.match(badger.websiteUrl, /utm_medium=agent/);
   assert.equal(badger.url, "https://lowmoq.org/shop/partsbadger");
+  assert.equal(badger.rfqEmail, "sales@parts-badger.com");
+  assert.equal(badger.quoteMethod, "instant-quote");
 });
 
 test("MCP get_shop returns a record or a not-found error", async () => {
@@ -110,16 +115,73 @@ test("MCP get_shop returns a record or a not-found error", async () => {
   });
   const foundPayload = (await found.json()) as { result: { content: { text: string }[]; isError?: boolean } };
   assert.equal(foundPayload.result.isError, undefined);
-  const shop = JSON.parse(foundPayload.result.content[0]?.text ?? "{}") as { slug: string; url: string; websiteUrl: string };
+  const shop = JSON.parse(foundPayload.result.content[0]?.text ?? "{}") as {
+    slug: string;
+    url: string;
+    websiteUrl: string;
+    rfqEmail: string | null;
+    acceptedFormats: string[];
+    quoteMethod: string | null;
+  };
   assert.equal(shop.slug, "partsbadger");
   assert.equal(shop.url, "https://lowmoq.org/shop/partsbadger");
   assert.match(shop.websiteUrl, /utm_medium=agent/);
+  assert.equal(shop.rfqEmail, "sales@parts-badger.com");
+  assert.deepEqual(shop.acceptedFormats, []);
+  assert.equal(shop.quoteMethod, "instant-quote");
 
   const missing = await rpc({
     jsonrpc: "2.0",
     id: 6,
     method: "tools/call",
     params: { name: "get_shop", arguments: { slug: "no-such-shop" } },
+  });
+  const missingPayload = (await missing.json()) as { result: { isError?: boolean; content: { text: string }[] } };
+  assert.equal(missingPayload.result.isError, true);
+  assert.match(missingPayload.result.content[0]?.text ?? "", /Shop not found/);
+});
+
+test("MCP draft_rfq returns a mailto draft or a not-found error", async () => {
+  const found = await rpc({
+    jsonrpc: "2.0",
+    id: 10,
+    method: "tools/call",
+    params: {
+      name: "draft_rfq",
+      arguments: { slug: "meer-precision", process: "cnc-machining", quantity: "12", material: "6061-T6" },
+    },
+  });
+  const foundPayload = (await found.json()) as { result: { content: { text: string }[]; isError?: boolean } };
+  assert.equal(foundPayload.result.isError, undefined);
+  const draft = JSON.parse(foundPayload.result.content[0]?.text ?? "{}") as {
+    slug: string;
+    shopName: string;
+    rfqEmail: string | null;
+    quoteMethod: string | null;
+    acceptedFormats: string[];
+    subject: string;
+    body: string;
+    mailtoUrl: string | null;
+    websiteUrl: string;
+  };
+  assert.equal(draft.slug, "meer-precision");
+  assert.equal(draft.shopName, "Meer Precision");
+  assert.equal(draft.rfqEmail, "info@meerprecision.com");
+  assert.equal(draft.quoteMethod, "email-only");
+  assert.deepEqual(draft.acceptedFormats, ["AI", "DWG", "DXF"]);
+  assert.match(draft.subject, /Meer Precision/);
+  assert.match(draft.body, /Quantity: 12/);
+  assert.match(draft.body, /Material \/ finish: 6061-T6/);
+  assert.match(draft.body, /Files attached: AI \/ DWG \/ DXF/);
+  assert.match(draft.body, /Found via lowmoq.org/);
+  assert.match(draft.mailtoUrl ?? "", /^mailto:info@meerprecision.com\?/);
+  assert.equal(draft.websiteUrl, "https://meerprecision.com/");
+
+  const missing = await rpc({
+    jsonrpc: "2.0",
+    id: 11,
+    method: "tools/call",
+    params: { name: "draft_rfq", arguments: { slug: "no-such-shop" } },
   });
   const missingPayload = (await missing.json()) as { result: { isError?: boolean; content: { text: string }[] } };
   assert.equal(missingPayload.result.isError, true);

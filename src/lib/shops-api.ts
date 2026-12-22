@@ -59,6 +59,9 @@ export function publicShop(shop: Shop) {
     lastVerified: shop.lastVerified,
     lowmoqUrl: `${SITE_ORIGIN}${shopPath(shop.id)}`,
     websiteUrl: withUtm(shop.websiteUrl, "agent"),
+    rfqEmail: shop.rfqEmail ?? null,
+    acceptedFormats: shop.acceptedFormats ?? [],
+    quoteMethod: shop.quoteMethod ?? null,
   };
 }
 

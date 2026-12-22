@@ -120,6 +120,7 @@ export type MaterialFamilyId = (typeof MATERIAL_FAMILIES)[number]["id"];
 export type LeadBandId = (typeof LEAD_BANDS)[number]["id"];
 export type MoqBasis = "published" | "classified";
 export type ShopKind = "floor" | "network";
+export type QuoteMethod = "email-only" | "email-and-form" | "web-form" | "instant-quote";
 export type SortId = "moq" | "lead" | "az";
 export type ViewId = "table" | "plate";
 export type ProcessMode = "any" | "all";
@@ -147,7 +148,21 @@ export type Shop = {
   websiteUrl: string;
   lastVerified: string;
   sweetSpot?: string;
+  rfqEmail?: string;
+  acceptedFormats?: string[];
+  quoteMethod?: QuoteMethod;
 };
+
+export const QUOTE_METHODS: { id: QuoteMethod; label: string }[] = [
+  { id: "email-only", label: "Email only" },
+  { id: "email-and-form", label: "Email or web form" },
+  { id: "web-form", label: "Web quote form" },
+  { id: "instant-quote", label: "Instant online quote" },
+];
+
+export function quoteMethodLabel(method: QuoteMethod): string {
+  return QUOTE_METHODS.find((item) => item.id === method)?.label ?? method;
+}
 
 export const SITE_ORIGIN = "https://lowmoq.org";
 export const SITE_NAME = "LOWMOQ";

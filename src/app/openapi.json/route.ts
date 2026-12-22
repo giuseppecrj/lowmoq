@@ -43,7 +43,7 @@ const spec = {
     "/api/mcp": {
       post: {
         summary: "Read-only MCP (JSON-RPC 2.0)",
-        description: "Streamable HTTP. Tools: search_shops, get_shop. Same catalog filter as GET /api/shops.",
+        description: "Streamable HTTP. Tools: search_shops, get_shop, draft_rfq. Same catalog filter as GET /api/shops.",
         responses: {
           "200": { description: "JSON-RPC result" },
           "202": { description: "Notification accepted" },
@@ -60,7 +60,18 @@ const spec = {
           count: { type: "integer" },
           updatedAt: { type: "string" },
           source: { type: "string" },
-          shops: { type: "array", items: { type: "object" } },
+          shops: { type: "array", items: { $ref: "#/components/schemas/Shop" } },
+        },
+      },
+      Shop: {
+        type: "object",
+        properties: {
+          slug: { type: "string" },
+          name: { type: "string" },
+          rfqEmail: { type: ["string", "null"] },
+          acceptedFormats: { type: "array", items: { type: "string" } },
+          quoteMethod: { type: ["string", "null"] },
+          websiteUrl: { type: "string" },
         },
       },
     },

@@ -436,7 +436,14 @@ export function Directory({ initialState, claimedIds = [] }: { initialState: Fil
                 </div>
               ) : (
                 <>
-                  <ShopCards rows={rows} claimedIds={claimedIds} />
+                  <ShopCards
+                    rows={rows}
+                    claimedIds={claimedIds}
+                    rfq={{
+                      process: state.processes.map((id) => processMeta(id).label).join(", "),
+                      quantity: state.qty ? String(state.qty) : "",
+                    }}
+                  />
                   {state.view === "table" ? <SpecTable rows={rows} claimedIds={claimedIds} onOpen={setOpenId} /> : null}
                 </>
               )}

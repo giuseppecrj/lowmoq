@@ -25,6 +25,9 @@ const listed: Shop[] = [
       "Greenpoint waterjet and machine shop. The site publishes prototypes and one-offs, plus bending, welding, tapping, and lathe work. Waterjet quotes want a DXF, DWG, or AI file. A DFM portal was not on the page.",
     rfqExtra: ["Local pickup is realistic. Ask before you assume a truck."],
     websiteUrl: "https://meerprecision.com/",
+    rfqEmail: "info@meerprecision.com",
+    acceptedFormats: ["AI","DWG","DXF"],
+    quoteMethod: "email-only",
     lastVerified: verified,
   },
   {
@@ -48,6 +51,7 @@ const listed: Shop[] = [
       "Brooklyn Navy Yard machine shop in Building 275, suite 405. Publishes one-off prototypes and small runs: CNC milling, turning, 3D printing, mechanical design, CMM inspection, and CNC training. Capacity is a small shop. Confirm the date.",
     rfqExtra: ["Say if you want to review the first part in person at the Navy Yard."],
     websiteUrl: "https://www.protospark.tech/",
+    quoteMethod: "web-form",
     lastVerified: verified,
   },
   {
@@ -71,6 +75,8 @@ const listed: Shop[] = [
       "Architectural metal fabricator on Lombardy Street. Their history cites a start in 1916. Published work runs from individual prototypes to large runs: curtain wall, canopies, column covers, grilles, sculpture, and some OEM parts. Treat it as a project shop.",
     rfqExtra: ["Send elevations and a finish spec. Expect a project schedule."],
     websiteUrl: "https://milgobufkin.com/",
+    rfqEmail: "sales@milgobufkin.com",
+    quoteMethod: "email-and-form",
     lastVerified: verified,
   },
   {
@@ -94,6 +100,7 @@ const listed: Shop[] = [
       "Greenpoint contract furniture shop. Publishes no minimum and build-to-order work, with wood, metal, finishing, and upholstery in-house, for architects and designers. Programs can run past 200 units. This is furniture and millwork, not a parts machine shop.",
     rfqExtra: ["Separate prototype approval from the production release. The clock they publish starts after deposit and sign-off."],
     websiteUrl: "https://sentientfurniture.com/",
+    quoteMethod: "web-form",
     lastVerified: verified,
   },
   {
@@ -114,6 +121,8 @@ const listed: Shop[] = [
     notes:
       "New York studio publishing design and fabrication for product designers, interior designers, and artists, including one-offs and production runs. Shop drawings are part of the offer. A street address was not on the page checked.",
     websiteUrl: "https://www.workathand.nyc/",
+    rfqEmail: "info@workathand.nyc",
+    quoteMethod: "email-and-form",
     lastVerified: verified,
   },
   {
@@ -137,6 +146,8 @@ const listed: Shop[] = [
       "Online machine shop. The published manufacturing address is Mahwah, and the site says there is no minimum quantity. Listed processes include milling through 5-axis, turning, laser, waterjet, sheet metal, wire EDM, 3D printing, and injection molding. Molding is described as moderate to larger quantities. Finishing includes anodizing and powder coat. Support will suggest drawing revisions.",
     rfqExtra: ["If the part is molded, do not assume the machining minimum applies."],
     websiteUrl: "https://www.emachineshop.com/",
+    acceptedFormats: ["DXF","IGES","OBJ","PDF","SAT","SLDPRT","STEP","STL"],
+    quoteMethod: "instant-quote",
     lastVerified: verified,
   },
   {
@@ -158,6 +169,9 @@ const listed: Shop[] = [
     notes:
       "Hudson, New Hampshire sheet-metal shop. Publishes quantity 1, prototype delivery in as little as 2–5 business days, and low-volume work up toward 5,000. Laser cutting, bending, hardware, welding, and finishing are described in-house. ISO 9001:2015 is claimed on the prototype page. DFM help is published, including a chat tool they call FabChat.",
     websiteUrl: "https://www.approvedsheetmetal.com/",
+    rfqEmail: "info@approvedsheetmetal.com",
+    acceptedFormats: ["DXF","IGES","PDF","SLDPRT","STEP"],
+    quoteMethod: "email-and-form",
     lastVerified: verified,
   },
   {
@@ -181,6 +195,8 @@ const listed: Shop[] = [
       "Philadelphia silicone shop. Legal name SRC Elastomerics. In-house waterjet, knife cutting, die cutting, compression molding, and liquid silicone injection. The prototype page says tool-less cutting can make even one gasket, as fast as 1 day. Applications engineers will discuss DFM. Production lead times on the July 2026 buyer page are in weeks, not days.",
     rfqExtra: ["Say whether this is a cut gasket or a molded LSR part. The leads are different."],
     websiteUrl: "https://www.stockwell.com/",
+    rfqEmail: "service@stockwell.com",
+    quoteMethod: "email-and-form",
     lastVerified: verified,
   },
   {
@@ -202,6 +218,7 @@ const listed: Shop[] = [
     notes:
       "Plymouth photo-etch and forming house, with laser cutting for thicker stock. Publishes prototype quantities without a hard-tooling charge, down to metal 0.0005 in thick. The Innovation Center quotes flat parts in 2–5 days and formed parts from 3 days to 3 weeks, design dependent. Engineering feedback is part of that offer. MOQ is classified at 1 because a piece number was not published.",
     websiteUrl: "https://techetch.com/",
+    quoteMethod: "email-and-form",
     lastVerified: verified,
   },
   {
@@ -224,6 +241,8 @@ const listed: Shop[] = [
       "Syracuse finishing shop, one plant, founded 1960 per their profile. Anodizing includes sulfuric, hardcoat, chromic, boric-sulfuric, and titanium. Also plating, chem film, black oxide, and dry-film lube. NADCAP and ISO 9001 are claimed. No piece minimum was published. MOQ is classified at 1: you ship a lot, they process it. Help is finish selection, not geometry DFM.",
     rfqExtra: ["Send the alloy, the specification (for example MIL or ASTM), and which faces to mask."],
     websiteUrl: "https://www.anoplate.com/",
+    acceptedFormats: ["DWG","PDF"],
+    quoteMethod: "web-form",
     lastVerified: verified,
   },
   {
@@ -246,6 +265,7 @@ const listed: Shop[] = [
       "Ontario, New York plant. The company now describes Harbec as part of ADDMAN Polymer. harbec.com was still the website on a November 2026 SAM profile. Certifications cover plastic injection molding, CNC machining, and additive manufacturing of medical and aerospace components, plus manufacturing engineering. A prototype policy was not published, so the one-off flag is off and the MOQ is classified at 25. Confirm the lot and the current brand.",
     rfqExtra: ["Ask whether the quote is from Harbec or ADDMAN, and which process is in Ontario."],
     websiteUrl: "https://www.harbec.com/",
+    quoteMethod: "web-form",
     lastVerified: verified,
   },
   {
@@ -271,6 +291,8 @@ const listed: Shop[] = [
       "For RIM enclosures, give the envelope and the cosmetic faces.",
     ],
     websiteUrl: "https://www.armstrongrm.com/",
+    rfqEmail: "sales@armstrongrm.com",
+    quoteMethod: "email-only",
     lastVerified: verified,
   },
   {
@@ -313,6 +335,8 @@ const listed: Shop[] = [
     notes:
       "New Freedom, Pennsylvania injection molder and toolmaker. The site says three facilities in that town, presses from 11 to 450 tons, in-house molds, and DFM from early development through production, including insert, overmold, and cleanroom work. ISO 13485 and ITAR are claimed. No piece minimum was published. Classified at 100.",
     websiteUrl: "https://www.crescentind.com/",
+    rfqEmail: "sales@crescentind.com",
+    quoteMethod: "email-and-form",
     lastVerified: verified,
   },
   {
@@ -335,6 +359,8 @@ const listed: Shop[] = [
       "Lancaster seal maker: a large stock o-ring inventory plus custom molded seals and housing seals. A piece minimum for custom work was not published, so the MOQ is classified at 25 and the one-off flag is off. Design help is part of the custom-seal offer. This is not a housings molder.",
     rfqExtra: ["Say stock size versus custom mold. They are different paths."],
     websiteUrl: "https://www.applerubber.com/",
+    acceptedFormats: ["PDF"],
+    quoteMethod: "web-form",
     lastVerified: verified,
   },
   {
@@ -356,6 +382,9 @@ const listed: Shop[] = [
     notes:
       "Digital manufacturer. HQ published at 205 Pine St, Contoocook, New Hampshire. The Midwest Prototyping name now points at Prototek. In-house services on their site include SLA, SLS, MJF, FDM, DLP, CNC milling and turning, EDM, laser, waterjet, sheet metal, silicone and urethane casting, and injection molding. Quotes are instant or engineer-assisted. ISO 9001, AS9100, and ITAR are claimed. A universal piece minimum was not published; classified at 1.",
     websiteUrl: "https://prototek.com/",
+    rfqEmail: "sales@prototek.com",
+    acceptedFormats: ["3MF","STEP","STL"],
+    quoteMethod: "instant-quote",
     lastVerified: verified,
   },
   {
@@ -400,6 +429,8 @@ const listed: Shop[] = [
       "Digital manufacturer based in Maple Plain, Minnesota, with more than one factory. Publishes no minimum on CNC, injection molding, 3D printing, and sheet metal. Anodizing is a secondary on machined and sheet parts, not a standalone finishing shop. Automated quoting and a consultative design service are both offered. Protolabs Network, the former Hubs marketplace, is a separate channel.",
     rfqExtra: ["Say whether you want the in-house factory or Protolabs Network."],
     websiteUrl: "https://www.protolabs.com/",
+    rfqEmail: "customerservice@protolabs.com",
+    quoteMethod: "instant-quote",
     lastVerified: verified,
   },
   {
@@ -421,6 +452,8 @@ const listed: Shop[] = [
     notes:
       "Cedarburg CNC shop. Publishes quantities from 1 to 100,000 or more, with DFM help on request. Expedited parts as fast as 7 days; that is the rush figure, not a promise that every job ships in a week. ISO 9001:2015 and AS9100D are claimed.",
     websiteUrl: "https://parts-badger.com/",
+    rfqEmail: "sales@parts-badger.com",
+    quoteMethod: "instant-quote",
     lastVerified: verified,
   },
   {
@@ -444,6 +477,8 @@ const listed: Shop[] = [
       "Michigan injection molder and mold maker. Headquarters in Clinton Township, with a second plant in Shelby. Publishes no minimum on prototype molding, 25 sample parts with a new tool, and production from 25 upward. Molds are designed and cut in-house. CNC is also offered. A DFM guide is published. The molding page lists a Quickparts sales address beside the Xcentric one. Confirm which brand is quoting.",
     rfqExtra: ["Ask tool alloy, cavity count, and how many samples come with the tool."],
     websiteUrl: "https://xcentricmold.com/",
+    rfqEmail: "sales@xcentricmold.com",
+    quoteMethod: "email-and-form",
     lastVerified: verified,
   },
   {
@@ -466,6 +501,8 @@ const listed: Shop[] = [
       "Streetsboro shop, with a machining plant in Solon. On the site since 1996. Additive, urethane casting, injection molding, and CNC are published under one organization, and the about page says the shop can make one part or thousands. Engineers and project managers are part of the offer. A single lead time was not published.",
     rfqExtra: ["Name the process. A urethane bridge and a 5-axis metal part do not share a lead."],
     websiteUrl: "https://www.tth.com/",
+    rfqEmail: "info@tth.com",
+    quoteMethod: "email-and-form",
     lastVerified: verified,
   },
   {
@@ -488,6 +525,9 @@ const listed: Shop[] = [
       "Minneapolis stamper of washers, spacers, shims, and short-run formed parts. The current brochure dates the shop to 1919. The stamping page says a minimum run of 25, with smaller deliveries on request. The washer FAQ and 2027 brochure say a minimum of 100, also with smaller deliveries on request. Filtered at 25. Not a one-off shop. Round washers often use an existing stock tool, so a tooling charge is frequently absent. They do not stock finished washers.",
     rfqExtra: ["Say washer or formed stamping. The two pages publish different minimums."],
     websiteUrl: "https://www.bokers.com/",
+    rfqEmail: "sales@bokers.com",
+    acceptedFormats: ["PDF"],
+    quoteMethod: "email-and-form",
     lastVerified: verified,
   },
   {
@@ -511,6 +551,7 @@ const listed: Shop[] = [
       "Chicago photochemical machining shop since 1967. Their FAQ says all parts are made in Chicago. The minimum order is two sheets, not two pieces. Thickness runs about 0.0002–0.062 in. The smallest hole is generally 1.2 times thickness. MOQ is classified at 1 because a prototype lot fits that sheet minimum. DFM is listed by their parent group, The Partner Companies.",
     rfqExtra: ["Ask how many of your parts fit on the two-sheet minimum before you treat it as a single piece."],
     websiteUrl: "https://fotofab.com/",
+    quoteMethod: "web-form",
     lastVerified: verified,
   },
   {
@@ -532,6 +573,8 @@ const listed: Shop[] = [
       "Hartland, Wisconsin headquarters. Their FAQ lists US plants including Round Rock TX, Ham Lake MN, Elk Grove IL, Ithaca NY (Incodema), Newark NY (Newcut), and Denver (Majestic Metals). An October 2026 release said the footprint had reached 10 facilities. Published work includes additive, CNC, sheet metal, injection molding, and cast urethane. The FAQ calls ICOMold an overseas partner for some molding, casting, and CNC. Ask which plant runs the job. Silicone urethane tools are described as averaging about 20–25 shots. MOQ is classified at 1.",
     rfqExtra: ["Ask for the plant, and whether the process stays in the US."],
     websiteUrl: "https://fathommfg.com/",
+    acceptedFormats: ["3MF","DWG","DXF","OBJ","PDF","SAT","SLDPRT","STEP","STL","STP","X_T"],
+    quoteMethod: "web-form",
     lastVerified: verified,
   },
   {
@@ -553,6 +596,8 @@ const listed: Shop[] = [
     notes:
       "Macomb injection molder, founded 1984, with a prototype lab and low-to-higher volume production, including insert and overmolding. They publish DFM collaboration. ISO 9001, ISO 13485, and FDA registration are claimed, plus ISO Class 8 cleanroom space. No piece minimum was published. Classified at 25 so the one-off quantity filter stays strict. The prototype flag is on because they publish a prototype lab.",
     websiteUrl: "https://teampti.com/",
+    rfqEmail: "info@teampti.com",
+    quoteMethod: "email-and-form",
     lastVerified: verified,
   },
   {
@@ -574,6 +619,8 @@ const listed: Shop[] = [
       "Short-run stamper. Headquarters Minneapolis, with plants they list in Columbus/Obetz Ohio, Arlington Texas, and Newberry South Carolina. A 2024 note on their site defines short run as 50,000 pieces or fewer, which is a wide band, not a 50-piece promise. A 2022 distributor line card listed flexible volumes of 50–5,000; that card is not their current site. Classified at 100. The one-off flag is off.",
     rfqExtra: ["Ask the real floor for your geometry. Do not treat 50,000 as a minimum or as a target."],
     websiteUrl: "https://daytonrogers.com/",
+    acceptedFormats: ["DWG","DXF","IGES","PDF","Parasolid","STEP"],
+    quoteMethod: "web-form",
     lastVerified: verified,
   },
   {
@@ -596,6 +643,8 @@ const listed: Shop[] = [
       "Finishing group. Corporate office in Green Bay. Published plants include Chippewa Falls, New Hope (Minneapolis), Monroe and Warren Michigan, South Bend, Tualatin Oregon, Salt Lake City, Union City California, and Querétaro, Mexico. South Bend publishes Type II and Type III anodizing, dyes, and electroless nickel. MOQ is classified at 1. They finish parts you send. Ask which plant will run the rack.",
     rfqExtra: ["Name the plant. Green Bay is the corporate office, not the only tank line."],
     websiteUrl: "https://www.pioneermetal.com/",
+    rfqEmail: "rfq@pioneermetal.com",
+    quoteMethod: "email-and-form",
     lastVerified: verified,
   },
   {
@@ -618,6 +667,7 @@ const listed: Shop[] = [
       "Port Richey injection molder. Their definition of low volume is about 100–10,000 pieces, with an average lot around 1,000. They contrast that with 3D printing for runs under 100, so the one-off flag is off. LSR, cleanroom molding, in-house tools, and DFM are published. The address above is the one on their low-volume page.",
     rfqExtra: ["If you need fewer than 100, say so before they quote a tool. Their own page points that work at printing."],
     websiteUrl: "https://www.seawayplastics.com/",
+    quoteMethod: "web-form",
     lastVerified: verified,
   },
   {
@@ -641,6 +691,9 @@ const listed: Shop[] = [
       "Sheet-cutting factories in Reno, Paris Kentucky, and Arlington Texas. No minimum. Laser and routing about 1–3 business days, waterjet 2–4. Bending, hardware, tapping, plating, powder coat, and Type II anodize are published add-ons. Anodize is limited to listed aluminum alloys and needs a hanging hole. Billet CNC is also offered, with a published 3–6 day lead. DFM here means automatic file checks and published design rules.",
     rfqExtra: ["Wood and plastic on this line are sheet goods, not a furniture shop."],
     websiteUrl: "https://sendcutsend.com/",
+    rfqEmail: "support@sendcutsend.com",
+    acceptedFormats: ["AI","DWG","DXF","STEP","STP"],
+    quoteMethod: "instant-quote",
     lastVerified: verified,
   },
   {
@@ -662,6 +715,9 @@ const listed: Shop[] = [
     notes:
       "Direct laser and bending shop, with floors in Spanish Fork, Utah and Burlington, Kentucky. No minimum. Instant pricing, nesting, and DFM feedback are published, including bend checks. Tube laser, tapping, and bending are on the site. Sheet thicknesses on the laser page run about 0.02–1.0 in. Waterjet was not on the current service pages checked.",
     websiteUrl: "https://www.oshcut.com/",
+    rfqEmail: "support@oshcut.com",
+    acceptedFormats: ["AI","DXF","IGES","IGS","SAT","SLDPRT","STEP","STP","X_T"],
+    quoteMethod: "instant-quote",
     lastVerified: verified,
   },
   {
@@ -684,6 +740,7 @@ const listed: Shop[] = [
       "Kent, Washington shop machining custom aluminum panels, enclosures, and milled parts. No production minimum. Anodize, chromate, and powder coat are finishes. Free Front Panel Designer software prices the part as you draw it. A paid conversion service exists if you only have DXF or STEP. Seattle-area pickup is offered. Volume discounts start at five of the same design.",
     rfqExtra: ["If you will not use their designer file, budget the conversion service."],
     websiteUrl: "https://www.frontpanelexpress.com/",
+    rfqEmail: "info@frontpanelexpress.com",
     lastVerified: verified,
   },
   {
@@ -706,6 +763,9 @@ const listed: Shop[] = [
     notes:
       "Printing plant in American Falls, Idaho. No minimum. Processes on the site: HP MJF, EOS SLS, SLA, and metal. ISO 9001 and ITAR are claimed. A DFM consultation was not on the pages checked. The old Utah city pages are shipping pages; the machines are in Idaho.",
     websiteUrl: "https://www.jawstec.com/",
+    rfqEmail: "info@jawstec.com",
+    acceptedFormats: ["3MF","DXF","OBJ","STEP","STL","STP"],
+    quoteMethod: "instant-quote",
     lastVerified: verified,
   },
   {
@@ -728,6 +788,8 @@ const listed: Shop[] = [
     notes:
       "Santa Clara photochemical etching shop, with a second address on Timothy Drive in San Jose. Prototype through production. Thickness about 0.0005–0.063 in, minimum feature about 120% of thickness. Engineers will work the design. ISO 9001 and ITAR are claimed. A piece minimum was not published; classified at 1. Part of The Partner Companies, as is Fotofab.",
     websiteUrl: "https://www.e-fab.com/",
+    rfqEmail: "info@e-fab.com",
+    quoteMethod: "email-and-form",
     lastVerified: verified,
   },
   {
@@ -772,6 +834,7 @@ const listed: Shop[] = [
       "Tempe product-development firm, not a production factory. In-house machines listed: SLA, FDM, PolyJet, projection SLA, and SLS, plus a 3-axis mill and a lathe. Design for manufacturability is in their capabilities table. They also resell Ansys and Stratasys tools. MOQ is classified at 1. Other offices include Lakewood, Colorado and Albuquerque.",
     rfqExtra: ["Say print versus a machined part. The mill is a development lab, not a production cell."],
     websiteUrl: "https://www.padtinc.com/",
+    rfqEmail: "3dprint@padtinc.com",
     lastVerified: verified,
   },
   {
@@ -793,6 +856,8 @@ const listed: Shop[] = [
       "On-demand manufacturer. The homepage lists CNC, injection molding, SLA, SLS, cast urethane, direct metal printing, and sheet metal, and it invites a file upload for prototypes and low quantities. A 2026 company post describes a Seattle headquarters and plants in the US and Europe. MOQ is classified at 1. A DFM offer was not on the homepage. Customer-count claims on that page are omitted. Xcentric's site also prints a Quickparts sales address.",
     rfqExtra: ["Confirm the plant and whether the quote is Quickparts or Xcentric."],
     websiteUrl: "https://www.quickparts.com/",
+    rfqEmail: "support@quickparts.com",
+    quoteMethod: "instant-quote",
     lastVerified: verified,
   },
   {
@@ -815,6 +880,9 @@ const listed: Shop[] = [
       "Tualatin shop, south of Portland. The site publishes HP MJF, SLA, and FDM, plus thermoforming, injection molding, and CNC. One-off prototypes are named in the copy, and engineering review is part of the process. The 5-day figure is for printing, not for a new injection or thermoform tool. Review quotes and customer counts on the homepage are omitted here.",
     rfqExtra: ["If this is a thermoform tool or an injection tool, do not use the 5-day print lead."],
     websiteUrl: "https://www.rapidmade.com/",
+    rfqEmail: "info@rapidmade.com",
+    acceptedFormats: ["IGES","SLDPRT","STEP","STL"],
+    quoteMethod: "instant-quote",
     lastVerified: verified,
   },
 ];

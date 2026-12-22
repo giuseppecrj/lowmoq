@@ -1912,7 +1912,13 @@ dialog.sheet-dialog {
   line-height: 1.35;
 }
 
-.shop-entry-action { margin-top: 16px; }
+.shop-entry-action {
+  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 12px 18px;
+}
 
 .claimed-mark {
   font-family: var(--mono);

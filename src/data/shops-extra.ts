@@ -22,6 +22,7 @@ export const extraShops: Shop[] = [
     notes:
       "Billerica headquarters, with more plants in Billerica, Waltham, and Oxford, Connecticut. Anodizing, plating, and passivation are published, and powder coat is at the 4D building. Prototypes are named. A piece minimum was not published, so the MOQ is classified. AOTCO Labs is the in-house process group.",
     websiteUrl: "https://www.aotco.com/",
+    quoteMethod: "web-form",
     lastVerified: verified,
   },
   {
@@ -43,6 +44,8 @@ export const extraShops: Shop[] = [
     notes:
       "Mulino PCB fabricator. The homepage names quickturn prototypes, standard boards, flex, and assembly, all described as made in the US. A piece minimum was not published, so the MOQ is classified. Engineering collaboration is published. Order counts on that page are omitted. A second plant is mentioned without a street.",
     websiteUrl: "https://www.sunstone.com/",
+    rfqEmail: "support@sunstone.com",
+    quoteMethod: "instant-quote",
     lastVerified: verified,
   },
   {
@@ -64,6 +67,7 @@ export const extraShops: Shop[] = [
     notes:
       "Aurora headquarters, with more US plants in Santa Clara, Orange, Placentia, Chandler, and Maple Grove. Standard-technology quantity is published as 1 to 1000 and up. DFM is a named service. Non-ITAR high volume can move to offshore partners. The site is also reached at 4pcb.com.",
     websiteUrl: "https://www.4pcb.com/",
+    quoteMethod: "email-and-form",
     lastVerified: verified,
   },
   {
@@ -86,6 +90,9 @@ export const extraShops: Shop[] = [
       "Canby assembly shop. The FAQ prints a minimum order of one, from a single prototype through mid-volume. They do not fabricate bare boards. ASC Sunstone supplies boards, and volume work can move to the parent, Milwaukee Electronics. A full engineering review is optional. A limited review is the lighter check.",
     rfqExtra: ["This shop assembles. Ask who fabricates the bare board."],
     websiteUrl: "https://www.screamingcircuits.com/",
+    rfqEmail: "sales@screamingcircuits.com",
+    acceptedFormats: ["BOM","Gerber"],
+    quoteMethod: "instant-quote",
     lastVerified: verified,
   },
   {
@@ -107,6 +114,8 @@ export const extraShops: Shop[] = [
     notes:
       "Fremont plant, about 30,000 square feet, building boards since 1975. InstantDFM, prototyping, fabrication, and assembly are published. A piece minimum was not published, so the MOQ is classified. Some assembly is described as running with EMS partners.",
     websiteUrl: "https://bayareacircuits.com/",
+    rfqEmail: "support@bacircuits.com",
+    quoteMethod: "instant-quote",
     lastVerified: verified,
   },
   {
@@ -149,6 +158,8 @@ export const extraShops: Shop[] = [
     notes:
       "Enclosure catalog. The HN series is manufactured in Avon, Ohio, and the homepage says most of the plastic enclosures are made in Ohio. CNC machining, digital printing, and laser marking modify stock boxes. A street address was not on the homepage. Star widgets on that page are omitted.",
     websiteUrl: "https://www.polycase.com/",
+    rfqEmail: "sales@polycase.com",
+    quoteMethod: "instant-quote",
     lastVerified: verified,
   },
   {
@@ -170,6 +181,8 @@ export const extraShops: Shop[] = [
     notes:
       "Dayton finishing plant. Shipping is also published at 2200 East First Street. The homepage lists plating, hard-chrome grinding, thermal spray, and an in-house research group. Anodize is not named on that page, so read this row as finishing rather than a confirmed anodize line. A piece minimum was not published. The plant reads as production work, so the MOQ is classified above 50.",
     websiteUrl: "https://www.techmetals.com/",
+    rfqEmail: "quoting@techmetals.com",
+    quoteMethod: "email-and-form",
     lastVerified: verified,
   },
   {
@@ -191,6 +204,8 @@ export const extraShops: Shop[] = [
     notes:
       "Vancouver, Washington injection molder and mold maker since 1971. Design and prototyping are published services, and the molds are described as built in the US. A piece minimum was not published, so the MOQ is classified. A retention rate and customer quotes on the homepage are omitted.",
     websiteUrl: "https://rexplastics.com/",
+    rfqEmail: "service@rexplastics.com",
+    quoteMethod: "email-and-form",
     lastVerified: verified,
   },
   {
@@ -211,6 +226,7 @@ export const extraShops: Shop[] = [
     notes:
       "Arlington, Vermont headquarters, with more plants in East Arlington, Cavendish, Inman, South Carolina, and Statesville, North Carolina. Injection volumes are published from 5 to 5 million. CNC, sheet metal, laser cutting, bending, and welding are on the same page. DFM is named. A street was not on the homepage.",
     websiteUrl: "https://www.mack.com/",
+    quoteMethod: "email-and-form",
     lastVerified: verified,
   },
   {
@@ -232,6 +248,7 @@ export const extraShops: Shop[] = [
     notes:
       "Orchard Park architectural terra cotta shop. Custom pieces, glaze, and samples are published. A piece count was not published, so the MOQ is classified. Technical information is offered with the estimate. This is a project shop, not a parts catalog.",
     websiteUrl: "https://bostonvalley.com/",
+    rfqEmail: "sales@bostonvalley.com",
     lastVerified: verified,
   },
   {
@@ -253,6 +270,8 @@ export const extraShops: Shop[] = [
     notes:
       "Toledo mold builder and injection molder. Prototype tools, repairs, and production tools are published, and the copy describes proof-of-concept work through production. A piece minimum was not published, so the MOQ is classified. A testimonial and running counters on the homepage are omitted.",
     websiteUrl: "https://www.basilius.com/",
+    rfqEmail: "contact@basilius.com",
+    quoteMethod: "email-and-form",
     lastVerified: verified,
   },
   {
@@ -274,6 +293,7 @@ export const extraShops: Shop[] = [
     notes:
       "Willoughby enclosure plant, with an office in Phoenix. The catalog sells individual boxes, and cutouts on many of them are published as a 5-day modification. They also publish that more than 90 percent of inventory can ship the same day. This is a stock-enclosure shop with modifications, not a custom chassis program.",
     websiteUrl: "https://www.budind.com/",
+    quoteMethod: "email-and-form",
     lastVerified: verified,
   },
   {
@@ -295,6 +315,8 @@ export const extraShops: Shop[] = [
     notes:
       "La Crosse shop for custom cabinet doors, drawer boxes, moldings, and components, supplying cabinetmakers since 1982. A sample program is published. A piece minimum was not published, so the MOQ is classified. Homeowners are pointed at a referral form rather than a direct parts counter.",
     websiteUrl: "https://walzcraft.com/",
+    rfqEmail: "customersupport@walzcraft.com",
+    quoteMethod: "email-and-form",
     lastVerified: verified,
   },
   {
@@ -337,6 +359,8 @@ export const extraShops: Shop[] = [
     notes:
       "Farmington Hills shop for large nylon additive prototypes, sold as RapidNylon. The homepage describes functional prototype parts rather than a production contract. A piece minimum was not published, so the MOQ is classified. A DFM offer was not on the pages checked.",
     websiteUrl: "https://www.synergeering.com/",
+    rfqEmail: "project@synergeering.com",
+    quoteMethod: "email-and-form",
     lastVerified: verified,
   },
   {
@@ -358,6 +382,8 @@ export const extraShops: Shop[] = [
     notes:
       "Fredericksburg prototype shop, also called ART, for stereolithography, cast urethane, and silicone tooling. The homepage prints those two turn bands. A piece minimum was not published, so the MOQ is classified. Case-study quantities and a customer total on that page are omitted.",
     websiteUrl: "https://www.artcorp.com/",
+    rfqEmail: "rapid@artcorp.com",
+    quoteMethod: "email-and-form",
     lastVerified: verified,
   },
   {
@@ -379,6 +405,7 @@ export const extraShops: Shop[] = [
     notes:
       "Garment District studio. The New York floor is published at 40 pieces per style. Pattern, grading, and sourcing are offered. Larger lots can be placed in South Korea or other plants in Asia, so ask which building sews the run. A one-piece production offer was not on the production page.",
     websiteUrl: "https://final-row.com/",
+    quoteMethod: "web-form",
     lastVerified: verified,
   },
   {
@@ -400,6 +427,8 @@ export const extraShops: Shop[] = [
     notes:
       "Brooklyn sample room and small-run factory at the Brooklyn Fashion + Design Accelerator, inside the Pratt complex on Flushing Avenue. Production is published as 1 to 50 pieces. Pattern, grading, and a muslin are part of sample development. They do not make swimwear, lingerie, or athletic wear.",
     websiteUrl: "https://bkaccelerator.com/",
+    acceptedFormats: ["PDF"],
+    quoteMethod: "web-form",
     lastVerified: verified,
   },
   {
@@ -442,6 +471,8 @@ export const extraShops: Shop[] = [
     notes:
       "Shelbyville micro-molding plant with in-house tooling and a cleanroom claim. The homepage describes high-volume production and does not print a piece floor or a prototype offer. The MOQ is classified above 50. ISO 9001 and ISO 13485 are claimed.",
     websiteUrl: "https://www.makuta.com/",
+    rfqEmail: "info@makuta.com",
+    quoteMethod: "email-and-form",
     lastVerified: verified,
   },
   {
@@ -463,6 +494,8 @@ export const extraShops: Shop[] = [
     notes:
       "Garment District cut-and-sew shop since 1996, in house on West 38th Street. The production floor is published at 50 pieces, and denim or cotton can differ. One sample, including a muslin on the pattern-development path, is made before production pricing. Pattern work is offered.",
     websiteUrl: "https://www.carina-ny.com/",
+    rfqEmail: "paula@carina-ny.com",
+    quoteMethod: "email-and-form",
     lastVerified: verified,
   },
   {
@@ -483,6 +516,8 @@ export const extraShops: Shop[] = [
     notes:
       "Newport, New Hampshire investment foundry, part of Sturm, Ruger. The facility page names alloy steel, stainless steel, and austempered ductile iron, and says foundry engineers work the gating and the machine features. A piece minimum and a prototype quantity were not on that page, so the MOQ is classified above 50. A street was not on the page. The page copyright is 2015; it still answered in December 2026.",
     websiteUrl: "https://www.ruger.com/casting/",
+    rfqEmail: "info@pinetreecastings.com",
+    quoteMethod: "email-only",
     lastVerified: verified,
   },
   {
@@ -504,6 +539,7 @@ export const extraShops: Shop[] = [
     notes:
       "Chatsworth investment foundry. Prototype castings are printed as wax patterns in house and can be poured in as little as one week. Engineers are part of the quote. A piece minimum was not published, so the MOQ is classified. The page describes aerospace, defense, and medical work.",
     websiteUrl: "https://protocastjlc.com/",
+    rfqEmail: "jlcsales@protocastjlc.com",
     lastVerified: verified,
   },
   {
@@ -525,6 +561,9 @@ export const extraShops: Shop[] = [
     notes:
       "Layton laser and press-brake shop. The prototyping page says there is no minimum and that one part is a valid order, cut on the same machines used for production. FoxQuote checks bends in the file. Engineering and a DFM review are offered.",
     websiteUrl: "https://foxfablaser.com/",
+    rfqEmail: "sales@foxfablaser.com",
+    acceptedFormats: ["DXF","SLDPRT","STEP"],
+    quoteMethod: "instant-quote",
     lastVerified: verified,
   },
   {
@@ -549,6 +588,9 @@ export const extraShops: Shop[] = [
       "Altamonte Springs additive shop in the Orlando area. The about page prints 85+ FDM production printers and 30+ engineering materials. FDM is the core process; SLA is in-house on Formlabs Form 3/3+ and Nexa XiP. The homepage says no minimum orders, from single prototypes to production runs. Design for additive and DFM consults are published. CNC and molding, when a better fit, go to partners. SLS is not offered.",
     rfqExtra: ["Instant quotes want STL or OBJ. STEP, STP, and 3MF are accepted up to 100MB."],
     websiteUrl: "https://chateletusa.com/",
+    rfqEmail: "jacob@chateletmanufacturing.com",
+    acceptedFormats: ["3MF","OBJ","STEP","STL","STP"],
+    quoteMethod: "instant-quote",
     lastVerified: "2026-12-21",
   },
   {
@@ -584,6 +626,9 @@ export const extraShops: Shop[] = [
       "Lake City CNC mill, surface grind, and turning shop run by one machinist. The contact page names a one-off prototype or a production run. Machines listed are a Haas VF-2, a ProtoTRAK knee mill, Chevalier and Boyar-Schultz surface grinders, and a Hardinge chucking lathe. Composite work covers G10/FR4, G11/FR5, Isola 370HR, ULTEM, and phenolic. A piece minimum was not published, so the MOQ is classified. A street address and a DFM offer were not on the pages checked.",
     rfqExtra: ["STEP, PDF, or DXF files are preferred."],
     websiteUrl: "https://www.poellerprecision.com/",
+    rfqEmail: "poellerprecision@gmail.com",
+    acceptedFormats: ["DXF","PDF","STEP"],
+    quoteMethod: "email-and-form",
     lastVerified: "2026-12-21",
   },
   {
@@ -606,6 +651,8 @@ export const extraShops: Shop[] = [
       "Swiss lathe and turn-mill shop. A 2020 post on their site places the factory in Eastman, in Middle Georgia; the about page still describes a Middle Georgia HUBZone plant. The Atlanta line at 1700 Northside Dr, Suite A7 PMB 864 is the mailing address. The homepage prints high mix, low volume, from 1 piece prototypes, with Swiss work from .020 in to 2.0 in diameter. The Swiss page prints .010 in to 1.25 in. Turn-mill covers larger diameters, including short-run and prototype parts on Haas. Design for manufacturing support is listed. ITAR registration is claimed on the homepage.",
     rfqExtra: ["Say Swiss lathe or turn-mill. Diameter decides which machine they name."],
     websiteUrl: "https://acclaimaero.com/",
+    rfqEmail: "sales@acclaimaero.com",
+    quoteMethod: "email-and-form",
     lastVerified: "2026-12-21",
   },
   {
@@ -628,6 +675,9 @@ export const extraShops: Shop[] = [
       "North Augusta assembly and design shop. The homepage lists PCB design, US-based PCB assembly, and rapid prototyping, and says whether you need three or a thousand boards. The assembly-order page prints no minimums on the prototyping tier. DFM consulting is named. Their panelization notes mention stencil and pick-and-place machines. Bare-board fabrication is not claimed in house; they recommend outside board vendors. The floor is not open to the public.",
     rfqExtra: ["This shop assembles. Ask who fabricates the bare board. They require 10% overage on boards."],
     websiteUrl: "https://cybercitycircuits.com/",
+    rfqEmail: "sales@cybercitycircuits.com",
+    acceptedFormats: ["Gerber"],
+    quoteMethod: "email-only",
     lastVerified: "2026-12-21",
   },
   {
@@ -650,6 +700,8 @@ export const extraShops: Shop[] = [
     notes:
       "Family-owned Hampshire, IL machine shop since 1977. ISO 9001:2015, CAGE 7YQP9, DUNS 087546156, and a DLA-registered small business. The floor runs 3-axis CNC machining centers with pallet changers, a 5-axis lathe, and in-house Charmilles Wire EDM to 0.0002 in, plus welding and light fabrication. The homepage prints one-off components through high volume production, and Prototyping & Development. Capabilities list engineering and design for manufacture, with direct communication to engineer-operators. The ISO scope names metal and casting products.",
     websiteUrl: "https://www.centertoolco.com/",
+    rfqEmail: "service@centertoolco.com",
+    quoteMethod: "email-only",
     lastVerified: "2026-12-22",
   },
   {
@@ -681,6 +733,9 @@ export const extraShops: Shop[] = [
       "USMC veteran-owned industrial additive manufacturing floor in Kansas City, MO. Instant quotes cover 1 part to small runs from STEP, STL, 3MF, or OBJ uploads up to 150 MB. Production quotes are for 100+ parts. Build volume is 340 × 320 × 340 mm per print; larger parts as assemblies. Tolerances are ±0.1 mm under 50 mm and ±0.2 mm to 200 mm. Finishing includes sanding, vapor smoothing of ABS and ASA, M2–M6 heat-set inserts, and annealing. Painting and coating are not offered. On-site 3D scanning, dimensional checks with calipers, pin gauges, and 3D-scan compare, and FAI/PPAP scoped per job. Material advice, multi-material quotes, first article approval, NDA on request, and Material CoC on request are published.",
     rfqExtra: ["Instant quotes want STEP, STL, 3MF, or OBJ, up to 150 MB."],
     websiteUrl: "https://allanind.com/",
+    rfqEmail: "hello@allanind.com",
+    acceptedFormats: ["3MF","OBJ","STEP","STL"],
+    quoteMethod: "instant-quote",
     lastVerified: "2026-12-22",
   },
   {
@@ -713,6 +768,8 @@ export const extraShops: Shop[] = [
     notes:
       "Women-owned small business in Augusta, WI operating since 1986, ISO 9001:2015 QMS certified. CNC turning, CNC milling, multitasking machining, and deep-hole drilling, plus value-added assembly, tag-and-bag, and surface finishing for aerospace, medical, robotics, electronics, energy, and industrial applications. The contact page prints specializing in precision machining, short runs, and quick turnaround. The small-batch page names prototype machining. The parts page lists cold rolled steel, 4140, 8620 bearing steel, Inconel, Monel, titanium, stainless steels, aluminum, brass, and bronze. A piece minimum was not published, so the MOQ is classified. A DFM offer was not on the pages checked. Quote requests go through the contact page.",
     websiteUrl: "https://www.mrsmachiningco.com/",
+    rfqEmail: "quotes@mrsmachiningco.com",
+    quoteMethod: "email-and-form",
     lastVerified: "2026-12-22",
   },
   {
@@ -750,6 +807,8 @@ export const extraShops: Shop[] = [
     notes:
       "Independent Central Florida shop in Orange City, FL. CAGE 16FY2, UEI DFBHPMFUGMH7, and CMMC Level 1 compliance. In-house 3-axis CNC milling on a Tormach 1500MX (20×14×14 in) and PCNC 440 (10×6.25×10 in), and FDM 3D printing on a Bambu Lab H2D (300×320×325 mm) and P1S (256×256×256 mm), plus hardware installation and light assembly. Facilitates laser cutting, sheet metal bending, anodizing, plating/chem film, and heat treating. The homepage prints Prototype & Small Batch Production and one-off prototype or repeat production parts. CAD model reviews, design feedback, design assistance, and reverse engineering are listed.",
     websiteUrl: "https://www.precisioncoremfg.com/",
+    rfqEmail: "rfq@precisioncoremfg.com",
+    quoteMethod: "email-and-form",
     lastVerified: "2026-12-22",
   },
 ];

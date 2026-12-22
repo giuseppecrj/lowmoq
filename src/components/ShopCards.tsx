@@ -8,6 +8,8 @@ import {
   processMeta,
   type Shop,
 } from "@/lib/catalog";
+import type { RfqEmailDraft } from "@/lib/rfq-email";
+import { RfqMailto } from "./RfqMailto";
 import { ShortlistButton } from "./ShortlistButton";
 
 function processLine(shop: Shop): string {
@@ -28,7 +30,15 @@ function moqLine(shop: Shop): string {
   return String(shop.minMoq);
 }
 
-export function ShopCards({ rows, claimedIds = [] }: { rows: Shop[]; claimedIds?: string[] }) {
+export function ShopCards({
+  rows,
+  claimedIds = [],
+  rfq,
+}: {
+  rows: Shop[];
+  claimedIds?: string[];
+  rfq?: RfqEmailDraft;
+}) {
   return (
     <ul className="phone-cards shop-index">
       {rows.map((shop) => (
@@ -59,9 +69,16 @@ export function ShopCards({ rows, claimedIds = [] }: { rows: Shop[]; claimedIds?
                   <dt>Lead</dt>
                   <dd>{leadLine(shop)}</dd>
                 </div>
+                {shop.acceptedFormats?.length ? (
+                  <div>
+                    <dt>Files</dt>
+                    <dd>{shop.acceptedFormats.join(", ")}</dd>
+                  </div>
+                ) : null}
               </dl>
             </Link>
             <div className="phone-card-action shop-entry-action">
+              {shop.rfqEmail ? <RfqMailto className="text-link" shop={shop} draft={rfq} /> : null}
               <ShortlistButton shopId={shop.id} quiet />
             </div>
           </article>

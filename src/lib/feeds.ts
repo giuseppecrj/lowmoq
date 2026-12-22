@@ -111,6 +111,9 @@ export function llmsFullText(): string {
         `- Published MOQ: ${moq == null ? "unpublished" : String(moq)}`,
         `- Lead time: ${shop.typicalLeadTime}`,
         `- Certifications claimed: ${certs.length ? certs.join(", ") : "none recorded"}`,
+        `- RFQ email: ${shop.rfqEmail ?? "none recorded"}`,
+        `- Accepted files: ${shop.acceptedFormats?.length ? shop.acceptedFormats.join(", ") : "none recorded"}`,
+        `- Quote intake: ${shop.quoteMethod ?? "none recorded"}`,
         `- URL: ${SITE_ORIGIN}/shop/${shop.id}`,
       ].join("\n");
     })

@@ -1,5 +1,6 @@
 import { shops } from "@/data/shops";
 import { SITE_ORIGIN, type Shop } from "./catalog";
+import { buildRfqEmail } from "./rfq-email";
 import { shopPath } from "./site";
 import { filterPublicShops, publicShop, type ShopQuery } from "./shops-api";
 
@@ -57,6 +58,23 @@ const TOOLS = [
       required: ["slug"],
     },
   },
+  {
+    name: "draft_rfq",
+    description:
+      "Draft a machinist-ready RFQ email for one shop. Returns the verified rfqEmail when the catalog has one, plus subject, body, and a mailto URL.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        slug: { type: "string", description: "Shop slug, for example meer-precision." },
+        process: { type: "string", description: "Process id or label, for example cnc-machining." },
+        quantity: { type: "string", description: "Piece quantity for this RFQ." },
+        material: { type: "string", description: "Material and finish." },
+        targetDate: { type: "string", description: "Target ship date." },
+        notes: { type: "string", description: "Extra notes for the shop." },
+      },
+      required: ["slug"],
+    },
+  },
 ] as const;
 
 function rpcResult(id: JsonRpcId, result: unknown) {
@@ -90,6 +108,9 @@ function searchHit(shop: Shop) {
     typicalLeadTime: row.typicalLeadTime,
     websiteUrl: row.websiteUrl,
     url: `${SITE_ORIGIN}${shopPath(shop.id)}`,
+    rfqEmail: row.rfqEmail,
+    acceptedFormats: row.acceptedFormats,
+    quoteMethod: row.quoteMethod,
   };
 }
 
@@ -167,6 +188,45 @@ function callGet(args: Record<string, unknown>): ToolResult | { error: string } 
   return textResult(shopRecord(shop));
 }
 
+function optionalText(args: Record<string, unknown>, key: string): string | { error: string } | undefined {
+  if (args[key] == null) return undefined;
+  if (typeof args[key] !== "string") return { error: `${key} must be a string.` };
+  return args[key];
+}
+
+function callDraft(args: Record<string, unknown>): ToolResult | { error: string } {
+  const slug = typeof args.slug === "string" ? args.slug.trim() : "";
+  if (!slug) return { error: "slug is required." };
+  const shop = shops.find((item) => item.id === slug);
+  if (!shop) return textResult({ error: "Shop not found." }, true);
+  const process = optionalText(args, "process");
+  const quantity = optionalText(args, "quantity");
+  const material = optionalText(args, "material");
+  const targetDate = optionalText(args, "targetDate");
+  const notes = optionalText(args, "notes");
+  for (const value of [process, quantity, material, targetDate, notes]) {
+    if (value && typeof value === "object" && "error" in value) return value;
+  }
+  const draft = buildRfqEmail(shop, {
+    process: typeof process === "string" ? process : undefined,
+    quantity: typeof quantity === "string" ? quantity : undefined,
+    material: typeof material === "string" ? material : undefined,
+    targetDate: typeof targetDate === "string" ? targetDate : undefined,
+    notes: typeof notes === "string" ? notes : undefined,
+  });
+  return textResult({
+    slug: shop.id,
+    shopName: shop.name,
+    rfqEmail: shop.rfqEmail ?? null,
+    quoteMethod: shop.quoteMethod ?? null,
+    acceptedFormats: shop.acceptedFormats ?? [],
+    subject: draft.subject,
+    body: draft.body,
+    mailtoUrl: draft.mailtoUrl || null,
+    websiteUrl: shop.websiteUrl,
+  });
+}
+
 function initialize(id: JsonRpcId, params: unknown) {
   const requested = isRecord(params) && typeof params.protocolVersion === "string" ? params.protocolVersion : PROTOCOL;
   const protocolVersion = SUPPORTED.has(requested) ? requested : PROTOCOL;
@@ -191,6 +251,11 @@ function toolsCall(id: JsonRpcId, params: unknown) {
   }
   if (params.name === "get_shop") {
     const result = callGet(args);
+    if ("error" in result && !("content" in result)) return rpcError(id, -32602, result.error);
+    return rpcResult(id, result);
+  }
+  if (params.name === "draft_rfq") {
+    const result = callDraft(args);
     if ("error" in result && !("content" in result)) return rpcError(id, -32602, result.error);
     return rpcResult(id, result);
   }

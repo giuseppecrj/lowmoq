@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import { ClaimForm } from "@/components/ClaimForm";
 import { OutboundLink } from "@/components/OutboundLink";
+import { RfqMailto } from "@/components/RfqMailto";
 import { CopyChecklist } from "@/components/CopyChecklist";
 import { DispatchSignup } from "@/components/DispatchSignup";
 import { RfqBuilder } from "@/components/RfqBuilder";
@@ -19,6 +20,7 @@ import {
   placeLine,
   processMeta,
   prototypeLabel,
+  quoteMethodLabel,
   regionMeta,
   shopPageCopy,
   verifiedLabel,
@@ -126,12 +128,31 @@ export default async function ShopPage({ params }: { params: Promise<Params> }) 
             <dd>{shop.tolerance}</dd>
           </div>
         ) : null}
+        {shop.quoteMethod ? (
+          <div className="spec-row">
+            <dt>Quote intake</dt>
+            <dd>{quoteMethodLabel(shop.quoteMethod)}</dd>
+          </div>
+        ) : null}
+        {shop.acceptedFormats?.length ? (
+          <div className="spec-row">
+            <dt>Accepted files</dt>
+            <dd>{shop.acceptedFormats.join(", ")}</dd>
+          </div>
+        ) : null}
+        {shop.rfqEmail ? (
+          <div className="spec-row">
+            <dt>RFQ email</dt>
+            <dd>{shop.rfqEmail}</dd>
+          </div>
+        ) : null}
       </dl>
       <p className="notes">{buyerSummary(shop.notes, 600)}</p>
       <div className="shop-actions">
         <OutboundLink className="btn btn-signal" shopSlug={shop.id} href={shop.websiteUrl}>
           Visit shop website
         </OutboundLink>
+        {shop.rfqEmail ? <RfqMailto className="btn" shop={shop} /> : null}
         <a className="btn" href="#request-quote">
           Request quote
         </a>

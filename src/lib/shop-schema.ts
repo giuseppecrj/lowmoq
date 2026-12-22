@@ -1,4 +1,4 @@
-import { PROCESSES, REGIONS, type RegionId, type Shop } from "./catalog";
+import { PROCESSES, QUOTE_METHODS, REGIONS, type RegionId, type Shop } from "./catalog";
 
 const PROCESS_IDS = new Set<string>(PROCESSES.map((item) => item.id));
 const REGION_IDS = new Set<string>(REGIONS.map((item) => item.id));
@@ -21,6 +21,8 @@ const BANNED = [/satisfied customers/i, /trusted by/i, /★/, /google reviews/i,
 
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const CODE = /^\d{2,4}$/;
+const EMAIL = /^[a-z0-9](?:[a-z0-9._%+-]{0,62}[a-z0-9])?@[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)+$/i;
+const QUOTE_METHOD_IDS = new Set<string>(QUOTE_METHODS.map((item) => item.id));
 
 function isoDate(value: string): boolean {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
@@ -124,8 +126,23 @@ export function validateShops(shops: readonly Shop[]): string[] {
       const year = Number(shop.lastVerified.slice(0, 4));
       if (year < 2024 || year > maxYear) fail("lastVerified year");
     }
+    if (shop.rfqEmail !== undefined) {
+      if (typeof shop.rfqEmail !== "string" || !EMAIL.test(shop.rfqEmail) || shop.rfqEmail.length > 120) {
+        fail("rfqEmail");
+      }
+    }
+    if (shop.acceptedFormats !== undefined) {
+      if (
+        !Array.isArray(shop.acceptedFormats) ||
+        shop.acceptedFormats.length < 1 ||
+        shop.acceptedFormats.some((item) => typeof item !== "string" || item.trim().length < 1 || item !== item.trim())
+      ) {
+        fail("acceptedFormats");
+      }
+    }
+    if (shop.quoteMethod !== undefined && !QUOTE_METHOD_IDS.has(shop.quoteMethod)) fail("quoteMethod");
 
-    const blob = JSON.stringify(shop);
+    const blob = JSON.stringify({ ...shop, rfqEmail: undefined });
     if (blob.includes("@")) fail("email address in a shop record");
     for (const pattern of BANNED) {
       if (pattern.test(blob)) fail(`banned phrase ${pattern}`);

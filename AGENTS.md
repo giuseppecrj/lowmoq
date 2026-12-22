@@ -18,7 +18,7 @@ Next.js 16 App Router, React 19, TypeScript, IBM Plex Sans + IBM Plex Mono. Shop
 - `src/app/desk/page.tsx` — ledger UI. `POST /api/desk` with `{ "token" }` must match `LOWMOQ_DESK_TOKEN` or `SHORTRUN_DESK_TOKEN` (timing-safe). No public read of emails. Never commit a token. The desk lists submissions, claims, subscribers, and partner inquiries.
 - `src/data/shops.ts`, `src/data/shops-extra.ts` — the catalog. `src/lib/catalog.ts` — types. `src/lib/shop-schema.ts` — the rules `validate` enforces. Public MOQ copy says the minimum order is not published when the shop did not print a floor. Prototype availability is a separate field. Catalog notes still say classified. `/moq/*` lists published minimums only.
 - `src/data/field-notes.ts` — blog posts. `src/app/blog` — the index and each post. `src/app/notes` 301s the old URLs. `POST /api/subscribe` writes `newsletter_subscribers`.
-- Shortlist, compare, and the RFQ builder are client-side (`localStorage` key `lowmoq-shortlist`). Shops have no public email, so the RFQ links the shop website.
+- Shortlist, compare, and the RFQ builder are client-side (`localStorage` key `lowmoq-shortlist`). When `rfqEmail` is verified, shop and find pages offer Email RFQ. Otherwise the RFQ links the shop website.
 - `migrations/` — intake, newsletter, and partner tables. Do not put shop rows in the database. Approving a filing does not insert a public row. Approving a claim sets the Claimed & Verified mark and does not overwrite the published spec. Fresh D1 uses `migrations/d1/001_init.sql`. An existing D1 database also needs `migrations/d1/002_partner.sql` and `migrations/d1/003_lead_events.sql`.
 
 ## Commands
@@ -52,7 +52,7 @@ Add or edit a shop only from that shop’s own site. Set `lastVerified` to the d
 - MOQ bands are `1–10` (published floor ≤10), `11–50` (11 through 50), and `51+` (floor ≥51, slug `50-plus`). Unpublished floors are not placed in a band. Do not add a student or thesis label.
 - Lead bands are derived from `typicalLeadTime`: the earlier of “day” or “week”, otherwise quoted. Do not hand-edit a separate lead field.
 - Material families are derived from `materials`. Example URL: `?process=injection-molding&moq=50-plus&state=fl`.
-- No reviews, star ratings, customer counts, or email addresses in a shop record.
+- No reviews, star ratings, or customer counts. `rfqEmail` is allowed only when the shop’s quote page prints that address.
 - Run `npm run validate` after every catalog edit.
 
 ## Design

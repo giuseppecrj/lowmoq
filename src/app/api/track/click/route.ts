@@ -3,6 +3,7 @@ import { shops } from "@/data/shops";
 import { sql } from "@/lib/db";
 import { clientHash, hitLimited, readBody } from "@/lib/guard";
 import { sameShopHost, withUtm } from "@/lib/outbound";
+import { isShopMailto } from "@/lib/rfq-email";
 
 export const runtime = "nodejs";
 
@@ -20,7 +21,14 @@ export async function POST(req: Request) {
   const targetUrl = clean(record.targetUrl, 500);
   const sourcePath = clean(record.sourcePath, 200);
   const processFilter = clean(record.processFilter, 80);
-  if (!shop || !sameShopHost(targetUrl, shop.websiteUrl)) return new Response(null, { status: 204 });
+  const source = clean(record.source, 40);
+  const rfq = source === "rfq_mailto";
+  if (!shop) return new Response(null, { status: 204 });
+  if (rfq) {
+    if (!shop.rfqEmail || !isShopMailto(targetUrl, shop.rfqEmail)) return new Response(null, { status: 204 });
+  } else if (!sameShopHost(targetUrl, shop.websiteUrl)) {
+    return new Response(null, { status: 204 });
+  }
   if (hitLimited(`click:${clientHash(req)}`, 120)) return new Response(null, { status: 204 });
 
   try {
@@ -31,8 +39,8 @@ export async function POST(req: Request) {
         randomUUID(),
         shop.id,
         sourcePath.startsWith("/") ? sourcePath : "/",
-        processFilter || null,
-        withUtm(targetUrl, "directory"),
+        processFilter || (rfq ? "rfq_mailto" : null),
+        rfq ? targetUrl : withUtm(targetUrl, "directory"),
       ],
     );
   } catch {

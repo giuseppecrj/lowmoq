@@ -40,7 +40,16 @@ test("public shop API filters, tags agent links, and 404s unknown slugs", async 
   const payload = (await response.json()) as {
     count: number;
     source: string;
-    shops: { slug: string; kind: string; publishedMoq: number | null; websiteUrl: string; lowmoqUrl: string }[];
+    shops: {
+      slug: string;
+      kind: string;
+      publishedMoq: number | null;
+      websiteUrl: string;
+      lowmoqUrl: string;
+      rfqEmail: string | null;
+      acceptedFormats: string[];
+      quoteMethod: string | null;
+    }[];
   };
   assert.equal(payload.source, "https://lowmoq.org");
   assert.ok(payload.count >= 1);
@@ -51,6 +60,9 @@ test("public shop API filters, tags agent links, and 404s unknown slugs", async 
   assert.match(badger.websiteUrl, /utm_source=lowmoq/);
   assert.match(badger.websiteUrl, /utm_medium=agent/);
   assert.equal(badger.lowmoqUrl, "https://lowmoq.org/shop/partsbadger");
+  assert.equal(badger.rfqEmail, "sales@parts-badger.com");
+  assert.deepEqual(badger.acceptedFormats, []);
+  assert.equal(badger.quoteMethod, "instant-quote");
 
   const one = await shopOne(new Request("https://lowmoq.org/api/shops/partsbadger"), {
     params: Promise.resolve({ slug: "partsbadger" }),
@@ -72,6 +84,8 @@ test("openapi, llms-full, find pages, and agents path are published", async () =
   const full = await llmsFull().text();
   assert.match(full, /## PartsBadger/);
   assert.match(full, /Published MOQ: 1/);
+  assert.match(full, /RFQ email: sales@parts-badger.com/);
+  assert.match(full, /Quote intake: instant-quote/);
   assert.equal(full.includes("classified"), false);
   assert.equal((full.match(/^## /gm) ?? []).length, shops.length);
 
@@ -160,6 +174,26 @@ test("click tracking returns 204 and RFQ logging validates the packet", async ()
   );
   assert.equal(logged[0]?.shop_slug, "partsbadger");
   assert.match(logged[0]?.target_url ?? "", /utm_medium=directory/);
+
+  const rfqClick = await trackClick(
+    new Request("https://lowmoq.org/api/track/click", {
+      method: "POST",
+      headers: { "content-type": "application/json", "sec-fetch-site": "same-origin" },
+      body: JSON.stringify({
+        shopSlug: "meer-precision",
+        sourcePath: "/shop/meer-precision",
+        source: "rfq_mailto",
+        targetUrl: "mailto:info@meerprecision.com?subject=RFQ&body=Quantity",
+      }),
+    }),
+  );
+  assert.equal(rfqClick.status, 204);
+  const rfqLogged = await sql<{ shop_slug: string; target_url: string }>(
+    "select shop_slug, target_url from outbound_clicks where shop_slug = $1 order by created_at desc limit 1",
+    ["meer-precision"],
+  );
+  assert.equal(rfqLogged[0]?.shop_slug, "meer-precision");
+  assert.match(rfqLogged[0]?.target_url ?? "", /^mailto:info@meerprecision.com/);
 
   const refused = await logRfq(
     new Request("https://lowmoq.org/api/rfq", {
