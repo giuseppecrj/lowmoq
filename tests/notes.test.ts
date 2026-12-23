@@ -16,7 +16,7 @@ test("field notes validate and link the catalog", () => {
   assert.ok(bySlug.get("small-batch-plastics")?.links.some((link) => link.href === "/moq/50-plus"));
   assert.equal(bySlug.get("forty-eight-hour-rfq")?.title, "What to send a machine shop for a faster quote");
   assert.ok(bySlug.get("forty-eight-hour-rfq")?.links.some((link) => link.href === "/"));
-  assert.equal(fieldNotes.length, 8);
+  assert.equal(fieldNotes.length, 9);
   for (const slug of [
     "us-cnc-backlog-margin",
     "instant-quote-tolerance-trap",
@@ -28,6 +28,22 @@ test("field notes validate and link the catalog", () => {
     assert.ok(note, slug);
     assert.equal(note.published, "2026-12-21");
   }
+  const payment = bySlug.get("upfront-payment-small-batch-leverage");
+  assert.ok(payment);
+  assert.equal(payment.title, "Why offering upfront payment gets small-batch parts quoted faster");
+  assert.equal(payment.published, "2026-12-23");
+  assert.equal(payment.sourceHref, "https://x.com/MFG_SMB/status/2135433212931580353");
+  assert.ok(payment.links.some((link) => link.href === "/shop/center-tool-co"));
+  assert.ok(payment.links.some((link) => link.href === "/shop/meer-precision"));
+  assert.ok(payment.links.some((link) => link.href === "/shop/approved-sheet-metal"));
+  assert.ok(payment.links.some((link) => link.href === "/shop/partsbadger"));
+  assert.ok(payment.links.some((link) => link.href === "/shop/osh-cut"));
+  assert.ok(payment.links.some((link) => link.href === "/process/cnc-machining"));
+  assert.ok(payment.links.some((link) => link.href === "/process/sheet-metal"));
+  assert.ok(payment.links.some((link) => link.href === "/moq/1-10"));
+  assert.ok(payment.links.some((link) => link.href === "/compare/xometry-alternatives"));
+  assert.match(payment.sections[0]?.paragraphs.join(" ") ?? "", /NET30 not NET30\+/);
+  assert.match(payment.sections[2]?.paragraphs.join(" ") ?? "", /Happy to pay by card or ACH upfront/);
   assert.ok(bySlug.get("us-cnc-backlog-margin")?.links.some((link) => link.href === "/process/cnc-machining"));
   assert.ok(bySlug.get("instant-quote-tolerance-trap")?.links.some((link) => link.href === "/process/cnc-machining"));
   assert.ok(bySlug.get("5052-vs-6061-vs-7075-press-brake")?.links.some((link) => link.href === "/process/sheet-metal"));

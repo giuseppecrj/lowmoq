@@ -324,6 +324,50 @@ export const fieldNotes = [
       },
     ],
   },
+  {
+    slug: "upfront-payment-small-batch-leverage",
+    title: "Why offering upfront payment gets small-batch parts quoted faster",
+    dek: "Big OEMs stretch NET30 invoices to 60 or 90 days, and US machine shops price that delay back into their quotes. Small-batch buyers can use fast payment as real leverage.",
+    published: "2026-12-23",
+    sourceHref: "https://x.com/MFG_SMB/status/2135433212931580353",
+    sourceLabel: "Russell Winters / MFG_SMB on X, Dec 22, 2026",
+    links: [
+      { href: "/shop/center-tool-co", label: "Center Tool Co." },
+      { href: "/shop/meer-precision", label: "Meer Precision" },
+      { href: "/shop/approved-sheet-metal", label: "Approved Sheet Metal" },
+      { href: "/shop/partsbadger", label: "PartsBadger" },
+      { href: "/shop/osh-cut", label: "OSH Cut" },
+      { href: "/process/cnc-machining", label: "CNC machining" },
+      { href: "/process/sheet-metal", label: "Sheet metal" },
+      { href: "/moq/1-10", label: "Published minimum 1 to 10" },
+      { href: "/compare/xometry-alternatives", label: "Xometry alternatives" },
+    ],
+    sections: [
+      {
+        heading: "The hidden tax inside \"NET30+\"",
+        paragraphs: [
+          "Hardware founders ordering 5 to 50 pieces usually assume they have zero leverage with a US machine shop. Next to a 5,000-unit blanket purchase order from an aerospace or automotive prime, a short-run prototype looks like an annoyance.",
+          "A thread this week from Russell Winters (MFG_SMB on X), a Chicago machine shop owner, pointed at the opposite problem sitting on the shop's receivables ledger: \"The terms are NET30 not NET30+.\" In the replies, other US shop owners and advisors laid out what happens next. Large buyers routinely turn NET30 into 45, 60, or 90 days. Shops do not ignore it—they track each customer's actual days paid and quietly pad future quotes to cover the working capital they are forced to finance.",
+        ],
+      },
+      {
+        heading: "Why small buyers hold an advantage they rarely use",
+        paragraphs: [
+          "A 10-person job shop has to buy bar stock, pay machinists, and keep spindles running long before a big OEM's accounts-payable department clears an invoice. On a small prototype run, asking a shop to open a credit account and wait 45 days for payment is often enough to push your RFQ to the bottom of the stack—or trigger a steep minimum-lot charge.",
+          "Small-batch buyers do not have corporate procurement committees in the way. You can pay by credit card at order confirmation, wire 50% down on material release and 50% on shipment, or clear ACH on delivery. Saying that explicitly in the first RFQ email removes the shop's credit risk before they even open your STEP file.",
+          "That matters most at direct shops that still quote by email or web form rather than instant checkout. On LOWMOQ, direct US floors with a published MOQ of 1—like Center Tool Co. in Hampshire, Illinois (ISO 9001, email-only quoting, most jobs completed within two weeks), Meer Precision in Brooklyn, New York (email-only quoting, most waterjet work in 2–3 business days), and Approved Sheet Metal in Hudson, New Hampshire (ISO 9001, prototype parts in as little as 2–5 business days)—price real shop-floor work directly. Removing payment friction makes a small job easier to slot between larger production runs.",
+        ],
+      },
+      {
+        heading: "How to put it in your next RFQ",
+        paragraphs: [
+          "If you want instant card checkout with zero term negotiation, direct instant-quote shops like PartsBadger in Cedarburg, Wisconsin (AS9100 and ISO 9001, published MOQ 1, expedited CNC as fast as 7 days) or OSH Cut in Spanish Fork, Utah (published MOQ 1, standard prototype laser work about 3 business days) already build upfront payment into the quote flow.",
+          "When you go direct to an email-quoted shop, add one line right under quantity and alloy: \"Happy to pay by card or ACH upfront on PO confirmation; no NET terms needed.\" Pair that with a clean drawing and realistic tolerances, and you stop looking like a low-margin headache and start looking like fast, clean cash flow.",
+          "Explore direct US shops on CNC machining, Sheet metal, Published minimum 1 to 10, or our Xometry alternatives comparison.",
+        ],
+      },
+    ],
+  },
 ] satisfies FieldNote[];
 
 export function fieldNoteBySlug(slug: string): FieldNote | undefined {
