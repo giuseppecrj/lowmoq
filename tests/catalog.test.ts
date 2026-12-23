@@ -7,10 +7,14 @@ import { validateShops } from "../src/lib/shop-schema";
 
 test("directory has a real verified set and no invented social proof", () => {
   assert.deepEqual(validateShops(shops), []);
-  assert.equal(shops.length, 70);
+  assert.equal(shops.length, 74);
   assert.ok(
     shops.every(
-      (shop) => shop.lastVerified === "2026-12-18" || shop.lastVerified === "2026-12-21" || shop.lastVerified === "2026-12-22",
+      (shop) =>
+        shop.lastVerified === "2026-12-18" ||
+        shop.lastVerified === "2026-12-21" ||
+        shop.lastVerified === "2026-12-22" ||
+        shop.lastVerified === "2026-12-23",
     ),
   );
   for (const id of ["chatelet-manufacturing", "poeller-precision", "acclaim-aerospace", "cyber-city-circuits"]) {
@@ -22,6 +26,11 @@ test("directory has a real verified set and no invented social proof", () => {
     const shop = shops.find((item) => item.id === id);
     assert.ok(shop, id);
     assert.equal(shop.lastVerified, "2026-12-22");
+  }
+  for (const id of ["richardson-metals", "titan-works-manufacturing", "colky-manufacturing", "evolve-battery-systems"]) {
+    const shop = shops.find((item) => item.id === id);
+    assert.ok(shop, id);
+    assert.equal(shop.lastVerified, "2026-12-23");
   }
 });
 
