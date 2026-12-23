@@ -3,7 +3,7 @@
   "name": "lowmoq",
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat"],
-  "main": "vinext/server/fetch-handler",
+  "main": "./src/worker.ts",
   "d1_databases": [
     {
       "binding": "DB",

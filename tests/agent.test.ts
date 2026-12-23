@@ -107,11 +107,13 @@ test("partsbadger metadata leads with published facts", () => {
   const shop = shops.find((item) => item.id === "partsbadger");
   assert.ok(shop);
   const copy = shopPageCopy(shop);
-  assert.match(copy.title, /^PartsBadger — US CNC machining, Cedarburg, WI \(MOQ 1, AS9100D\) \| LOWMOQ$/);
-  assert.match(copy.description, /Published minimum order 1/);
-  assert.match(copy.description, /7 days/);
+  assert.match(copy.title, /^PartsBadger — CNC machining, MOQ 1, Cedarburg, WI$/);
+  assert.ok(copy.title.length <= 60);
+  assert.ok(copy.description.length <= 155);
+  assert.match(copy.description, /Published minimum 1/);
   assert.match(copy.description, /AS9100D/);
   assert.match(copy.description, /Cedarburg, WI/);
+  assert.match(copy.description, /Direct RFQ/);
   assert.equal(/instant quote/i.test(`${copy.title} ${copy.description}`), false);
 });
 

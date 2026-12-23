@@ -33,9 +33,10 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const { slug } = await params;
   const note = fieldNoteBySlug(slug);
   if (!note) return {};
+  const description = note.dek.length <= 155 ? note.dek : `${note.dek.slice(0, 154).replace(/\s+\S*$/, "").trimEnd()}…`;
   return pageMeta({
-    title: `${note.title} | LOWMOQ`,
-    description: note.dek,
+    title: note.title.length <= 60 ? `${note.title} | LOWMOQ` : note.title,
+    description,
     path: `/blog/${note.slug}`,
     type: "article",
   });

@@ -309,21 +309,53 @@ function claimedCert(notes: string): string | null {
   return null;
 }
 
+const TITLE_MAX = 60;
+const DESCRIPTION_MAX = 155;
+
+function clipMeta(text: string, max: number): string {
+  const clean = text.replace(/\s+/g, " ").trim();
+  if (clean.length <= max) return clean;
+  const sliced = clean.slice(0, max - 1);
+  const cut = Math.max(sliced.lastIndexOf(" "), sliced.lastIndexOf("."));
+  return `${(cut >= 40 ? sliced.slice(0, cut) : sliced).trimEnd()}…`;
+}
+
+function firstFitting(candidates: string[], max: number): string {
+  return candidates.find((item) => item.length <= max) ?? clipMeta(candidates[candidates.length - 1] ?? "", max);
+}
+
 export function shopPageCopy(shop: Shop): { title: string; description: string } {
-  const primary = processMeta(orderedProcesses(shop.processes)[0] ?? shop.processes[0]).label;
+  const primary = processMeta(shop.processes[0] ?? orderedProcesses(shop.processes)[0]);
   const cert = claimedCert(shop.notes);
-  const moqBit = shop.moqBasis === "published" ? `MOQ ${shop.minMoq}` : "";
-  const hook = [moqBit, cert].filter(Boolean).join(", ");
   const place = `${shop.city}, ${shop.state}`;
-  const title = hook
-    ? `${shop.name} — US ${primary}, ${place} (${hook}) | LOWMOQ`
-    : `${shop.name} — US ${primary}, ${place} | LOWMOQ`;
-  const minimum = shop.moqBasis === "published" ? `Published minimum order ${shop.minMoq}.` : "Minimum order is not published.";
-  const certLine = cert ? ` ${cert} is claimed.` : "";
-  const description =
-    `${shop.name} in ${shop.city}, ${shop.state} is a US ${primary} shop. ${minimum} ${shop.typicalLeadTime}${certLine} Request a quote from the shop listing.`.replace(
-      /\s+/g,
-      " ",
-    ).trim();
-  return { title, description: description.endsWith(".") ? description : `${description}.` };
+  const moqTitle = shop.moqBasis === "published" ? `MOQ ${shop.minMoq}` : null;
+  const title = firstFitting(
+    [
+      moqTitle ? `${shop.name} — ${primary.label}, ${moqTitle}, ${place}` : `${shop.name} — ${primary.label}, ${place}`,
+      moqTitle ? `${shop.name} — ${primary.label}, ${moqTitle}, ${shop.state}` : `${shop.name} — ${primary.label}, ${shop.state}`,
+      moqTitle ? `${shop.name} — ${primary.short}, ${moqTitle}, ${shop.state}` : `${shop.name} — ${primary.short}, ${shop.state}`,
+      `${shop.name} — ${primary.label}, ${shop.state}`,
+      `${shop.name} — ${primary.short}, ${shop.state}`,
+      shop.name,
+    ],
+    TITLE_MAX,
+  );
+
+  const kind = shop.kind === "network" ? "network" : "shop";
+  const minimum = shop.moqBasis === "published" ? `Published minimum ${shop.minMoq}.` : "Minimum order is not published.";
+  const certLine = cert ? ` ${cert} claimed.` : "";
+  const rfqLine = shop.rfqEmail ? " Direct RFQ on the listing." : " Specs and quote path on the listing.";
+  const description = clipMeta(
+    firstFitting(
+      [
+        `${shop.name} ${primary.label} ${kind} in ${place}. ${minimum}${certLine}${rfqLine}`,
+        `${shop.name} ${primary.label} in ${place}. ${minimum}${certLine}${rfqLine}`,
+        `${shop.name} ${primary.label} in ${place}. ${minimum}${certLine}`,
+        `${shop.name} ${primary.label} in ${shop.state}. ${minimum}`,
+      ],
+      DESCRIPTION_MAX,
+    ),
+    DESCRIPTION_MAX,
+  );
+  return { title, description: description.endsWith(".") || description.endsWith("…") ? description : `${description}.` };
 }

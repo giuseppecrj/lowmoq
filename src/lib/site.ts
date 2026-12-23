@@ -14,9 +14,19 @@ import {
 
 export const REPO_URL = "https://github.com/giuseppecrj/lowmoq";
 
+/** Path only: drop query strings such as `?view=ledger` so they are not indexed as separate URLs. */
+export function canonicalPath(path: string): string {
+  const raw = path.trim() || "/";
+  const url = new URL(raw, SITE_ORIGIN);
+  let pathname = url.pathname || "/";
+  if (pathname.length > 1 && pathname.endsWith("/")) pathname = pathname.slice(0, -1);
+  return pathname;
+}
+
 export function absoluteUrl(path: string): string {
-  if (path === "/" || path === "") return `${SITE_ORIGIN}/`;
-  return `${SITE_ORIGIN}${path.startsWith("/") ? path : `/${path}`}`;
+  const pathname = canonicalPath(path);
+  if (pathname === "/") return `${SITE_ORIGIN}/`;
+  return `${SITE_ORIGIN}${pathname}`;
 }
 
 export function shopPath(id: string): string {
