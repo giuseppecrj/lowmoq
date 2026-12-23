@@ -76,16 +76,6 @@ export default async function BlogPostPage({ params }: { params: Promise<Params>
           <p className="lede">{note.dek}</p>
         </div>
       </header>
-      <nav className="landings" aria-label="This post in the blog">
-        <Link href="/">Back to directory</Link>
-        <Link href="/blog">Back to Blog</Link>
-        <Link href="/partner">Partner</Link>
-        {note.links.map((link) => (
-          <Link key={link.href} href={link.href}>
-            {link.label}
-          </Link>
-        ))}
-      </nav>
       <article className="note-body">
         {note.sections.map((section) => (
           <section key={section.heading}>
@@ -106,21 +96,31 @@ export default async function BlogPostPage({ params }: { params: Promise<Params>
             </p>
           </section>
         ) : null}
-        {noteSources(note).length ? (
-          <div className="note-sources">
-            <p className="kicker">Sources</p>
-            <ul>
-              {noteSources(note).map((source) => (
-                <li key={source.href}>
-                  <a href={source.href} rel="noreferrer">
-                    {source.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ) : null}
       </article>
+      <nav className="landings" aria-label="This post in the blog">
+        <Link href="/">Back to directory</Link>
+        <Link href="/blog">Back to Blog</Link>
+        <Link href="/partner">Partner</Link>
+        {note.links.map((link) => (
+          <Link key={link.href} href={link.href}>
+            {link.label}
+          </Link>
+        ))}
+      </nav>
+      {noteSources(note).length ? (
+        <div className="note-sources">
+          <p className="kicker">Sources</p>
+          <ul>
+            {noteSources(note).map((source) => (
+              <li key={source.href}>
+                <a href={source.href} rel="noreferrer">
+                  {source.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
       <div className="shop-actions">
         <Link className="btn" href="/blog">
           Back to Blog
@@ -132,7 +132,7 @@ export default async function BlogPostPage({ params }: { params: Promise<Params>
         ) : null}
       </div>
       <div style={{ marginTop: 28 }}>
-        <DispatchSignup sourcePath={`/blog/${note.slug}`} kicker="Monday Dispatch" />
+        <DispatchSignup sourcePath={`/blog/${note.slug}`} />
       </div>
     </div>
   );

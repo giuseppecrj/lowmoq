@@ -54,7 +54,7 @@ export function ClaimForm({ shopId, shopName, quiet = false }: { shopId: string;
         Claim this shop
       </button>
       {open ? (
-        <form className="stack-form" onSubmit={submit} style={{ marginTop: 12 }}>
+        <form className="stack-form" onSubmit={submit}>
           <p className="fine">
             For {shopName}. Use a work email on the shop domain, or say why it differs. You can claim the listing without requesting a spec change.
           </p>

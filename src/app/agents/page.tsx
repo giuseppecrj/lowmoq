@@ -31,7 +31,7 @@ export const metadata: Metadata = pageMeta({ title, description, path: "/agents"
 
 export default function AgentsPage() {
   return (
-    <div className="page shop-page">
+    <div className="page shop-page agents-page">
       <JsonLd
         data={{
           "@context": "https://schema.org",

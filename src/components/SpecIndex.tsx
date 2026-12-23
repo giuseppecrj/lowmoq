@@ -66,7 +66,6 @@ export function SpecIndex({
               <th>LQ</th>
               <th>Shop</th>
               <th>Place</th>
-              <th>ST</th>
               <th>Proc</th>
               <th>MOQ</th>
               <th>Lead</th>
@@ -87,9 +86,6 @@ export function SpecIndex({
                 </td>
                 <td data-label="Place">
                   <span>{placeLine(shop)}</span>
-                </td>
-                <td data-label="ST">
-                  <span>{shop.state}</span>
                 </td>
                 <td data-label="Proc">
                   <span className="proc">

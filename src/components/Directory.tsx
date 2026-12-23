@@ -104,9 +104,6 @@ export function Directory({ initialState, claimedIds = [] }: { initialState: Fil
   const rows = useMemo(() => filterShops(shops, state), [state]);
   const openShop = shops.find((shop) => shop.id === openId) ?? null;
   const locked = Boolean(openShop || indexOpen);
-  const floorCount = shops.filter((shop) => shop.kind === "floor").length;
-  const networkCount = shops.filter((shop) => shop.kind === "network").length;
-
   useEffect(() => {
     if (skipUrl.current) {
       skipUrl.current = false;
@@ -275,7 +272,7 @@ export function Directory({ initialState, claimedIds = [] }: { initialState: Fil
         <header className="buyer-hero">
           <h1>Find a US shop for your first 50 parts.</h1>
           <p className="lede">
-            Compare {floorCount} shops and {networkCount} manufacturing networks by process, published minimum, and lead time.
+            Compare {shops.length} shops by process, published minimum, and lead time.
           </p>
           <div className="finder-bar">
             <label className="search">
@@ -793,7 +790,6 @@ function SpecTable({ rows, claimedIds, onOpen }: { rows: Shop[]; claimedIds: str
             <th>LQ</th>
             <th>Shop</th>
             <th>Place</th>
-            <th>ST</th>
             <th>Proc</th>
             <th>MOQ</th>
             <th>Lead</th>
@@ -831,9 +827,6 @@ function SpecTable({ rows, claimedIds, onOpen }: { rows: Shop[]; claimedIds: str
               </td>
               <td data-label="Place">
                 <span>{placeLine(shop)}</span>
-              </td>
-              <td data-label="ST">
-                <span className="place-region">{shop.state}</span>
               </td>
               <td data-label="Proc">
                 <span className="proc">{orderedProcesses(shop.processes).map((id) => processMeta(id).short).join(" · ")}</span>

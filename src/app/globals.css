@@ -2346,3 +2346,252 @@ button.text-link {
   }
 }
 
+/* Design Round 3 — Dec 23 audit */
+
+.page:not(.directory) h1 {
+  font-size: 36px;
+  letter-spacing: -0.02em;
+}
+
+.shop-page .spec-sheet-head h1,
+.agents-page .spec-sheet-head h1,
+.shop-page .buyer-hero h1 {
+  font-size: 36px;
+  letter-spacing: -0.02em;
+}
+
+.note-body p,
+.note-index p {
+  max-width: 66ch;
+}
+
+.note-sources .kicker,
+.note-body .note-sources .kicker {
+  margin: 0;
+  max-width: none;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 1.2px;
+  line-height: 1.45;
+  text-transform: uppercase;
+  color: var(--graphite);
+}
+
+.btn {
+  min-height: 44px;
+}
+
+.stack-form input,
+.stack-form select,
+.row-form input,
+.rfq-grid input,
+.rfq-grid select,
+.shop-page .rfq-grid input,
+.shop-page .rfq-grid select,
+.shop-page .rfq-notes textarea,
+.dispatch input,
+.dispatch .btn {
+  min-height: 44px;
+}
+
+.toolbar {
+  padding-left: 22px;
+}
+
+.spec-line {
+  padding-left: 22px;
+}
+
+.colophon-copy {
+  padding: 18px 0 22px;
+}
+
+.spec-ledger,
+.shop-page .rfq-builder {
+  max-width: none;
+}
+
+.directory.view-ledger .sheet-wrap {
+  overflow: visible;
+  max-height: none;
+}
+
+.directory.view-ledger .sheet-table th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--paper);
+}
+
+.directory.view-ledger .sheet-table .lead,
+.sheet-table .lead {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  white-space: normal;
+}
+
+.shop-page .shop-actions {
+  gap: 8px 18px;
+}
+
+.shop-page .shop-actions > .btn,
+.shop-page .shop-actions > .text-link,
+.shop-page .shop-actions .claim,
+.shop-page .shop-actions .claim > .text-link,
+.shop-page .shop-actions .shortlist-btn {
+  min-height: 44px;
+  height: 44px;
+}
+
+.shop-page .shop-actions .claim {
+  height: 44px;
+}
+
+.shop-page .shop-actions .claim:has(.stack-form) {
+  height: auto;
+  min-height: 0;
+  flex: 1 0 100%;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+}
+
+.shop-page .shop-actions .claim:has(.stack-form) > .text-link,
+.shop-page .shop-actions .claim:has(.stack-form) > .btn {
+  align-self: flex-start;
+  width: auto;
+}
+
+.claim .stack-form,
+.shop-page .shop-actions .claim .stack-form {
+  width: 100%;
+  background: var(--paper);
+  border-top: 1px solid var(--line);
+  padding: 16px 0 0;
+}
+
+body:has(.shop-page) .site-footer {
+  max-width: 920px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-inline: 32px;
+}
+
+@media (max-width: 767px) {
+  .page:not(.directory) h1,
+  .shop-page .spec-sheet-head h1,
+  .agents-page .spec-sheet-head h1,
+  .shop-page .buyer-hero h1 {
+    font-size: 28px;
+  }
+
+  .site-header .site-nav a,
+  .landings a,
+  .site-footer a,
+  .phone-card-action .text-link,
+  .shop-entry-action .text-link,
+  .text-link.shortlist-btn,
+  button.text-link,
+  .finder-edit {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .landings a,
+  .text-link,
+  .finder-edit,
+  .phone-card-action .text-link,
+  .shop-entry-action .text-link {
+    border-bottom: 0;
+    text-decoration: underline;
+    text-decoration-color: var(--line);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+
+  .site-footer a {
+    padding-block: 10px;
+  }
+
+  .directory .toolbar {
+    padding-inline: 0;
+  }
+
+  .directory.view-ledger .phone-cards,
+  .phone-chips {
+    margin-inline: 0;
+    padding-inline: 0;
+  }
+
+  .shop-page .shop-actions {
+    gap: 8px;
+  }
+
+  .shop-page .shop-actions > .btn,
+  .shop-page .shop-actions > .text-link,
+  .shop-page .shop-actions .claim,
+  .shop-page .shop-actions .claim > .text-link,
+  .shop-page .shop-actions .shortlist-btn {
+    min-height: 44px;
+    height: 44px;
+  }
+
+  .shop-page .shop-actions .claim,
+  .shop-page .shop-actions .claim:has(.stack-form) {
+    height: auto;
+    min-height: 44px;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .shop-page .shop-actions .claim:has(.stack-form) > .text-link,
+  .shop-page .shop-actions .claim:has(.stack-form) > .btn {
+    width: 100%;
+    align-self: stretch;
+  }
+
+  .claim .stack-form,
+  .shop-page .shop-actions .claim .stack-form {
+    width: 100%;
+  }
+
+  .modal .seg,
+  .modal .mode button,
+  .modal-head .btn,
+  .modal .check {
+    min-height: 44px;
+  }
+
+  .modal .mode button,
+  .modal .seg {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .agents-page pre,
+  .agents-page .checklist {
+    overflow-x: auto;
+    white-space: pre;
+  }
+
+  .spec-ledger .spec-row {
+    grid-template-columns: 104px minmax(0, 1fr);
+  }
+
+  body:has(.shop-page) .site-footer {
+    padding-inline: 14px;
+  }
+}
+
+@media (max-width: 399px) {
+  .spec-ledger .spec-row {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+}
+
