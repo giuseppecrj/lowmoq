@@ -1,7 +1,9 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { fieldNotes, validateFieldNotes } from "../src/data/field-notes";
+import { shops } from "../src/data/shops";
 import { notesRedirectResponse, notesToBlogLocation } from "../src/lib/blog-redirect";
+import { leadBand } from "../src/lib/catalog";
 import { articleJsonLd } from "../src/lib/jsonld";
 import nextConfig from "../next.config";
 
@@ -16,7 +18,7 @@ test("field notes validate and link the catalog", () => {
   assert.ok(bySlug.get("small-batch-plastics")?.links.some((link) => link.href === "/moq/50-plus"));
   assert.equal(bySlug.get("forty-eight-hour-rfq")?.title, "What to send a machine shop for a faster quote");
   assert.ok(bySlug.get("forty-eight-hour-rfq")?.links.some((link) => link.href === "/"));
-  assert.equal(fieldNotes.length, 10);
+  assert.equal(fieldNotes.length, 12);
   for (const slug of [
     "us-cnc-backlog-margin",
     "instant-quote-tolerance-trap",
@@ -59,6 +61,43 @@ test("field notes validate and link the catalog", () => {
   assert.match(shopsNote.sections[0]?.paragraphs.join(" ") ?? "", /\$5 million/);
   assert.match(shopsNote.sections[1]?.paragraphs.join(" ") ?? "", /Twenty-four are direct floors/);
   assert.match(shopsNote.sections[2]?.paragraphs.join(" ") ?? "", /0\.0002 in/);
+  for (const slug of ["published-minimums-74-shops", "lot-charge-step-only-rfq"]) {
+    const note = bySlug.get(slug);
+    assert.ok(note, slug);
+    assert.equal(note.published, "2026-12-24");
+  }
+  const publishedMins = bySlug.get("published-minimums-74-shops");
+  assert.ok(publishedMins);
+  for (const href of [
+    "/shop/poeller-precision",
+    "/shop/mrs-machining",
+    "/shop/mack-molding",
+    "/shop/seaway-plastics",
+    "/shop/titan-works-manufacturing",
+  ]) {
+    assert.ok(publishedMins.links.some((link) => link.href === href), href);
+  }
+  const publishedText = publishedMins.sections.flatMap((section) => section.paragraphs).join(" ");
+  assert.match(publishedText, /74 US shops/);
+  assert.match(publishedText, /34 publish a minimum of 1/);
+  assert.match(publishedText, /12 of 21/);
+  assert.match(publishedText, /28 still carry it/);
+  const lotCharge = bySlug.get("lot-charge-step-only-rfq");
+  assert.ok(lotCharge);
+  for (const href of [
+    "/shop/center-tool-co",
+    "/shop/poeller-precision",
+    "/shop/approved-sheet-metal",
+    "/shop/titan-works-manufacturing",
+    "/shop/xcentric",
+    "/blog/forty-eight-hour-rfq",
+  ]) {
+    assert.ok(lotCharge.links.some((link) => link.href === href), href);
+  }
+  const lotText = lotCharge.sections.flatMap((section) => section.paragraphs).join(" ");
+  assert.match(lotText, /40 of 74 shops publish a minimum/);
+  assert.match(lotText, /23 of the 74 catalog listings record accepted file formats/);
+  assert.match(lotText, /LOT charge/);
   assert.ok(bySlug.get("us-cnc-backlog-margin")?.links.some((link) => link.href === "/process/cnc-machining"));
   assert.ok(bySlug.get("instant-quote-tolerance-trap")?.links.some((link) => link.href === "/process/cnc-machining"));
   assert.ok(bySlug.get("5052-vs-6061-vs-7075-press-brake")?.links.some((link) => link.href === "/process/sheet-metal"));
@@ -71,6 +110,52 @@ test("field notes validate and link the catalog", () => {
   assert.match(bySlug.get("mold-quote-tooling-lock-in")?.sections[0]?.paragraphs.join(" ") ?? "", /\$3,400/);
   assert.match(bySlug.get("small-batch-plastics")?.sections[1]?.paragraphs.join(" ") ?? "", /\$600/);
   assert.match(bySlug.get("small-batch-plastics")?.sections[1]?.paragraphs.join(" ") ?? "", /20 units/);
+  assert.equal(shops.length, 74);
+  assert.equal(shops.filter((shop) => shop.moqBasis === "published").length, 40);
+  assert.equal(shops.filter((shop) => shop.moqBasis === "published" && shop.minMoq === 1).length, 34);
+  assert.equal(shops.filter((shop) => shop.moqBasis === "classified").length, 34);
+  assert.equal(
+    shops.filter((shop) => shop.moqBasis === "classified" && shop.acceptsOneOffPrototypes).length,
+    28,
+  );
+  assert.equal(shops.filter((shop) => shop.acceptsOneOffPrototypes).length, 64);
+  assert.equal(shops.filter((shop) => shop.kind === "network").length, 3);
+  assert.equal(shops.filter((shop) => shop.processes.includes("cnc-machining")).length, 26);
+  assert.equal(shops.filter((shop) => shop.processes.includes("injection-molding")).length, 21);
+  assert.equal(
+    shops.filter((shop) => shop.processes.includes("injection-molding") && shop.moqBasis === "classified").length,
+    12,
+  );
+  const datedLead = shops.filter((shop) => {
+    const band = leadBand(shop.typicalLeadTime);
+    return band === "days" || band === "weeks";
+  });
+  assert.equal(datedLead.length, 38);
+  assert.equal(datedLead.filter((shop) => shop.moqBasis === "published").length, 29);
+  const quotedLead = shops.filter((shop) => leadBand(shop.typicalLeadTime) === "quoted");
+  assert.equal(quotedLead.length, 36);
+  assert.equal(quotedLead.filter((shop) => shop.moqBasis === "published").length, 11);
+  const instant = shops.filter((shop) => shop.quoteMethod === "instant-quote");
+  assert.equal(instant.length, 16);
+  assert.equal(instant.filter((shop) => shop.moqBasis === "published" && shop.minMoq === 1).length, 12);
+  const emailOrForm = shops.filter((shop) => shop.quoteMethod === "email-and-form");
+  assert.equal(emailOrForm.length, 31);
+  assert.equal(emailOrForm.filter((shop) => shop.moqBasis === "published").length, 17);
+  const withFormats = shops.filter((shop) => shop.acceptedFormats?.length);
+  assert.equal(withFormats.length, 23);
+  assert.equal(withFormats.filter((shop) => shop.acceptedFormats?.includes("PDF")).length, 11);
+  for (const id of [
+    "poeller-precision",
+    "mrs-machining",
+    "mack-molding",
+    "seaway-plastics",
+    "titan-works-manufacturing",
+    "center-tool-co",
+    "approved-sheet-metal",
+    "xcentric",
+  ]) {
+    assert.ok(shops.some((shop) => shop.id === id), id);
+  }
   const article = articleJsonLd(fieldNotes[0]);
   assert.equal(article["@type"], "Article");
   assert.match(String(article.url), /^https:\/\/lowmoq.org\/blog\//);

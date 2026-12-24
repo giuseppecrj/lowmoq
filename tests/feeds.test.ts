@@ -16,6 +16,8 @@ test("llms.txt names the canonical directory and blog", async () => {
   assert.match(text, /\/blog\/instant-quote-tolerance-trap/);
   assert.match(text, /\/blog\/upfront-payment-small-batch-leverage/);
   assert.match(text, /\/blog\/fifteen-person-machine-shops/);
+  assert.match(text, /\/blog\/published-minimums-74-shops/);
+  assert.match(text, /\/blog\/lot-charge-step-only-rfq/);
   assert.equal(text.includes("/notes"), false);
   assert.match(text, /agent-friendly US small-batch/);
   assert.match(text, /\/api\/shops/);
@@ -47,6 +49,8 @@ test("rss.xml is RSS 2.0 for the blog", async () => {
   assert.match(xml, /https:\/\/lowmoq\.org\/blog\/mold-quote-tooling-lock-in/);
   assert.match(xml, /https:\/\/lowmoq\.org\/blog\/upfront-payment-small-batch-leverage/);
   assert.match(xml, /https:\/\/lowmoq\.org\/blog\/fifteen-person-machine-shops/);
+  assert.match(xml, /https:\/\/lowmoq\.org\/blog\/published-minimums-74-shops/);
+  assert.match(xml, /https:\/\/lowmoq\.org\/blog\/lot-charge-step-only-rfq/);
   assert.equal(xml.includes("/notes"), false);
   assert.equal(xml.includes("<title>LOWMOQ —"), false);
   assert.equal(xml.includes("https://lowmoq.org/</link>"), false);

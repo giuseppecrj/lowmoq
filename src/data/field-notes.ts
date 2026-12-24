@@ -417,6 +417,176 @@ export const fieldNotes = [
       },
     ],
   },
+  {
+    slug: "published-minimums-74-shops",
+    title: "What published minimums look like across 74 US small-batch shops",
+    dek: "40 of the 74 shops on LOWMOQ publish a minimum order, and 34 of those publish 1. The other 34 publish no minimum at all, and 28 of them still say they take one-off prototypes.",
+    published: "2026-12-24",
+    sources: [
+      {
+        href: "https://www.reddit.com/r/CNCmachining/comments/1x5m0ml/would_your_machine_shop_take_an_order_for_just/",
+        label: "CNCmachining thread on a one-piece student RFQ",
+      },
+      {
+        href: "https://www.practicalmachinist.com/forum/threads/minimum-job-size.227688/",
+        label: "Practical Machinist thread on minimum job size",
+      },
+    ],
+    links: [
+      { href: "/shop/poeller-precision", label: "Poeller Precision" },
+      { href: "/shop/mrs-machining", label: "MRS Machining Co." },
+      { href: "/shop/mack-molding", label: "Mack Molding" },
+      { href: "/shop/seaway-plastics", label: "Seaway Plastics Engineering" },
+      { href: "/shop/titan-works-manufacturing", label: "Titan Works Manufacturing" },
+      { href: "/process/cnc-machining", label: "CNC machining" },
+      { href: "/process/injection-molding", label: "Injection molding" },
+      { href: "/moq/1-10", label: "MOQ 1–10" },
+    ],
+    sections: [
+      {
+        heading: "A minimum is three different facts",
+        paragraphs: [
+          "A minimum order quantity looks like a simple filter. On a directory of small-batch shops it turns out to be three different facts: a number the shop prints, a prototype offer with no number attached, and a floor the shop only names once it sees the job.",
+          "LOWMOQ lists 74 US shops, checked between Dec 18 and Dec 23, 2026. This is what their published minimums say, and what they leave out.",
+        ],
+      },
+      {
+        heading: "40 publish a number, and 34 of those publish 1",
+        paragraphs: [
+          "Of the 74 shops, 34 publish a minimum of 1. One shop each publishes 5, 25, 40, 50, 100, and 250. The other 34 publish no minimum.",
+          "When a shop on this list prints a minimum, it is almost always 1. Only six shops publish a minimum above 1, and each of those numbers belongs to a process where setup or sampling is part of the job: Mack Molding at 5, Boker's at 25, Final Row at 40, Carina at 50, Seaway Plastics Engineering at 100, and Productive Plastics at 250.",
+          "The three networks in the catalog (Xometry, Fictiv, MacroFab) publish no minimum. All 40 published minimums come from direct floors.",
+        ],
+      },
+      {
+        heading: "By process, molding publishes least",
+        paragraphs: [
+          "Shops that list more than one process are counted in each row. CNC machining: 26 shops, 17 publish a minimum, 16 publish 1, 9 unpublished. Injection molding: 21 shops, 9 publish a minimum, 7 publish 1, 12 unpublished. 3D printing: 18 shops, 9 publish a minimum, 9 publish 1, 9 unpublished.",
+          "Sheet metal: 16 shops, 10 publish a minimum, 9 publish 1, 6 unpublished. Metal fabrication: 15 shops, 11 publish a minimum, 10 publish 1, 4 unpublished. Anodizing and finishing: 9 shops, 5 publish a minimum, 5 publish 1, 4 unpublished. Urethane casting: 9 shops, 3 publish a minimum, 3 publish 1, 6 unpublished. PCB: 6 shops, 3 publish a minimum, 3 publish 1, 3 unpublished. Soft goods: 3 shops, 3 publish a minimum, 1 publishes 1, none unpublished.",
+          "Injection molding is the only large process where most shops publish no minimum: 12 of 21. Urethane casting is similar, at 6 of 9. CNC and sheet metal lean the other way.",
+        ],
+      },
+      {
+        heading: "Prototypes available is not a minimum of 1",
+        paragraphs: [
+          "64 of the 74 shops are marked as accepting one-off prototypes. That flag is wider than the published minimum. Of the 34 shops with no published minimum, 28 still carry it.",
+          "The shop pages say this directly. Poeller Precision in Lake City, Minnesota, is a CNC mill, surface grind, and turning shop run by one machinist. Its minimum reads \"Not published. Ask the shop.\" Its contact page names \"a one-off prototype or a production run.\" MRS Machining Co. in Augusta, Wisconsin, operating since 1986 and ISO 9001:2015 certified, also shows no published minimum. Its contact page prints \"specializing in precision machining, short runs, and quick turnaround.\"",
+          "For a buyer, that means an unpublished minimum is usually a question, not a refusal. It also means the directory cannot promise a one-piece price until the shop answers.",
+        ],
+      },
+      {
+        heading: "Why a one-piece job is priced differently",
+        paragraphs: [
+          "The cost of a one-off sits mostly outside the cut. A shop posting in r/CNCmachining about a university student's RFQ for one tiny tube-shaped part put it this way: \"even for something this small, you've still got material sourcing, setup, machining, and all the other costs. Sometimes getting the material itself is already a headache because suppliers have minimum order quantities.\"",
+          "The thread starter in a Practical Machinist thread on minimum job size described the same overhead from the quoting side: \"I find I spend as long or longer pricing material, typing up the quote, getting material, thinking about the best way to do the job, delivering or calling for pickup and then billing the job, than I do making the job.\"",
+          "That is why a published minimum of 1 tells you the shop will take the order. It does not tell you what one piece costs.",
+        ],
+      },
+      {
+        heading: "Published minimums above 1 are about the process",
+        paragraphs: [
+          "Mack Molding in Arlington, Vermont, publishes injection volumes \"from 5 to 5 million.\" Seaway Plastics Engineering in Port Richey, Florida, publishes a minimum of 100. Its low-volume page defines low volume as about 100–10,000 pieces, with an average lot around 1,000, and contrasts that with 3D printing for runs under 100.",
+          "A published floor can also sit next to a one-piece offer. Titan Works Manufacturing in Lansing, Michigan, publishes a minimum of 1, and its FAQ says there is no minimum order. Its listed best fit is \"1-200 cast polyurethane prototypes, multi-durometer test pours, and low-volume bridge runs.\"",
+        ],
+      },
+      {
+        heading: "Lead times are published less often than minimums",
+        paragraphs: [
+          "38 of the 74 listings fall in the days or weeks lead band. The other 36 are quoted. The two disclosures travel together. Of the 38 listings with a days or weeks lead, 29 publish a minimum. Of the 36 with a quoted lead, 11 do.",
+          "Quote intake shows the same split. 12 of the 16 instant-quote shops publish a minimum, all of them 1. Among the 31 shops that quote by email or web form, 17 publish one.",
+        ],
+      },
+      {
+        heading: "How to read a minimum on a listing",
+        paragraphs: [
+          "A published 1 means the shop says it will take one piece. Ask for the price of one and the price of a small lot in the same RFQ. \"Not published\" plus \"prototypes available\" means ask. Name the quantity you need now and any follow-on.",
+          "A published minimum above 1 usually reflects tooling or sampling. Ask what the shop does below that number, such as a printed or cast prototype.",
+          "The catalog is a record of what shops publish, not an audit of what they will accept. If a listing for your shop is wrong or thin, the claim link on the shop page is the fastest way to correct it.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "lot-charge-step-only-rfq",
+    title: "The lot charge, and the STEP file with no drawing",
+    dek: "Small shops rarely turn down a one-off because of the piece count. They price the quoting, setup, and paperwork around it, and they slow down when the RFQ leaves tolerances undefined.",
+    published: "2026-12-24",
+    sources: [
+      {
+        href: "https://www.practicalmachinist.com/forum/threads/minimum-job-size.227688/",
+        label: "Practical Machinist thread on minimum job size",
+      },
+      {
+        href: "https://www.reddit.com/r/Machinists/comments/1g9qcvf/minimum_po_amount/",
+        label: "Machinists thread on minimum PO amount",
+      },
+      {
+        href: "https://www.practicalmachinist.com/forum/threads/minimum-charge.440389/",
+        label: "Practical Machinist thread on minimum charges",
+      },
+      {
+        href: "https://www.practicalmachinist.com/forum/threads/dealing-with-a-drawing-with-no-tolerances-noted.441723/",
+        label: "Practical Machinist thread on drawings with no tolerances",
+      },
+    ],
+    links: [
+      { href: "/shop/center-tool-co", label: "Center Tool Co." },
+      { href: "/shop/poeller-precision", label: "Poeller Precision" },
+      { href: "/shop/approved-sheet-metal", label: "Approved Sheet Metal" },
+      { href: "/shop/titan-works-manufacturing", label: "Titan Works Manufacturing" },
+      { href: "/shop/xcentric", label: "Xcentric Mold & Engineering" },
+      { href: "/blog/forty-eight-hour-rfq", label: "What to send a machine shop" },
+      { href: "/process/cnc-machining", label: "CNC machining" },
+    ],
+    sections: [
+      {
+        heading: "Two things that slow a small-batch quote",
+        paragraphs: [
+          "Two things slow down a small-batch quote more than the part itself: a quantity of one with no follow-on named, and a model with no drawing that says which dimensions matter. Both are easy to fix before the RFQ goes out.",
+        ],
+      },
+      {
+        heading: "The minimum is often a charge, not a count",
+        paragraphs: [
+          "On LOWMOQ, 40 of 74 shops publish a minimum order, and 34 of those publish 1. The other 34 publish nothing. That gap does not mean those shops have no floor. It often means the floor is a dollar amount set per job.",
+          "Shops describe it openly. In a Practical Machinist thread on minimum job size, a buyer wrote that when a quote does come back, it arrives \"either of two ways: 1) 'LOT charge'. In other words, a minimum job charge. 2) Price quotation of work + 'Tooling Charge'.\" The same buyer named what is worse than either: \"complete non-response\" and \"a 'we don't want this job' quote,\" adding, \"I would rather receive a clear, quick, no-nonsense 'no quote' reply.\"",
+          "A small shop owner in r/Machinists asked other owners for their minimum PO amount after \"a sub $400 job,\" noting that \"once you factor in quoting and material ordering and invoicing it almost doesn't seem worth it.\" In a 2025 Practical Machinist thread on minimum charges, one respondent wrote: \"I charge a minimum of 2 hours, I need to raise an invoice etc.\"",
+          "None of this is a reason to avoid a small shop. It is a reason to ask about the floor directly instead of reading silence as a no.",
+        ],
+      },
+      {
+        heading: "Ask for one, and for a small lot",
+        paragraphs: [
+          "One reply in that minimum-job-size thread is a useful tactic for buyers. A shop wrote: \"if I plan to do it on the cnc, and could make 2 or more for very little more trouble than the price of 1, I quote them the prices for a lot of 1 or 2, and typically, this makes the price of each item in the lot of 2 about half of what it would otherwise have been.\"",
+          "So ask for both prices. \"Please quote 1, and quote 5\" costs the shop little extra to answer and tells you where setup stops dominating the unit price. Add the follow-on quantity if there is one.",
+          "Direct email-quoted shops are where this line matters most. Center Tool Co. in Hampshire, Illinois, is a family-owned machine shop since 1977, ISO 9001:2015, with email-only quoting and a published minimum of 1. Its homepage prints \"one-off components through high volume production.\" Poeller Precision in Lake City, Minnesota, lists DXF, PDF, and STEP as accepted files, publishes no minimum, and says a quote comes back within one business day.",
+        ],
+      },
+      {
+        heading: "A STEP file is geometry, not requirements",
+        paragraphs: [
+          "A buyer on r/Machinists sent STEP files for a one-off frame and was told the shop would have to send back \"a drawing with measurements for me to sign off before I can pay for the work to be done.\" The buyer asked: \"if i send you STEP files and it doesn't work it's on me not on you right?\"",
+          "From the shop side, the problem is what the model leaves out. In a Practical Machinist thread on drawings with no tolerances, one machinist wrote that \"make it to the model\" sounds simple, but \"the big problem comes with establishing the datums,\" and that without them \"we artificially reduce tolerances and make the part as close as we can possibly get it which is just a huge waste of time and money.\" Another shop's standard quoting clause in the same thread: \"All tolerances as per supplied drawing.\"",
+          "The drawing does not need to be fully dimensioned. It needs to mark the features that matter, the datums they are measured from, the material and finish, and the revision.",
+          "Only 23 of the 74 catalog listings record accepted file formats, so the catalog cannot say which shops require a drawing. Of those 23, 11 include PDF. Approved Sheet Metal in Hudson, New Hampshire, lists DXF, IGES, PDF, SLDPRT, and STEP, publishes a minimum of 1, and says prototype parts ship in as little as 2–5 business days. Titan Works Manufacturing in Lansing, Michigan, lists PDF, STEP, IGES, DXF, and DWG, and publishes a minimum of 1 for cast polyurethane parts.",
+        ],
+      },
+      {
+        heading: "From prototype to bridge run",
+        paragraphs: [
+          "Tell the shop what comes after the prototype. A molder's published numbers show why. Xcentric Mold & Engineering in Clinton Township, Michigan, publishes no minimum on prototype molding, 25 sample parts with a new tool, and production from 25 upward. The same geometry can be a one-piece prototype, a 25-piece sample, or a production run, and each is quoted differently.",
+        ],
+      },
+      {
+        heading: "The one-page RFQ",
+        paragraphs: [
+          "The base checklist is in What to send a machine shop for a faster quote. Add these lines for a small-batch job: part name, revision, and one unit system; a STEP model plus a PDF drawing that marks the critical features and their datums; material and temper or resin, and finish, including as-machined if acceptable.",
+          "Quantity now: \"Please quote 1 and quote [small lot].\" Follow-on quantity, if any. \"Is there a minimum lot charge? If so, please list it separately.\" Target ship date as a calendar date. Payment: card or ACH on PO confirmation, if that is how you will pay.",
+          "Each shop page on LOWMOQ builds an RFQ checklist with that shop's published minimum, lead time, and process notes. Use it as the starting page, then add the lot-charge and 1-vs-lot lines above.",
+        ],
+      },
+    ],
+  },
 ] satisfies FieldNote[];
 
 export function fieldNoteBySlug(slug: string): FieldNote | undefined {
@@ -440,6 +610,6 @@ export function validateFieldNotes(notes: readonly FieldNote[] = fieldNotes): st
     if (slugs.has(note.slug)) errors.push(`${note.slug}: duplicate slug`);
     slugs.add(note.slug);
   }
-  if (parsed.data.length < 8) errors.push("expected at least 8 field notes");
+  if (parsed.data.length < 10) errors.push("expected at least 10 field notes");
   return errors;
 }
