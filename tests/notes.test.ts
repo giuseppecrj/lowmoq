@@ -110,38 +110,40 @@ test("field notes validate and link the catalog", () => {
   assert.match(bySlug.get("mold-quote-tooling-lock-in")?.sections[0]?.paragraphs.join(" ") ?? "", /\$3,400/);
   assert.match(bySlug.get("small-batch-plastics")?.sections[1]?.paragraphs.join(" ") ?? "", /\$600/);
   assert.match(bySlug.get("small-batch-plastics")?.sections[1]?.paragraphs.join(" ") ?? "", /20 units/);
-  assert.equal(shops.length, 74);
-  assert.equal(shops.filter((shop) => shop.moqBasis === "published").length, 40);
-  assert.equal(shops.filter((shop) => shop.moqBasis === "published" && shop.minMoq === 1).length, 34);
-  assert.equal(shops.filter((shop) => shop.moqBasis === "classified").length, 34);
+  // The Dec 24 posts describe the 74 shops verified through Dec 23; later additions stay out.
+  const snapshot = shops.filter((shop) => shop.lastVerified !== "2026-12-24");
+  assert.equal(snapshot.length, 74);
+  assert.equal(snapshot.filter((shop) => shop.moqBasis === "published").length, 40);
+  assert.equal(snapshot.filter((shop) => shop.moqBasis === "published" && shop.minMoq === 1).length, 34);
+  assert.equal(snapshot.filter((shop) => shop.moqBasis === "classified").length, 34);
   assert.equal(
-    shops.filter((shop) => shop.moqBasis === "classified" && shop.acceptsOneOffPrototypes).length,
+    snapshot.filter((shop) => shop.moqBasis === "classified" && shop.acceptsOneOffPrototypes).length,
     28,
   );
-  assert.equal(shops.filter((shop) => shop.acceptsOneOffPrototypes).length, 64);
-  assert.equal(shops.filter((shop) => shop.kind === "network").length, 3);
-  assert.equal(shops.filter((shop) => shop.processes.includes("cnc-machining")).length, 26);
-  assert.equal(shops.filter((shop) => shop.processes.includes("injection-molding")).length, 21);
+  assert.equal(snapshot.filter((shop) => shop.acceptsOneOffPrototypes).length, 64);
+  assert.equal(snapshot.filter((shop) => shop.kind === "network").length, 3);
+  assert.equal(snapshot.filter((shop) => shop.processes.includes("cnc-machining")).length, 26);
+  assert.equal(snapshot.filter((shop) => shop.processes.includes("injection-molding")).length, 21);
   assert.equal(
-    shops.filter((shop) => shop.processes.includes("injection-molding") && shop.moqBasis === "classified").length,
+    snapshot.filter((shop) => shop.processes.includes("injection-molding") && shop.moqBasis === "classified").length,
     12,
   );
-  const datedLead = shops.filter((shop) => {
+  const datedLead = snapshot.filter((shop) => {
     const band = leadBand(shop.typicalLeadTime);
     return band === "days" || band === "weeks";
   });
   assert.equal(datedLead.length, 38);
   assert.equal(datedLead.filter((shop) => shop.moqBasis === "published").length, 29);
-  const quotedLead = shops.filter((shop) => leadBand(shop.typicalLeadTime) === "quoted");
+  const quotedLead = snapshot.filter((shop) => leadBand(shop.typicalLeadTime) === "quoted");
   assert.equal(quotedLead.length, 36);
   assert.equal(quotedLead.filter((shop) => shop.moqBasis === "published").length, 11);
-  const instant = shops.filter((shop) => shop.quoteMethod === "instant-quote");
+  const instant = snapshot.filter((shop) => shop.quoteMethod === "instant-quote");
   assert.equal(instant.length, 16);
   assert.equal(instant.filter((shop) => shop.moqBasis === "published" && shop.minMoq === 1).length, 12);
-  const emailOrForm = shops.filter((shop) => shop.quoteMethod === "email-and-form");
+  const emailOrForm = snapshot.filter((shop) => shop.quoteMethod === "email-and-form");
   assert.equal(emailOrForm.length, 31);
   assert.equal(emailOrForm.filter((shop) => shop.moqBasis === "published").length, 17);
-  const withFormats = shops.filter((shop) => shop.acceptedFormats?.length);
+  const withFormats = snapshot.filter((shop) => shop.acceptedFormats?.length);
   assert.equal(withFormats.length, 23);
   assert.equal(withFormats.filter((shop) => shop.acceptedFormats?.includes("PDF")).length, 11);
   for (const id of [

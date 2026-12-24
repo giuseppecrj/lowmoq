@@ -92,15 +92,18 @@ test("openapi, llms-full, find pages, and agents path are published", async () =
   const pages = publishedFindPages();
   assert.ok(pages.length >= 3);
   for (const page of pages) assert.ok(findShops(page).length >= 3);
-  assert.equal(pages.some((page) => page.slug === "itar-low-moq-cnc"), false);
-  assert.equal(pages.some((page) => page.slug === "as9100-low-moq-machining"), false);
-  assert.equal(pages.some((page) => page.slug === "no-minimum-us-pcb-assembly"), false);
+  assert.equal(pages.some((page) => page.slug === "itar-low-moq-cnc"), true);
+  assert.equal(pages.some((page) => page.slug === "as9100-low-moq-machining"), true);
+  assert.equal(pages.some((page) => page.slug === "no-minimum-us-pcb-assembly"), true);
 
   const paths = publicPaths();
   assert.ok(paths.includes("/agents"));
   assert.ok(paths.includes("/find/prototype-sheet-metal-under-50"));
   assert.ok(paths.includes("/find/short-run-us-injection-molding"));
   assert.ok(paths.includes("/find/small-batch-3d-printing-usa"));
+  assert.ok(paths.includes("/find/itar-low-moq-cnc"));
+  assert.ok(paths.includes("/find/as9100-low-moq-machining"));
+  assert.ok(paths.includes("/find/no-minimum-us-pcb-assembly"));
 });
 
 test("partsbadger metadata leads with published facts", () => {
@@ -148,11 +151,14 @@ test("agents and find pages publish canonical metadata", async () => {
 
   const params = generateStaticParams().map((item) => item.slug);
   assert.deepEqual(params.sort(), [
+    "as9100-low-moq-machining",
+    "itar-low-moq-cnc",
+    "no-minimum-us-pcb-assembly",
     "prototype-sheet-metal-under-50",
     "short-run-us-injection-molding",
     "small-batch-3d-printing-usa",
   ]);
-  assert.equal(findPageBySlug("itar-low-moq-cnc"), undefined);
+  assert.equal(findPageBySlug("itar-low-moq-cnc")?.slug, "itar-low-moq-cnc");
   const meta = await findMetadata({ params: Promise.resolve({ slug: "prototype-sheet-metal-under-50" }) });
   assert.equal(meta.alternates?.canonical, "https://lowmoq.org/find/prototype-sheet-metal-under-50");
 });
