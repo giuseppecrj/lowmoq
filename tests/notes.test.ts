@@ -16,7 +16,7 @@ test("field notes validate and link the catalog", () => {
   assert.ok(bySlug.get("small-batch-plastics")?.links.some((link) => link.href === "/moq/50-plus"));
   assert.equal(bySlug.get("forty-eight-hour-rfq")?.title, "What to send a machine shop for a faster quote");
   assert.ok(bySlug.get("forty-eight-hour-rfq")?.links.some((link) => link.href === "/"));
-  assert.equal(fieldNotes.length, 9);
+  assert.equal(fieldNotes.length, 10);
   for (const slug of [
     "us-cnc-backlog-margin",
     "instant-quote-tolerance-trap",
@@ -44,6 +44,21 @@ test("field notes validate and link the catalog", () => {
   assert.ok(payment.links.some((link) => link.href === "/compare/xometry-alternatives"));
   assert.match(payment.sections[0]?.paragraphs.join(" ") ?? "", /NET30 not NET30\+/);
   assert.match(payment.sections[2]?.paragraphs.join(" ") ?? "", /Happy to pay by card or ACH upfront/);
+  const shopsNote = bySlug.get("fifteen-person-machine-shops");
+  assert.ok(shopsNote);
+  assert.equal(shopsNote.title, "Why America’s best short-run CNC shops are 15-person floors");
+  assert.equal(shopsNote.published, "2026-12-23");
+  assert.equal(shopsNote.sources?.[0]?.href, "https://x.com/MatthewChang/status/2135406502902976863");
+  assert.ok(shopsNote.links.some((link) => link.href === "/shop/partsbadger"));
+  assert.ok(shopsNote.links.some((link) => link.href === "/shop/center-tool-co"));
+  assert.ok(shopsNote.links.some((link) => link.href === "/shop/mrs-machining"));
+  assert.ok(shopsNote.links.some((link) => link.href === "/shop/technology-house"));
+  assert.ok(shopsNote.links.some((link) => link.href === "/shop/poeller-precision"));
+  assert.ok(shopsNote.links.some((link) => link.href === "/process/cnc-machining"));
+  assert.ok(shopsNote.links.some((link) => link.href === "/find/cnc-machining"));
+  assert.match(shopsNote.sections[0]?.paragraphs.join(" ") ?? "", /\$5 million/);
+  assert.match(shopsNote.sections[1]?.paragraphs.join(" ") ?? "", /Twenty-four are direct floors/);
+  assert.match(shopsNote.sections[2]?.paragraphs.join(" ") ?? "", /0\.0002 in/);
   assert.ok(bySlug.get("us-cnc-backlog-margin")?.links.some((link) => link.href === "/process/cnc-machining"));
   assert.ok(bySlug.get("instant-quote-tolerance-trap")?.links.some((link) => link.href === "/process/cnc-machining"));
   assert.ok(bySlug.get("5052-vs-6061-vs-7075-press-brake")?.links.some((link) => link.href === "/process/sheet-metal"));

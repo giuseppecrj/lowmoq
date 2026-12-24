@@ -368,6 +368,55 @@ export const fieldNotes = [
       },
     ],
   },
+  {
+    slug: "fifteen-person-machine-shops",
+    title: "Why America’s best short-run CNC shops are 15-person floors",
+    dek: "Capital structure—not a lack of demand—shapes the size of the US machine shops willing to run your 1-to-50 piece batch.",
+    published: "2026-12-23",
+    sources: [
+      { href: "https://x.com/MatthewChang/status/2135406502902976863", label: "Matthew Chang on US industrial financing" },
+      { href: "https://matthewachang.substack.com/p/two-structural-reforms-that-will", label: "Matthew Chang on SBA financing and a 15-person shop" },
+    ],
+    links: [
+      { href: "/shop/partsbadger", label: "PartsBadger" },
+      { href: "/shop/center-tool-co", label: "Center Tool Co." },
+      { href: "/shop/mrs-machining", label: "MRS Machining Co." },
+      { href: "/shop/technology-house", label: "The Technology House" },
+      { href: "/shop/poeller-precision", label: "Poeller Precision LLC" },
+      { href: "/process/cnc-machining", label: "CNC machining" },
+      { href: "/find/cnc-machining", label: "CNC machining quote matcher" },
+    ],
+    sections: [
+      {
+        heading: "The financing ceiling",
+        paragraphs: [
+          "Matthew Chang wrote on X about a constraint most hardware founders only notice after three cold RFQs go unanswered: American bankers no longer know how to underwrite manufacturing the way they once did. The people who lent against industrial equipment retired, and a new generation was not trained to replace them.",
+          "SBA’s 7(a) program currently caps a loan at $5 million. Since July 2026 a borrower can combine 7(a) and 504 for up to $10 million in SBA-backed financing. Chang’s own example is a $7.5 million package, often personally guaranteed, which he says buys roughly 15 CNC machines and a 15-person shop. If you are trying to finance a steel mill, that ceiling is a structural problem. If you are a hardware team ordering 1 to 50 machined parts, it quietly explains why the best domestic options are independent floors rather than giant tier-one plants.",
+        ],
+      },
+      {
+        heading: "Why a short run lands on a small floor",
+        paragraphs: [
+          "Large facilities amortize long setup times across thousands of units; a 10-piece aluminum bracket is a distraction they price out of the room. A 10-to-30 person owner-operated shop is built around quick changeovers, direct engineer-to-machinist feedback, and small production runs that actually move their weekly schedule.",
+          "The CNC machining directory lists 26 US shops. Twenty-four are direct floors. Xometry and Fictiv are manufacturing networks. The five shops below are direct Midwest floors from that catalog.",
+        ],
+      },
+      {
+        heading: "Five direct Midwest CNC floors",
+        paragraphs: [
+          "PartsBadger in Cedarburg, Wisconsin publishes a minimum of 1, claims AS9100 and ISO 9001, and lists expedited work as fast as 7 days. Center Tool Co. in Hampshire, Illinois publishes a minimum of 1, claims ISO 9001, completes most jobs within two weeks, and runs in-house Wire EDM to 0.0002 in.",
+          "MRS Machining Co. in Augusta, Wisconsin claims ISO 9001 and accepts one-off prototypes across 4140, 8620, Inconel, titanium, and aluminum. The piece minimum is not published. The Technology House in Streetsboro, Ohio publishes a minimum of 1 across CNC, urethane casting, and injection molding, with a machining plant in Solon. Poeller Precision LLC in Lake City, Minnesota accepts one-off prototypes in metals, G10/FR4, and ULTEM, and a quote comes back within one business day. The piece minimum is not published.",
+        ],
+      },
+      {
+        heading: "What to send with the RFQ",
+        paragraphs: [
+          "When you send an RFQ to a small US floor, treat the machinist’s setup time like the scarce resource it is: attach a clean STEP file, call out only the tolerances that actually matter, and state whether this is a one-off or a repeat batch.",
+          "Need quotes from three direct US CNC floors without digging through brokers? Start with the CNC machining quote matcher or browse all verified Midwest and national CNC shops.",
+        ],
+      },
+    ],
+  },
 ] satisfies FieldNote[];
 
 export function fieldNoteBySlug(slug: string): FieldNote | undefined {
