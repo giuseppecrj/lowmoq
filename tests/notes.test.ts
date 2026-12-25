@@ -4,6 +4,7 @@ import { fieldNotes, validateFieldNotes } from "../src/data/field-notes";
 import { shops } from "../src/data/shops";
 import { notesRedirectResponse, notesToBlogLocation } from "../src/lib/blog-redirect";
 import { leadBand } from "../src/lib/catalog";
+import { publicPaths, shopsForProcess } from "../src/lib/site";
 import { articleJsonLd } from "../src/lib/jsonld";
 import nextConfig from "../next.config";
 
@@ -18,7 +19,7 @@ test("field notes validate and link the catalog", () => {
   assert.ok(bySlug.get("small-batch-plastics")?.links.some((link) => link.href === "/moq/50-plus"));
   assert.equal(bySlug.get("forty-eight-hour-rfq")?.title, "What to send a machine shop for a faster quote");
   assert.ok(bySlug.get("forty-eight-hour-rfq")?.links.some((link) => link.href === "/"));
-  assert.equal(fieldNotes.length, 12);
+  assert.equal(fieldNotes.length, 13);
   for (const slug of [
     "us-cnc-backlog-margin",
     "instant-quote-tolerance-trap",
@@ -158,6 +159,76 @@ test("field notes validate and link the catalog", () => {
   ]) {
     assert.ok(shops.some((shop) => shop.id === id), id);
   }
+  const masking = bySlug.get("anodizing-masking-small-batch-cnc");
+  assert.ok(masking);
+  assert.equal(masking.title, 'Why "black anodized" on a STEP file stalls small-batch assemblies');
+  assert.equal(masking.published, "2026-12-25");
+  assert.equal(masking.sourceHref, "https://x.com/zesmirfab/status/2136073721421107368");
+  for (const href of [
+    "/shop/anoplate",
+    "/shop/aotco",
+    "/shop/sendcutsend",
+    "/shop/front-panel-express",
+    "/shop/emachineshop",
+    "/process/anodizing",
+    "/process/cnc-machining",
+    "/compare/sendcutsend-alternatives",
+    "/agents",
+  ]) {
+    assert.ok(masking.links.some((link) => link.href === href), href);
+  }
+  const maskingText = masking.sections.flatMap((section) => section.paragraphs).join(" ");
+  assert.match(maskingText, /zesmirfab on X/);
+  assert.match(maskingText, /0\.0002 to 0\.001 in/);
+  assert.match(maskingText, /MIL-A-8625 Type II Class 2 black/);
+  assert.match(maskingText, /DWG and PDF/);
+  const anodizingCount = shopsForProcess("anodizing").length;
+  assert.equal(anodizingCount, 13);
+  assert.match(maskingText, new RegExp(`The ${anodizingCount} US shops`));
+  assert.match(maskingText, /filter all verified US floors/);
+  const paths = publicPaths();
+  for (const href of masking.links.map((link) => link.href)) {
+    assert.ok(paths.includes(href), href);
+  }
+  for (const id of ["anoplate", "aotco", "sendcutsend", "front-panel-express", "emachineshop"]) {
+    assert.ok(shops.some((shop) => shop.id === id), id);
+  }
+  const anoplate = shops.find((shop) => shop.id === "anoplate");
+  assert.ok(anoplate);
+  assert.equal(anoplate.city, "Syracuse");
+  assert.equal(anoplate.state, "NY");
+  assert.deepEqual(anoplate.acceptedFormats, ["DWG", "PDF"]);
+  const send = shops.find((shop) => shop.id === "sendcutsend");
+  assert.ok(send);
+  assert.equal(send.city, "Reno");
+  assert.equal(send.state, "NV");
+  assert.equal(send.minMoq, 1);
+  assert.equal(send.moqBasis, "published");
+  assert.match(send.tolerance ?? "", /±0\.005 in laser and CNC-routed/);
+  assert.match(send.typicalLeadTime, /Cutting about 1–4 business days/);
+  assert.match(send.typicalLeadTime, /Anodizing adds 1–7/);
+  const panels = shops.find((shop) => shop.id === "front-panel-express");
+  assert.ok(panels);
+  assert.equal(panels.city, "Kent");
+  assert.equal(panels.state, "WA");
+  assert.equal(panels.minMoq, 1);
+  assert.equal(panels.moqBasis, "published");
+  assert.match(panels.typicalLeadTime, /5 business days for orders up to \$2,000/);
+  const ems = shops.find((shop) => shop.id === "emachineshop");
+  assert.ok(ems);
+  assert.equal(ems.city, "Mahwah");
+  assert.equal(ems.state, "NJ");
+  assert.equal(ems.minMoq, 1);
+  assert.equal(ems.moqBasis, "published");
+  assert.ok(ems.processes.includes("cnc-machining") && ems.processes.includes("anodizing"));
+  assert.match(ems.tolerance ?? "", /±0\.005 in linear/);
+  assert.match(ems.tolerance ?? "", /0\.002 in span/);
+  const aotco = shops.find((shop) => shop.id === "aotco");
+  assert.ok(aotco);
+  assert.equal(aotco.city, "Billerica");
+  assert.equal(aotco.state, "MA");
+  assert.equal(aotco.dfmSupport, true);
+  assert.match(aotco.typicalLeadTime, /Prototypes and production lines/);
   const article = articleJsonLd(fieldNotes[0]);
   assert.equal(article["@type"], "Article");
   assert.match(String(article.url), /^https:\/\/lowmoq.org\/blog\//);

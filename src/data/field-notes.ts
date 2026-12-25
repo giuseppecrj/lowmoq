@@ -587,6 +587,51 @@ export const fieldNotes = [
       },
     ],
   },
+  {
+    slug: "anodizing-masking-small-batch-cnc",
+    title: 'Why "black anodized" on a STEP file stalls small-batch assemblies',
+    dek: "Writing a finish name on a 3D model without a 2D masking callout shrinks tight bores, insulates ground pads, and puts rack marks on cosmetic faces.",
+    published: "2026-12-25",
+    sourceHref: "https://x.com/zesmirfab/status/2136073721421107368",
+    sourceLabel: "zesmirfab on X, Dec 24, 2026",
+    links: [
+      { href: "/shop/anoplate", label: "Anoplate" },
+      { href: "/shop/aotco", label: "AOTCO" },
+      { href: "/shop/sendcutsend", label: "SendCutSend" },
+      { href: "/shop/front-panel-express", label: "Front Panel Express" },
+      { href: "/shop/emachineshop", label: "eMachineShop" },
+      { href: "/process/anodizing", label: "Anodizing & finishing" },
+      { href: "/process/cnc-machining", label: "CNC machining" },
+      { href: "/compare/sendcutsend-alternatives", label: "SendCutSend alternatives" },
+      { href: "/agents", label: "Agent directory" },
+    ],
+    sections: [
+      {
+        heading: "Three failures from a one-line finish note",
+        paragraphs: [
+          'A Dec 24 note from zesmirfab on X summed up a common prototype delay: sending a CNC STEP file labeled "black anodized" with no masking drawing stalls assembly in three ways.',
+          "First, anodizing grows an oxide layer roughly half into the aluminum and half above the machined surface. Standard Type II sulfuric anodize adds about 0.0002 to 0.001 in per surface, and Type III hardcoat adds about 0.001 to 0.002 in. Inside a bore, that buildup acts on both walls of the diameter. A press-fit bearing bore closes up, and fine internal threads bind on assembly.",
+          "Second, anodized aluminum oxide is an electrical insulator. Any EMI shield seam or chassis ground pad left unmasked stops conducting once it leaves the bath.",
+          "Third, every part hangs from titanium or aluminum rack clips to carry current in the tank. Without a designated contact point, the operator clips wherever the part balances, leaving bare rack marks on cosmetic A-faces.",
+        ],
+      },
+      {
+        heading: "What to put on the 2D drawing before quoting",
+        paragraphs: [
+          "Attach a one-page 2D PDF alongside the STEP file with four callouts. First, state the exact spec and class, such as MIL-A-8625 Type II Class 2 black or Type III hardcoat. Second, specify whether critical tolerances apply before or after finish. Third, add shaded mask zones for bearing bores, tapped holes, and ground pads, plus any selective chromate conversion callout on conductive surfaces. Fourth, mark an approved rack location, usually an internal tapped hole or a hidden B-face.",
+          "Dedicated US finishers often quote straight from 2D prints rather than 3D models. In LOWMOQ's catalog, Anoplate (/shop/anoplate) in Syracuse, NY lists DWG and PDF as its accepted quote formats.",
+        ],
+      },
+      {
+        heading: "One-stop machining vs. separate US finishing floors",
+        paragraphs: [
+          "The 13 US shops on LOWMOQ's anodizing and finishing (/process/anodizing) page split into two lanes.",
+          "For flat brackets, panels, and early prototypes with no masking, one-stop floors cut out a second vendor handoff. SendCutSend (/shop/sendcutsend) in Reno, NV starts at a 1-piece MOQ with ±0.005 in laser and CNC-routed tolerance; cutting runs about 1 to 4 business days, and anodizing adds 1 to 7 business days. Front Panel Express (/shop/front-panel-express) in Kent, WA also starts at 1 piece, with 5 business days on orders up to $2,000 and paid 1-day or 3-day expedites. eMachineShop (/shop/emachineshop) in Mahwah, NJ pairs CNC machining (/process/cnc-machining) and anodizing at a 1-piece MOQ, publishing ±0.005 in linear tolerance with localized features down to a 0.002 in span.",
+          "When a housing needs masked bores, conductive ground pads, or MIL-spec hardcoat, split the job. Machine the raw parts at a local CNC shop, then send the lot to a dedicated US finisher that takes prototype runs, such as Anoplate (/shop/anoplate) (ISO 9001, DFM support, quoted per lot) or AOTCO (/shop/aotco) in Billerica, MA (prototype and production lines, DFM support, quoted per lot). Compare flat-part anodize options on SendCutSend alternatives (/compare/sendcutsend-alternatives), or filter all verified US floors through LOWMOQ's agent directory (/agents).",
+        ],
+      },
+    ],
+  },
 ] satisfies FieldNote[];
 
 export function fieldNoteBySlug(slug: string): FieldNote | undefined {
