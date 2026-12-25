@@ -111,7 +111,7 @@ test("field notes validate and link the catalog", () => {
   assert.match(bySlug.get("small-batch-plastics")?.sections[1]?.paragraphs.join(" ") ?? "", /\$600/);
   assert.match(bySlug.get("small-batch-plastics")?.sections[1]?.paragraphs.join(" ") ?? "", /20 units/);
   // The Dec 24 posts describe the 74 shops verified through Dec 23; later additions stay out.
-  const snapshot = shops.filter((shop) => shop.lastVerified !== "2026-12-24");
+  const snapshot = shops.filter((shop) => shop.lastVerified <= "2026-12-23");
   assert.equal(snapshot.length, 74);
   assert.equal(snapshot.filter((shop) => shop.moqBasis === "published").length, 40);
   assert.equal(snapshot.filter((shop) => shop.moqBasis === "published" && shop.minMoq === 1).length, 34);
