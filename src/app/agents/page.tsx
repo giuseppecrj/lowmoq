@@ -53,7 +53,7 @@ export default function AgentsPage() {
       <header className="spec-sheet-head">
         <p className="kicker">Agents</p>
         <h1>LOWMOQ for agents</h1>
-        <p className="lede">Zero-auth catalog API, MCP, OpenAPI, and llms.txt for {shops.length} verified listings.</p>
+        <p className="lede">Zero-auth catalog API, MCP, OpenAPI, llms.txt, and an OpenCode skill for {shops.length} verified listings.</p>
       </header>
       <nav className="landings" aria-label="Agent files">
         <Link href="/llms.txt">llms.txt</Link>
@@ -61,6 +61,7 @@ export default function AgentsPage() {
         <Link href="/openapi.json">openapi.json</Link>
         <Link href="/api/shops">/api/shops</Link>
         <Link href="/api/mcp">/api/mcp</Link>
+        <a href="/skills/index.json">/skills/index.json</a>
       </nav>
       <article className="note-body">
         <h2>Query the catalog</h2>
@@ -84,6 +85,12 @@ curl -s "${SITE_ORIGIN}/llms-full.txt"`}</pre>
     }
   }
 }`}</pre>
+        <h2>OpenCode & Agent Skill</h2>
+        <p>Hardware agents can load the lowmoq skill from the remote catalog or install it from GitHub. The skill pre-flights the repo, matches live US direct floors, and writes a dry-run <code>rfq/&lt;shop&gt;/</code> bundle. It never sends email, submits a form, or places an order.</p>
+        <pre className="checklist">{`{ "skills": ["${SITE_ORIGIN}/skills/"] }
+
+npx skills add giuseppecrj/lowmoq -a opencode`}</pre>
+        <p>Workflow: repo pre-flight gate, live US direct-floor match, then a dry-run <code>rfq/&lt;shop&gt;/</code> bundle for a human to review and send.</p>
         <p className="fine" style={{ marginTop: 12 }}>
           Source and catalog corrections: <a href={REPO_URL}>GitHub</a>. Pull requests are welcome.
         </p>

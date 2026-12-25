@@ -50,6 +50,7 @@ export function llmsText(): string {
 - MCP: ${SITE_ORIGIN}/api/mcp
 - MCP tools: search_shops, get_shop, draft_rfq, check_rfq
 - OpenAPI: ${SITE_ORIGIN}/openapi.json
+- OpenCode skill catalog: ${SITE_ORIGIN}/skills/index.json
 - Full catalog: ${SITE_ORIGIN}/llms-full.txt
 - Example: ${SITE_ORIGIN}/api/shops?process=cnc-machining&directOnly=true&maxMoq=10
 - Example: ${SITE_ORIGIN}/api/shops?state=WI&cert=AS9100
@@ -123,6 +124,8 @@ export function llmsFullText(): string {
   return `# LOWMOQ full catalog
 
 > ${shops.length} verified US listings. Published MOQ is the number the shop printed. "unpublished" means the shop did not print a piece floor. Certifications are claims recorded from the shop site, not an audit. Source: ${SITE_ORIGIN}
+
+OpenCode skill catalog: ${SITE_ORIGIN}/skills/index.json
 
 ${rows}
 `;

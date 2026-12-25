@@ -86,6 +86,7 @@ test("openapi, llms-full, find pages, and agents path are published", async () =
   assert.match(full, /Published MOQ: 1/);
   assert.match(full, /RFQ email: sales@parts-badger.com/);
   assert.match(full, /Quote intake: instant-quote/);
+  assert.match(full, /https:\/\/lowmoq\.org\/skills\/index\.json/);
   assert.equal(full.includes("classified"), false);
   assert.equal((full.match(/^## /gm) ?? []).length, shops.length);
 
