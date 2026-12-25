@@ -1,0 +1,13 @@
+{
+  "skills": [
+    {
+      "name": "lowmoq",
+      "version": "1",
+      "files": [
+        "SKILL.md",
+        "scripts/lowmoq_preflight.py",
+        "scripts/build_rfq_bundle.py"
+      ]
+    }
+  ]
+}

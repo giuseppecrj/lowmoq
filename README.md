@@ -32,6 +32,7 @@ Read endpoints need no key.
 - `POST /api/mcp` — Streamable HTTP MCP. Tools: `search_shops`, `get_shop`, `draft_rfq`, `check_rfq`. A browser `GET` redirects to `/agents`. Shop JSON includes `rfqEmail`, `acceptedFormats`, and `quoteMethod` when verified.
 - `GET /openapi.json`
 - `GET /llms.txt`, `GET /llms-full.txt`
+- `GET /skills/index.json` — OpenCode HTTP skill catalog. Install: `npx skills add giuseppecrj/lowmoq -a opencode`
 
 ```bash
 curl -s "https://lowmoq.org/api/shops?process=cnc-machining&directOnly=true&maxMoq=10"
