@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
+import { BatchRfqBar } from "@/components/BatchRfqBar";
 import { ShortlistBar } from "@/components/ShortlistBar";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -54,6 +55,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {children}
         <SiteFooter />
         <ShortlistBar />
+        <BatchRfqBar />
       </body>
     </html>
   );

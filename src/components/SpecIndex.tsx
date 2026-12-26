@@ -13,6 +13,7 @@ export function SpecIndex({
   jsonLd,
   links,
   path,
+  batchSelect = false,
 }: {
   kicker: string;
   title: string;
@@ -21,6 +22,7 @@ export function SpecIndex({
   jsonLd: object;
   links: { href: string; label: string }[];
   path: string;
+  batchSelect?: boolean;
 }) {
   return (
     <div className="page catalog">
@@ -57,7 +59,7 @@ export function SpecIndex({
           </Link>
         ))}
       </nav>
-      <ShopCards rows={rows} />
+      <ShopCards rows={rows} batchSelect={batchSelect} />
       <div className="sheet-wrap" style={{ marginTop: 16 }}>
         <table className="sheet-table">
           <caption>{title}</caption>

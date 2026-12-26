@@ -28,6 +28,7 @@ import {
 import { activeFilterCount, DEFAULT_STATE, filterShops, parseState, stateToQuery, type FilterState } from "@/lib/filter";
 import { FINDER_PILLS, QTY_PRESETS, sameProcesses, writeRfqContext } from "@/lib/buyer";
 import { publishedFindPages } from "@/lib/find";
+import { BatchSelectToggle } from "./BatchSelectToggle";
 import { DispatchSignup } from "./DispatchSignup";
 import { Modal } from "./Modal";
 import { ProcessIcon } from "./ProcessIcon";
@@ -436,6 +437,7 @@ export function Directory({ initialState, claimedIds = [] }: { initialState: Fil
                   <ShopCards
                     rows={rows}
                     claimedIds={claimedIds}
+                    batchSelect
                     rfq={{
                       process: state.processes.map((id) => processMeta(id).label).join(", "),
                       quantity: state.qty ? String(state.qty) : "",
@@ -797,6 +799,7 @@ function SpecTable({ rows, claimedIds, onOpen }: { rows: Shop[]; claimedIds: str
             <th>DFM</th>
             <th>Kind</th>
             <th>Shortlist</th>
+            <th>Batch RFQ</th>
           </tr>
         </thead>
         <tbody>
@@ -852,6 +855,9 @@ function SpecTable({ rows, claimedIds, onOpen }: { rows: Shop[]; claimedIds: str
               </td>
               <td data-label="Shortlist" onClick={(event) => event.stopPropagation()}>
                 <ShortlistButton shopId={shop.id} quiet />
+              </td>
+              <td data-label="Batch RFQ" onClick={(event) => event.stopPropagation()}>
+                <BatchSelectToggle shopId={shop.id} shopName={shop.name} />
               </td>
             </tr>
           ))}
