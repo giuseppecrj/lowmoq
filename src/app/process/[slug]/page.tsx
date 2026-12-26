@@ -48,6 +48,7 @@ export default async function ProcessPage({ params }: { params: Promise<Params> 
       jsonLd={itemListJsonLd(rows, `${label} shops`, `/process/${id}`)}
       links={links}
       path={`/process/${id}`}
+      batchSelect
     />
   );
 }

@@ -9,6 +9,7 @@ import {
   type Shop,
 } from "@/lib/catalog";
 import type { RfqEmailDraft } from "@/lib/rfq-email";
+import { BatchSelectToggle } from "./BatchSelectToggle";
 import { RfqMailto } from "./RfqMailto";
 import { ShortlistButton } from "./ShortlistButton";
 
@@ -34,10 +35,12 @@ export function ShopCards({
   rows,
   claimedIds = [],
   rfq,
+  batchSelect = false,
 }: {
   rows: Shop[];
   claimedIds?: string[];
   rfq?: RfqEmailDraft;
+  batchSelect?: boolean;
 }) {
   return (
     <ul className="phone-cards shop-index">
@@ -80,6 +83,7 @@ export function ShopCards({
             <div className="phone-card-action shop-entry-action">
               {shop.rfqEmail ? <RfqMailto className="text-link" shop={shop} draft={rfq} /> : null}
               <ShortlistButton shopId={shop.id} quiet />
+              {batchSelect ? <BatchSelectToggle shopId={shop.id} shopName={shop.name} /> : null}
             </div>
           </article>
         </li>
