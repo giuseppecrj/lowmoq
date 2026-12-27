@@ -42,6 +42,10 @@ test("llms.txt names the canonical directory and blog", async () => {
   assert.equal(/classified|Ask for MOQ|One-off OK/i.test(lowest), false);
   assert.match(text, /## Catalog index/);
   assert.match(text, /\/shop\/sendcutsend/);
+  assert.match(text, /hasMcp=true/);
+  assert.match(text, /dfmCheck=instant-automated/);
+  assert.match(text, /\/shop\/rmfg/);
+  assert.match(text, /\/shop\/pikkolo-assembly/);
 });
 
 test("rss.xml is RSS 2.0 for the blog", async () => {

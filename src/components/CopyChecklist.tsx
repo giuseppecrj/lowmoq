@@ -2,7 +2,15 @@
 
 import { useState } from "react";
 
-export function CopyChecklist({ text }: { text: string }) {
+export function CopyChecklist({
+  text,
+  copyLabel = "Copy checklist",
+  quiet = false,
+}: {
+  text: string;
+  copyLabel?: string;
+  quiet?: boolean;
+}) {
   const [status, setStatus] = useState("");
 
   async function copy() {
@@ -15,14 +23,18 @@ export function CopyChecklist({ text }: { text: string }) {
   }
 
   return (
-    <div className="shop-actions">
-      <button type="button" className="btn" onClick={() => void copy()}>
-        Copy checklist
+    <div className={quiet ? "copy-quiet" : "shop-actions"}>
+      <button type="button" className={quiet ? "text-link" : "btn"} onClick={() => void copy()}>
+        {status === "Copied." ? "Copied" : copyLabel}
       </button>
-      {status ? (
+      {status && status !== "Copied." ? (
         <p className="status" role="status">
           {status}
         </p>
+      ) : status ? (
+        <span className="sr-only" role="status">
+          {status}
+        </span>
       ) : null}
     </div>
   );

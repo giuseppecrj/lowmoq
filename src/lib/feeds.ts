@@ -29,7 +29,7 @@ export function llmsText(): string {
         .slice(0, 3)
         .map((id) => processMeta(id).label)
         .join(", ");
-      return `- ${shop.name}, ${shop.city}, ${shop.state}. Published minimum ${shop.minMoq}. ${processesLabel}. ${SITE_ORIGIN}/shop/${shop.id}`;
+      return `- ${shop.name}, ${[shop.city, shop.state].filter(Boolean).join(", ") || "location not published"}. Published minimum ${shop.minMoq}. ${processesLabel}. ${SITE_ORIGIN}/shop/${shop.id}`;
     })
     .join("\n");
   const catalog = shops
@@ -54,6 +54,10 @@ export function llmsText(): string {
 - Full catalog: ${SITE_ORIGIN}/llms-full.txt
 - Example: ${SITE_ORIGIN}/api/shops?process=cnc-machining&directOnly=true&maxMoq=10
 - Example: ${SITE_ORIGIN}/api/shops?state=WI&cert=AS9100
+- Example: ${SITE_ORIGIN}/api/shops?hasMcp=true
+- Example: ${SITE_ORIGIN}/api/shops?dfmCheck=instant-automated
+- Agent fields on shop records: mcpUrl, mcpDocsUrl, mcpAuth, agentQuoting, agentOrdering, orderTracking, llmsTxtUrl, dfmCheck, agentNote, hasMcp
+- hasMcp=true keeps shops with a verified live MCP URL. Front Panel Express is not marked as having a verified MCP.
 
 ## Start here
 
@@ -107,7 +111,7 @@ export function llmsFullText(): string {
         `## ${shop.name}`,
         "",
         `- Slug: ${shop.id}`,
-        `- Place: ${shop.city}, ${shop.state}`,
+        `- Place: ${[shop.city, shop.state].filter(Boolean).join(", ") || "not published"}`,
         `- Kind: ${shop.kind === "network" ? "manufacturing network" : "direct shop"}`,
         `- Processes: ${processes}`,
         `- Published MOQ: ${moq == null ? "unpublished" : String(moq)}`,
@@ -116,6 +120,15 @@ export function llmsFullText(): string {
         `- RFQ email: ${shop.rfqEmail ?? "none recorded"}`,
         `- Accepted files: ${shop.acceptedFormats?.length ? shop.acceptedFormats.join(", ") : "none recorded"}`,
         `- Quote intake: ${shop.quoteMethod ?? "none recorded"}`,
+        `- MCP URL: ${shop.mcpUrl ?? "none recorded"}`,
+        `- MCP docs: ${shop.mcpDocsUrl ?? "none recorded"}`,
+        `- MCP auth: ${shop.mcpAuth ?? "none recorded"}`,
+        `- Agent quoting: ${shop.agentQuoting ?? "none recorded"}`,
+        `- Agent ordering: ${shop.agentOrdering ?? "none recorded"}`,
+        `- Order tracking: ${shop.orderTracking ?? "none recorded"}`,
+        `- llms.txt: ${shop.llmsTxtUrl ?? "none recorded"}`,
+        `- DFM check: ${shop.dfmCheck ?? "none recorded"}`,
+        `- Agent note: ${shop.agentNote ?? "none recorded"}`,
         `- URL: ${SITE_ORIGIN}/shop/${shop.id}`,
       ].join("\n");
     })

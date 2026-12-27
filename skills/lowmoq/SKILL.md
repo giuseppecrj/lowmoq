@@ -25,7 +25,7 @@ Optional: `--process cnc-machining`, `--strict`, or a `lowmoq.json` with `materi
 curl -s "https://lowmoq.org/api/shops?process=cnc-machining&directOnly=true&maxMoq=10"
 ```
 
-Query params: `directOnly=true`, `process`, `maxMoq`, `cert`, `state`. Or call the read-only MCP endpoint `https://lowmoq.org/api/mcp` (`search_shops`, `get_shop`, `check_rfq`, `draft_rfq`). `publishedMoq: null` means the shop did not print a floor. Ask. Do not treat it as a minimum of one.
+Query params: `directOnly=true`, `process`, `maxMoq`, `cert`, `state`, `hasMcp`, `dfmCheck`. Or call the read-only MCP endpoint `https://lowmoq.org/api/mcp` (`search_shops`, `get_shop`, `check_rfq`, `draft_rfq`). `publishedMoq: null` means the shop did not print a floor. Ask. Do not treat it as a minimum of one. Shop records include `mcpUrl`, `mcpAuth`, `agentQuoting`, `agentOrdering`, `orderTracking`, `llmsTxtUrl`, `dfmCheck`, and `hasMcp` when those were verified. `hasMcp=true` keeps shops with a verified live MCP URL.
 
 3. Write a dry-run bundle per matched shop.
 

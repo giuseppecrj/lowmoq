@@ -86,7 +86,8 @@ test("every shop title and description stay within snippet limits", () => {
     assert.ok(copy.title.startsWith(shop.name), shop.id);
     assert.ok(copy.title.length <= 60, `${shop.id} title ${copy.title.length}: ${copy.title}`);
     assert.ok(copy.description.length <= 155, `${shop.id} description ${copy.description.length}: ${copy.description}`);
-    assert.match(copy.description, new RegExp(shop.state));
+    if (shop.state) assert.match(copy.description, new RegExp(shop.state));
+    else assert.match(copy.description, /Minimum order is not published|Published minimum/);
     if (shop.moqBasis === "published") {
       assert.match(`${copy.title} ${copy.description}`, new RegExp(`(?:MOQ|minimum) ${shop.minMoq}`));
     } else {

@@ -49,6 +49,9 @@ test("public shop API filters, tags agent links, and 404s unknown slugs", async 
       rfqEmail: string | null;
       acceptedFormats: string[];
       quoteMethod: string | null;
+      mcpUrl: string | null;
+      hasMcp: boolean;
+      dfmCheck: string | null;
     }[];
   };
   assert.equal(payload.source, "https://lowmoq.org");
@@ -63,6 +66,34 @@ test("public shop API filters, tags agent links, and 404s unknown slugs", async 
   assert.equal(badger.rfqEmail, "sales@parts-badger.com");
   assert.deepEqual(badger.acceptedFormats, []);
   assert.equal(badger.quoteMethod, "instant-quote");
+  assert.equal(badger.hasMcp, false);
+  assert.equal(badger.mcpUrl, null);
+
+  const mcpList = shopList(new Request("https://lowmoq.org/api/shops?hasMcp=true"));
+  const mcpPayload = (await mcpList.json()) as {
+    shops: { slug: string; mcpUrl: string | null; hasMcp: boolean; dfmCheck: string | null }[];
+  };
+  assert.ok(mcpPayload.shops.length >= 7);
+  assert.ok(mcpPayload.shops.every((shop) => shop.hasMcp && shop.mcpUrl));
+  assert.ok(mcpPayload.shops.some((shop) => shop.slug === "osh-cut" && shop.mcpUrl === "https://app.oshcut.com/api/mcp"));
+  assert.equal(mcpPayload.shops.some((shop) => shop.slug === "front-panel-express"), false);
+
+  const dfmList = shopList(new Request("https://lowmoq.org/api/shops?dfmCheck=instant-automated"));
+  const dfmPayload = (await dfmList.json()) as { shops: { slug: string; dfmCheck: string | null }[] };
+  assert.ok(dfmPayload.shops.every((shop) => shop.dfmCheck === "instant-automated"));
+  assert.ok(dfmPayload.shops.some((shop) => shop.slug === "rmfg"));
+
+  const osh = await shopOne(new Request("https://lowmoq.org/api/shops/osh-cut"), {
+    params: Promise.resolve({ slug: "osh-cut" }),
+  });
+  const oshPayload = (await osh.json()) as {
+    shop: { mcpUrl: string | null; mcpAuth: string | null; llmsTxtUrl: string | null; dfmCheck: string | null; hasMcp: boolean };
+  };
+  assert.equal(oshPayload.shop.mcpUrl, "https://app.oshcut.com/api/mcp");
+  assert.equal(oshPayload.shop.mcpAuth, "keyless");
+  assert.equal(oshPayload.shop.llmsTxtUrl, "https://www.oshcut.com/llms.txt");
+  assert.equal(oshPayload.shop.dfmCheck, "instant-automated");
+  assert.equal(oshPayload.shop.hasMcp, true);
 
   const one = await shopOne(new Request("https://lowmoq.org/api/shops/partsbadger"), {
     params: Promise.resolve({ slug: "partsbadger" }),
@@ -80,12 +111,17 @@ test("openapi, llms-full, find pages, and agents path are published", async () =
   assert.ok(spec.paths["/api/shops"]);
   assert.ok(spec.paths["/api/shops/{slug}"]);
   assert.ok(spec.paths["/api/mcp"]);
+  assert.ok(spec.paths["/api/shops"].get.parameters.some((item: { name: string }) => item.name === "hasMcp"));
+  assert.ok(spec.paths["/api/shops"].get.parameters.some((item: { name: string }) => item.name === "dfmCheck"));
 
   const full = await llmsFull().text();
   assert.match(full, /## PartsBadger/);
   assert.match(full, /Published MOQ: 1/);
   assert.match(full, /RFQ email: sales@parts-badger.com/);
   assert.match(full, /Quote intake: instant-quote/);
+  assert.match(full, /## OSH Cut/);
+  assert.match(full, /MCP URL: https:\/\/app\.oshcut\.com\/api\/mcp/);
+  assert.match(full, /DFM check: instant-automated/);
   assert.match(full, /https:\/\/lowmoq\.org\/skills\/index\.json/);
   assert.equal(full.includes("classified"), false);
   assert.equal((full.match(/^## /gm) ?? []).length, shops.length);

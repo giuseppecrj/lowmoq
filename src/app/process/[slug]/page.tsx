@@ -30,7 +30,7 @@ export default async function ProcessPage({ params }: { params: Promise<Params> 
   if (!id || shopsForProcess(id).length === 0) notFound();
   const rows = shopsForProcess(id);
   const label = processMeta(id).label;
-  const states = [...new Set(rows.map((shop) => shop.state))].sort();
+  const states = [...new Set(rows.map((shop) => shop.state).filter(Boolean))].sort();
   const links = [
     ...coveredProcessIds()
       .filter((item) => item !== id)

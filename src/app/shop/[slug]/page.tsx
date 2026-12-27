@@ -11,12 +11,18 @@ import { ShortlistButton } from "@/components/ShortlistButton";
 import { JsonLd } from "@/components/JsonLd";
 import { shops } from "@/data/shops";
 import {
+  agentOrderingLabel,
+  agentQuotingLabel,
   buyerSummary,
+  dfmCheckLabel,
+  hasAgentReadiness,
   kindLabel,
   leadFacts,
+  mcpAuthLabel,
   moqLabel,
   moqTier,
   orderedProcesses,
+  orderTrackingLabel,
   placeLine,
   processMeta,
   prototypeLabel,
@@ -66,14 +72,15 @@ export default async function ShopPage({ params }: { params: Promise<Params> }) 
         </p>
         <h1>{shop.name}</h1>
         <p className="lede">
-          {kindLabel(shop)} · {regionMeta(shop.region).label}
+          {kindLabel(shop)}
+          {shop.region ? ` · ${regionMeta(shop.region).label}` : ""}
           {claimed ? " · Claimed" : ""}
         </p>
         <p className="spec-sheet-moq">{moqLabel(shop)}</p>
       </header>
       <nav className="landings" aria-label="This shop in the index">
         <Link href="/">Directory</Link>
-        <Link href={`/state/${shop.state.toLowerCase()}`}>{shop.state}</Link>
+        {shop.state ? <Link href={`/state/${shop.state.toLowerCase()}`}>{shop.state}</Link> : null}
         {shop.moqBasis === "published" ? <Link href={`/moq/${tier}`}>Published minimum {tier === "50-plus" ? "51+" : tier}</Link> : null}
         {orderedProcesses(shop.processes).map((id) => (
           <Link key={id} href={`/process/${id}`}>
@@ -147,6 +154,68 @@ export default async function ShopPage({ params }: { params: Promise<Params> }) 
           </div>
         ) : null}
       </dl>
+      {hasAgentReadiness(shop) ? (
+        <section className="agent-ready" aria-labelledby="agent-ready-heading">
+          <h2 id="agent-ready-heading">Agent & DFM Readiness</h2>
+          <dl className="spec-ledger">
+            <div className="spec-row">
+              <dt>MCP endpoint</dt>
+              <dd>
+                {shop.mcpUrl ? (
+                  <span className="copy-url">
+                    <code>{shop.mcpUrl}</code>
+                    <CopyChecklist text={shop.mcpUrl} copyLabel="Copy MCP URL" quiet />
+                  </span>
+                ) : (
+                  "No verified MCP"
+                )}
+              </dd>
+            </div>
+            {shop.mcpDocsUrl ? (
+              <div className="spec-row">
+                <dt>MCP docs</dt>
+                <dd>
+                  <a href={shop.mcpDocsUrl}>{shop.mcpDocsUrl}</a>
+                </dd>
+              </div>
+            ) : null}
+            <div className="spec-row">
+              <dt>MCP auth</dt>
+              <dd>{shop.mcpAuth ? mcpAuthLabel(shop.mcpAuth) : "Not recorded"}</dd>
+            </div>
+            <div className="spec-row">
+              <dt>Agent quoting</dt>
+              <dd>{shop.agentQuoting ? agentQuotingLabel(shop.agentQuoting) : "Not recorded"}</dd>
+            </div>
+            <div className="spec-row">
+              <dt>Agent ordering</dt>
+              <dd>{shop.agentOrdering ? agentOrderingLabel(shop.agentOrdering) : "Not recorded"}</dd>
+            </div>
+            <div className="spec-row">
+              <dt>Order tracking</dt>
+              <dd>{shop.orderTracking ? orderTrackingLabel(shop.orderTracking) : "Not recorded"}</dd>
+            </div>
+            {shop.llmsTxtUrl ? (
+              <div className="spec-row">
+                <dt>llms.txt</dt>
+                <dd>
+                  <a href={shop.llmsTxtUrl}>{shop.llmsTxtUrl}</a>
+                </dd>
+              </div>
+            ) : null}
+            <div className="spec-row">
+              <dt>DFM check</dt>
+              <dd>{shop.dfmCheck ? dfmCheckLabel(shop.dfmCheck) : "Not recorded"}</dd>
+            </div>
+            {shop.agentNote ? (
+              <div className="spec-row">
+                <dt>Note</dt>
+                <dd>{shop.agentNote}</dd>
+              </div>
+            ) : null}
+          </dl>
+        </section>
+      ) : null}
       <p className="notes">{buyerSummary(shop.notes, 600)}</p>
       <div className="shop-actions">
         <OutboundLink className="btn btn-signal" shopSlug={shop.id} href={shop.websiteUrl}>

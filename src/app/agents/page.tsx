@@ -65,13 +65,15 @@ export default function AgentsPage() {
       </nav>
       <article className="note-body">
         <h2>Query the catalog</h2>
-        <p>The list endpoint accepts process, state, maxMoq, cert, directOnly, and q. maxMoq keeps shops whose published minimum is at or below that number. Unpublished minimums drop out of that filter.</p>
+        <p>The list endpoint accepts process, state, maxMoq, cert, directOnly, q, hasMcp, and dfmCheck. maxMoq keeps shops whose published minimum is at or below that number. Unpublished minimums drop out of that filter. hasMcp=true keeps shops with a verified live MCP URL. dfmCheck matches instant-automated, cad-plugin, pre-cut-human, or unknown.</p>
         <pre className="checklist">{`curl -s "${SITE_ORIGIN}/api/shops?process=cnc-machining&directOnly=true&maxMoq=10"
+curl -s "${SITE_ORIGIN}/api/shops?hasMcp=true"
+curl -s "${SITE_ORIGIN}/api/shops?dfmCheck=instant-automated"
 curl -s "${SITE_ORIGIN}/api/shops/partsbadger"
 curl -s "${SITE_ORIGIN}/openapi.json"
 curl -s "${SITE_ORIGIN}/llms-full.txt"`}</pre>
         <h2>MCP</h2>
-        <p>POST {SITE_ORIGIN}/api/mcp is a read-only Streamable HTTP endpoint. Tools are search_shops, get_shop, draft_rfq, and check_rfq. A browser GET of /api/mcp redirects to this page. Shop records include rfqEmail, acceptedFormats, and quoteMethod when those were verified. They use the same catalog filter as /api/shops.</p>
+        <p>POST {SITE_ORIGIN}/api/mcp is a read-only Streamable HTTP endpoint. Tools are search_shops, get_shop, draft_rfq, and check_rfq. A browser GET of /api/mcp redirects to this page. Shop records include rfqEmail, acceptedFormats, quoteMethod, and agent-readiness fields (mcpUrl, mcpDocsUrl, mcpAuth, agentQuoting, agentOrdering, orderTracking, llmsTxtUrl, dfmCheck, agentNote, hasMcp) when those were verified. search_shops accepts hasMcp and dfmCheck. They use the same catalog filter as /api/shops.</p>
         <p>check_rfq is a local pre-flight: mesh-only files, missing 2D drawings, vague materials, ASAP dates, missing quantity, tight tolerances, small-run minimums, and a shop’s verified acceptedFormats.</p>
         <pre className="checklist">{`curl -s "${SITE_ORIGIN}/api/mcp" \\
   -H "content-type: application/json" \\

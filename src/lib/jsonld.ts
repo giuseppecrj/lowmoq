@@ -59,10 +59,10 @@ export function itemListJsonLd(list: Shop[], name: string, path: string) {
 export function shopJsonLd(shop: Shop) {
   const address: Record<string, string> = {
     "@type": "PostalAddress",
-    addressLocality: shop.city,
-    addressRegion: shop.state,
     addressCountry: "US",
   };
+  if (shop.city) address.addressLocality = shop.city;
+  if (shop.state) address.addressRegion = shop.state;
   if (shop.address) address.streetAddress = shop.address;
   return {
     "@context": "https://schema.org",

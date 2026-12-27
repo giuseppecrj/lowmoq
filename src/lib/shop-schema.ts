@@ -1,4 +1,15 @@
-import { PROCESSES, QUOTE_METHODS, REGIONS, type RegionId, type Shop } from "./catalog";
+import {
+  AGENT_ORDERING,
+  AGENT_QUOTING,
+  DFM_CHECKS,
+  MCP_AUTHS,
+  ORDER_TRACKING,
+  PROCESSES,
+  QUOTE_METHODS,
+  REGIONS,
+  type RegionId,
+  type Shop,
+} from "./catalog";
 
 const PROCESS_IDS = new Set<string>(PROCESSES.map((item) => item.id));
 const REGION_IDS = new Set<string>(REGIONS.map((item) => item.id));
@@ -23,6 +34,11 @@ const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const CODE = /^\d{2,4}$/;
 const EMAIL = /^[a-z0-9](?:[a-z0-9._%+-]{0,62}[a-z0-9])?@[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)+$/i;
 const QUOTE_METHOD_IDS = new Set<string>(QUOTE_METHODS.map((item) => item.id));
+const MCP_AUTH_IDS = new Set<string>(MCP_AUTHS.map((item) => item.id));
+const AGENT_QUOTING_IDS = new Set<string>(AGENT_QUOTING.map((item) => item.id));
+const AGENT_ORDERING_IDS = new Set<string>(AGENT_ORDERING.map((item) => item.id));
+const ORDER_TRACKING_IDS = new Set<string>(ORDER_TRACKING.map((item) => item.id));
+const DFM_CHECK_IDS = new Set<string>(DFM_CHECKS.map((item) => item.id));
 
 function isoDate(value: string): boolean {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
@@ -76,10 +92,26 @@ export function validateShops(shops: readonly Shop[]): string[] {
     seenCode.add(shop.code);
 
     if (typeof shop.name !== "string" || shop.name.trim().length < 2 || shop.name.length > 120) fail("name length");
-    if (typeof shop.city !== "string" || shop.city.trim().length < 2 || shop.city.length > 80) fail("city");
-    if (!(shop.state in STATE_REGION) && shop.state !== "NY") fail(`state ${shop.state} is not a US postal code`);
+    if (typeof shop.city !== "string" || shop.city.length > 80) fail("city");
+    else if (shop.city.trim().length === 0) {
+      if (!/city (?:was )?not published|city not captured|city not found/i.test(shop.notes ?? "")) {
+        fail("unpublished city must say so in notes");
+      }
+    } else if (shop.city.trim().length < 2) fail("city");
 
-    if (!REGION_IDS.has(shop.region)) fail("region");
+    if (typeof shop.state !== "string") fail("state");
+    else if (shop.state === "") {
+      if (shop.region !== "") fail("region");
+      if (!/state (?:was )?not published|state not found/i.test(shop.notes ?? "")) {
+        fail("unpublished state must say so in notes");
+      }
+    } else if (!(shop.state in STATE_REGION) && shop.state !== "NY") {
+      fail(`state ${shop.state} is not a US postal code`);
+    }
+
+    if (shop.state === "") {
+      /* region stays empty when the state was not published */
+    } else if (!REGION_IDS.has(shop.region)) fail("region");
     else if (shop.region === "NYC") {
       if (shop.state !== "NY" || !nycCity(shop.city)) fail("NYC is the five boroughs");
     } else if (shop.state === "NY") {
@@ -107,8 +139,11 @@ export function validateShops(shops: readonly Shop[]): string[] {
       fail("materials");
     }
     if (typeof shop.notes !== "string" || shop.notes.trim().length < 40) fail("notes");
-    if (shop.address !== undefined && (typeof shop.address !== "string" || !new RegExp(`(?:^|[^A-Za-z])${shop.state}(?:[^A-Za-z]|$)`).test(shop.address))) {
-      fail("address must include the state code");
+    if (shop.address !== undefined) {
+      if (typeof shop.address !== "string") fail("address must include the state code");
+      else if (!shop.state || !new RegExp(`(?:^|[^A-Za-z])${shop.state}(?:[^A-Za-z]|$)`).test(shop.address)) {
+        fail("address must include the state code");
+      }
     }
     if (!httpsUrl(shop.websiteUrl)) fail("websiteUrl");
     else {
@@ -141,6 +176,21 @@ export function validateShops(shops: readonly Shop[]): string[] {
       }
     }
     if (shop.quoteMethod !== undefined && !QUOTE_METHOD_IDS.has(shop.quoteMethod)) fail("quoteMethod");
+    if (shop.mcpUrl !== undefined && !httpsUrl(shop.mcpUrl)) fail("mcpUrl");
+    if (shop.mcpDocsUrl !== undefined && !httpsUrl(shop.mcpDocsUrl)) fail("mcpDocsUrl");
+    if (shop.llmsTxtUrl !== undefined && !httpsUrl(shop.llmsTxtUrl)) fail("llmsTxtUrl");
+    if (shop.mcpAuth !== undefined && !MCP_AUTH_IDS.has(shop.mcpAuth)) fail("mcpAuth");
+    if (shop.agentQuoting !== undefined && !AGENT_QUOTING_IDS.has(shop.agentQuoting)) fail("agentQuoting");
+    if (shop.agentOrdering !== undefined && !AGENT_ORDERING_IDS.has(shop.agentOrdering)) fail("agentOrdering");
+    if (shop.orderTracking !== undefined && !ORDER_TRACKING_IDS.has(shop.orderTracking)) fail("orderTracking");
+    if (shop.dfmCheck !== undefined && !DFM_CHECK_IDS.has(shop.dfmCheck)) fail("dfmCheck");
+    if (shop.mcpUrl && shop.mcpAuth === "none") fail("verified MCP cannot use mcpAuth none");
+    if (!shop.mcpUrl && shop.mcpAuth && shop.mcpAuth !== "none") fail("mcpAuth requires a verified mcpUrl");
+    if (shop.agentNote !== undefined) {
+      if (typeof shop.agentNote !== "string" || shop.agentNote.trim().length < 8 || shop.agentNote.length > 280) {
+        fail("agentNote length");
+      }
+    }
 
     const blob = JSON.stringify({ ...shop, rfqEmail: undefined });
     if (blob.includes("@")) fail("email address in a shop record");

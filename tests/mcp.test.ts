@@ -115,6 +115,8 @@ test("MCP search_shops reuses the public shop filter", async () => {
       rfqEmail: string | null;
       acceptedFormats: string[];
       quoteMethod: string | null;
+      mcpUrl: string | null;
+      hasMcp: boolean;
     }[];
   };
   assert.ok(body.count >= 1);
@@ -131,6 +133,21 @@ test("MCP search_shops reuses the public shop filter", async () => {
   assert.equal(badger.url, "https://lowmoq.org/shop/partsbadger");
   assert.equal(badger.rfqEmail, "sales@parts-badger.com");
   assert.equal(badger.quoteMethod, "instant-quote");
+
+  const mcpSearch = await rpc({
+    jsonrpc: "2.0",
+    id: 18,
+    method: "tools/call",
+    params: { name: "search_shops", arguments: { hasMcp: true, dfmCheck: "instant-automated", limit: 50 } },
+  });
+  const mcpSearchPayload = (await mcpSearch.json()) as { result: { content: { text: string }[] } };
+  const mcpBody = JSON.parse(mcpSearchPayload.result.content[0]?.text ?? "{}") as {
+    shops: { slug: string; mcpUrl: string | null; hasMcp: boolean; dfmCheck: string | null }[];
+  };
+  assert.ok(mcpBody.shops.length >= 1);
+  assert.ok(mcpBody.shops.every((shop) => shop.hasMcp && shop.mcpUrl && shop.dfmCheck === "instant-automated"));
+  assert.ok(mcpBody.shops.some((shop) => shop.slug === "osh-cut"));
+  assert.equal(mcpBody.shops.some((shop) => shop.slug === "front-panel-express"), false);
 });
 
 test("MCP get_shop returns a record or a not-found error", async () => {
@@ -149,6 +166,9 @@ test("MCP get_shop returns a record or a not-found error", async () => {
     rfqEmail: string | null;
     acceptedFormats: string[];
     quoteMethod: string | null;
+    mcpUrl: string | null;
+    hasMcp: boolean;
+    dfmCheck: string | null;
   };
   assert.equal(shop.slug, "partsbadger");
   assert.equal(shop.url, "https://lowmoq.org/shop/partsbadger");
@@ -156,6 +176,28 @@ test("MCP get_shop returns a record or a not-found error", async () => {
   assert.equal(shop.rfqEmail, "sales@parts-badger.com");
   assert.deepEqual(shop.acceptedFormats, []);
   assert.equal(shop.quoteMethod, "instant-quote");
+  assert.equal(shop.hasMcp, false);
+  assert.equal(shop.mcpUrl, null);
+
+  const osh = await rpc({
+    jsonrpc: "2.0",
+    id: 19,
+    method: "tools/call",
+    params: { name: "get_shop", arguments: { slug: "osh-cut" } },
+  });
+  const oshPayload = (await osh.json()) as { result: { content: { text: string }[] } };
+  const oshShop = JSON.parse(oshPayload.result.content[0]?.text ?? "{}") as {
+    mcpUrl: string | null;
+    mcpAuth: string | null;
+    agentOrdering: string | null;
+    dfmCheck: string | null;
+    hasMcp: boolean;
+  };
+  assert.equal(oshShop.mcpUrl, "https://app.oshcut.com/api/mcp");
+  assert.equal(oshShop.mcpAuth, "keyless");
+  assert.equal(oshShop.agentOrdering, "cart-link");
+  assert.equal(oshShop.dfmCheck, "instant-automated");
+  assert.equal(oshShop.hasMcp, true);
 
   const missing = await rpc({
     jsonrpc: "2.0",
