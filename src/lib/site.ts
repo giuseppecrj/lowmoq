@@ -39,7 +39,7 @@ export function coveredProcessIds(list: Shop[] = shops): ProcessId[] {
 }
 
 export function coveredStateCodes(list: Shop[] = shops): string[] {
-  return [...new Set(list.map((shop) => shop.state))].sort();
+  return [...new Set(list.map((shop) => shop.state).filter(Boolean))].sort();
 }
 
 export function shopsForProcess(id: ProcessId, list: Shop[] = shops): Shop[] {

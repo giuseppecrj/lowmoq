@@ -15,6 +15,8 @@ export function GET(req: Request) {
     cert: url.searchParams.get("cert") ?? undefined,
     directOnly: url.searchParams.get("directOnly") ?? undefined,
     q: url.searchParams.get("q") ?? undefined,
+    hasMcp: url.searchParams.get("hasMcp") ?? undefined,
+    dfmCheck: url.searchParams.get("dfmCheck") ?? undefined,
   };
   return Response.json(shopsPayload(query), { headers: API_CORS });
 }

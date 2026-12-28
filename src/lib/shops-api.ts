@@ -28,6 +28,8 @@ export type ShopQuery = {
   cert?: string;
   directOnly?: string;
   q?: string;
+  hasMcp?: string;
+  dfmCheck?: string;
 };
 
 function flag(value: string | undefined): boolean | null {
@@ -62,6 +64,16 @@ export function publicShop(shop: Shop) {
     rfqEmail: shop.rfqEmail ?? null,
     acceptedFormats: shop.acceptedFormats ?? [],
     quoteMethod: shop.quoteMethod ?? null,
+    mcpUrl: shop.mcpUrl ?? null,
+    mcpDocsUrl: shop.mcpDocsUrl ?? null,
+    mcpAuth: shop.mcpAuth ?? null,
+    agentQuoting: shop.agentQuoting ?? null,
+    agentOrdering: shop.agentOrdering ?? null,
+    orderTracking: shop.orderTracking ?? null,
+    llmsTxtUrl: shop.llmsTxtUrl ?? null,
+    dfmCheck: shop.dfmCheck ?? null,
+    agentNote: shop.agentNote ?? null,
+    hasMcp: Boolean(shop.mcpUrl),
   };
 }
 
@@ -71,6 +83,8 @@ export function filterPublicShops(query: ShopQuery, list: Shop[] = shops): Shop[
   const cert = query.cert?.trim().toLowerCase() ?? "";
   const q = query.q?.trim().toLowerCase() ?? "";
   const direct = flag(query.directOnly);
+  const hasMcp = flag(query.hasMcp);
+  const dfmCheck = query.dfmCheck?.trim().toLowerCase() ?? "";
   const maxMoq = query.maxMoq?.trim() ? Number(query.maxMoq) : null;
 
   return list.filter((shop) => {
@@ -78,6 +92,9 @@ export function filterPublicShops(query: ShopQuery, list: Shop[] = shops): Shop[
     if (state && shop.state !== state) return false;
     if (direct === true && shop.kind !== "floor") return false;
     if (direct === false && shop.kind !== "network") return false;
+    if (hasMcp === true && !shop.mcpUrl) return false;
+    if (hasMcp === false && shop.mcpUrl) return false;
+    if (dfmCheck && shop.dfmCheck !== dfmCheck) return false;
     if (maxMoq != null) {
       if (!Number.isInteger(maxMoq) || maxMoq < 1) return false;
       const published = publishedMoq(shop);

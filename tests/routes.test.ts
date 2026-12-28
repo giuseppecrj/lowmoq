@@ -80,6 +80,18 @@ test("every process is in a group and public paths are unique", () => {
   assert.ok(paths.includes("/shop/adcour"));
   assert.ok(paths.includes("/shop/gtr-manufacturing"));
   assert.ok(paths.includes("/shop/desert-precision"));
+  assert.ok(paths.includes("/shop/rmfg"));
+  assert.ok(paths.includes("/shop/fabworks"));
+  assert.ok(paths.includes("/shop/digital-metal"));
+  assert.ok(paths.includes("/shop/slant-3d"));
+  assert.ok(paths.includes("/shop/circuithub"));
+  assert.ok(paths.includes("/shop/pluribus-manufacturing"));
+  assert.ok(paths.includes("/shop/sierra-circuits"));
+  assert.ok(paths.includes("/shop/osh-park"));
+  assert.ok(paths.includes("/shop/polysynth"));
+  assert.ok(paths.includes("/shop/austin-custom-cnc"));
+  assert.ok(paths.includes("/shop/pikkolo-assembly"));
+  assert.equal(paths.includes("/state/"), false);
   assert.ok(paths.includes(`/shop/${shops[0]?.id}`));
   assert.equal(paths.some((path) => path.startsWith("/desk") || path.startsWith("/api")), false);
 });

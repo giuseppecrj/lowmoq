@@ -80,7 +80,7 @@ export function ShopSheet({ shop, claimed = false, onClose }: { shop: Shop; clai
             </div>
             <div className="spec-row">
               <dt>Region</dt>
-              <dd>{regionMeta(shop.region).label}</dd>
+              <dd>{shop.region ? regionMeta(shop.region).label : "Not published"}</dd>
             </div>
             {shop.address ? (
               <div className="spec-row">

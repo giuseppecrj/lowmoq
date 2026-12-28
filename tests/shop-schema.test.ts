@@ -33,4 +33,6 @@ test("schema accepts verified RFQ fields and rejects a bad email or format", () 
   assert.ok(badMethod.some((error) => error.includes("quoteMethod")));
   const leaked = validateShops([{ ...meer, notes: `${meer.notes} Write hidden@example.com.` }]);
   assert.ok(leaked.some((error) => error.includes("email address")));
+  const badMcp = validateShops([{ ...meer, mcpUrl: "http://example.com/mcp", mcpAuth: "keyless" }]);
+  assert.ok(badMcp.some((error) => error.includes("mcpUrl")));
 });

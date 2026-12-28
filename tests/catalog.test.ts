@@ -7,7 +7,7 @@ import { validateShops } from "../src/lib/shop-schema";
 
 test("directory has a real verified set and no invented social proof", () => {
   assert.deepEqual(validateShops(shops), []);
-  assert.equal(shops.length, 83);
+  assert.equal(shops.length, 94);
   assert.ok(
     shops.every(
       (shop) =>
@@ -16,7 +16,8 @@ test("directory has a real verified set and no invented social proof", () => {
         shop.lastVerified === "2026-12-22" ||
         shop.lastVerified === "2026-12-23" ||
         shop.lastVerified === "2026-12-24" ||
-        shop.lastVerified === "2026-12-25",
+        shop.lastVerified === "2026-12-25" ||
+        shop.lastVerified === "2026-12-27",
     ),
   );
   for (const id of ["chatelet-manufacturing", "poeller-precision", "acclaim-aerospace", "cyber-city-circuits"]) {
@@ -50,6 +51,27 @@ test("directory has a real verified set and no invented social proof", () => {
     assert.ok(shop, id);
     assert.equal(shop.lastVerified, "2026-12-25");
   }
+  for (const id of [
+    "rmfg",
+    "fabworks",
+    "digital-metal",
+    "slant-3d",
+    "circuithub",
+    "pluribus-manufacturing",
+    "sierra-circuits",
+    "osh-park",
+    "polysynth",
+    "austin-custom-cnc",
+    "pikkolo-assembly",
+  ]) {
+    const shop = shops.find((item) => item.id === id);
+    assert.ok(shop, id);
+    assert.equal(shop.lastVerified, "2026-12-27");
+  }
+  assert.equal(shops.some((shop) => shop.id === "craftcloud" || shop.id === "ponoko" || shop.id === "traceframe"), false);
+  const frontPanel = shops.find((shop) => shop.id === "front-panel-express");
+  assert.ok(frontPanel);
+  assert.equal(frontPanel.mcpUrl, undefined);
 });
 
 test("query params round-trip the example view", () => {
@@ -112,6 +134,26 @@ test("order quantity matches published minimums and keeps unpublished shops behi
 
   const query = stateToQuery(parseState({ process: "sheet-metal", qty: "25", view: "ledger" }));
   assert.match(query, /qty=25/);
+  assert.match(query, /view=ledger/);
+});
+
+test("Has MCP and DFM check filters keep verified agent-ready shops", () => {
+  const mcp = filterShops(shops, parseState({ hasMcp: "1" }));
+  assert.ok(mcp.length >= 7);
+  assert.ok(mcp.every((shop) => Boolean(shop.mcpUrl)));
+  assert.ok(mcp.some((shop) => shop.id === "osh-cut"));
+  assert.ok(mcp.some((shop) => shop.id === "rmfg"));
+  assert.equal(mcp.some((shop) => shop.id === "sendcutsend"), false);
+  assert.equal(mcp.some((shop) => shop.id === "front-panel-express"), false);
+
+  const instant = filterShops(shops, parseState({ dfmCheck: "instant-automated" }));
+  assert.ok(instant.every((shop) => shop.dfmCheck === "instant-automated"));
+  assert.ok(instant.some((shop) => shop.id === "osh-cut"));
+  assert.ok(instant.some((shop) => shop.id === "polysynth"));
+
+  const query = stateToQuery(parseState({ hasMcp: "true", dfmCheck: "cad-plugin", view: "ledger" }));
+  assert.match(query, /hasMcp=1/);
+  assert.match(query, /dfmCheck=cad-plugin/);
   assert.match(query, /view=ledger/);
 });
 

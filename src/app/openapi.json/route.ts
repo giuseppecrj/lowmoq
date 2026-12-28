@@ -21,6 +21,12 @@ const spec = {
           { name: "cert", in: "query", schema: { type: "string" } },
           { name: "directOnly", in: "query", schema: { type: "boolean" } },
           { name: "q", in: "query", schema: { type: "string" } },
+          { name: "hasMcp", in: "query", schema: { type: "boolean" }, description: "When true, keep shops with a verified live MCP URL." },
+          {
+            name: "dfmCheck",
+            in: "query",
+            schema: { type: "string", enum: ["instant-automated", "cad-plugin", "pre-cut-human", "unknown"] },
+          },
         ],
         responses: {
           "200": {
@@ -43,7 +49,7 @@ const spec = {
     "/api/mcp": {
       post: {
         summary: "Read-only MCP (JSON-RPC 2.0)",
-        description: "Streamable HTTP. Tools: search_shops, get_shop, draft_rfq, check_rfq. Same catalog filter as GET /api/shops. GET with Accept: text/html redirects to /agents.",
+        description: "Streamable HTTP. Tools: search_shops, get_shop, draft_rfq, check_rfq. Same catalog filter as GET /api/shops, including hasMcp and dfmCheck. GET with Accept: text/html redirects to /agents.",
         responses: {
           "200": { description: "JSON-RPC result" },
           "202": { description: "Notification accepted" },
@@ -72,6 +78,16 @@ const spec = {
           acceptedFormats: { type: "array", items: { type: "string" } },
           quoteMethod: { type: ["string", "null"] },
           websiteUrl: { type: "string" },
+          mcpUrl: { type: ["string", "null"] },
+          mcpDocsUrl: { type: ["string", "null"] },
+          mcpAuth: { type: ["string", "null"] },
+          agentQuoting: { type: ["string", "null"] },
+          agentOrdering: { type: ["string", "null"] },
+          orderTracking: { type: ["string", "null"] },
+          llmsTxtUrl: { type: ["string", "null"] },
+          dfmCheck: { type: ["string", "null"] },
+          agentNote: { type: ["string", "null"] },
+          hasMcp: { type: "boolean" },
         },
       },
     },

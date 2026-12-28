@@ -124,6 +124,48 @@ export type QuoteMethod = "email-only" | "email-and-form" | "web-form" | "instan
 export type SortId = "moq" | "lead" | "az";
 export type ViewId = "table" | "plate";
 export type ProcessMode = "any" | "all";
+export type McpAuth = "none" | "keyless" | "oauth" | "api-key";
+export type AgentQuoting = "mcp" | "mcp-auth" | "web-only";
+export type AgentOrdering = "mcp" | "mcp-auth" | "cart-link" | "checkout-link" | "web-only" | "email-only";
+export type OrderTracking = "mcp" | "mcp-auth" | "web-only" | "email" | "none";
+export type DfmCheck = "instant-automated" | "cad-plugin" | "pre-cut-human" | "unknown";
+
+export const MCP_AUTHS: { id: McpAuth; label: string }[] = [
+  { id: "none", label: "No MCP" },
+  { id: "keyless", label: "Keyless" },
+  { id: "oauth", label: "OAuth" },
+  { id: "api-key", label: "API key" },
+];
+
+export const AGENT_QUOTING: { id: AgentQuoting; label: string }[] = [
+  { id: "mcp", label: "MCP quote" },
+  { id: "mcp-auth", label: "MCP quote after sign-in" },
+  { id: "web-only", label: "Web quote only" },
+];
+
+export const AGENT_ORDERING: { id: AgentOrdering; label: string }[] = [
+  { id: "mcp", label: "MCP order" },
+  { id: "mcp-auth", label: "MCP order after sign-in" },
+  { id: "cart-link", label: "Cart link" },
+  { id: "checkout-link", label: "Checkout link" },
+  { id: "web-only", label: "Web order only" },
+  { id: "email-only", label: "Email only" },
+];
+
+export const ORDER_TRACKING: { id: OrderTracking; label: string }[] = [
+  { id: "mcp", label: "MCP tracking" },
+  { id: "mcp-auth", label: "MCP tracking after sign-in" },
+  { id: "web-only", label: "Web tracking only" },
+  { id: "email", label: "Tracking by email" },
+  { id: "none", label: "No tracking tool" },
+];
+
+export const DFM_CHECKS: { id: DfmCheck; label: string }[] = [
+  { id: "instant-automated", label: "Instant automated DFM" },
+  { id: "cad-plugin", label: "CAD plugin DFM" },
+  { id: "pre-cut-human", label: "Human check before cut" },
+  { id: "unknown", label: "DFM check not verified" },
+];
 
 export type Shop = {
   id: string;
@@ -133,7 +175,7 @@ export type Shop = {
   state: string;
   placeDetail?: string;
   address?: string;
-  region: RegionId;
+  region: RegionId | "";
   kind: ShopKind;
   processes: ProcessId[];
   minMoq: number;
@@ -151,6 +193,15 @@ export type Shop = {
   rfqEmail?: string;
   acceptedFormats?: string[];
   quoteMethod?: QuoteMethod;
+  mcpUrl?: string;
+  mcpDocsUrl?: string;
+  mcpAuth?: McpAuth;
+  agentQuoting?: AgentQuoting;
+  agentOrdering?: AgentOrdering;
+  orderTracking?: OrderTracking;
+  llmsTxtUrl?: string;
+  dfmCheck?: DfmCheck;
+  agentNote?: string;
 };
 
 export const QUOTE_METHODS: { id: QuoteMethod; label: string }[] = [
@@ -201,7 +252,46 @@ export function orderedProcesses(ids: ProcessId[]): ProcessId[] {
 }
 
 export function placeLine(shop: Shop): string {
-  return [shop.placeDetail, shop.city, shop.state].filter(Boolean).join(", ");
+  const line = [shop.placeDetail, shop.city, shop.state].filter(Boolean).join(", ");
+  return line || "Location not published";
+}
+
+export function hasVerifiedMcp(shop: Shop): boolean {
+  return Boolean(shop.mcpUrl);
+}
+
+export function mcpAuthLabel(auth: McpAuth): string {
+  return MCP_AUTHS.find((item) => item.id === auth)?.label ?? auth;
+}
+
+export function agentQuotingLabel(value: AgentQuoting): string {
+  return AGENT_QUOTING.find((item) => item.id === value)?.label ?? value;
+}
+
+export function agentOrderingLabel(value: AgentOrdering): string {
+  return AGENT_ORDERING.find((item) => item.id === value)?.label ?? value;
+}
+
+export function orderTrackingLabel(value: OrderTracking): string {
+  return ORDER_TRACKING.find((item) => item.id === value)?.label ?? value;
+}
+
+export function dfmCheckLabel(value: DfmCheck): string {
+  return DFM_CHECKS.find((item) => item.id === value)?.label ?? value;
+}
+
+export function hasAgentReadiness(shop: Shop): boolean {
+  return Boolean(
+    shop.mcpUrl ||
+      shop.mcpDocsUrl ||
+      shop.mcpAuth ||
+      shop.agentQuoting ||
+      shop.agentOrdering ||
+      shop.orderTracking ||
+      shop.llmsTxtUrl ||
+      shop.dfmCheck ||
+      shop.agentNote,
+  );
 }
 
 export function moqTier(minMoq: number): MoqTierId {
@@ -327,15 +417,26 @@ function firstFitting(candidates: string[], max: number): string {
 export function shopPageCopy(shop: Shop): { title: string; description: string } {
   const primary = processMeta(shop.processes[0] ?? orderedProcesses(shop.processes)[0]);
   const cert = claimedCert(shop.notes);
-  const place = `${shop.city}, ${shop.state}`;
+  const place = placeLine(shop);
+  const stateBit = shop.state || "";
   const moqTitle = shop.moqBasis === "published" ? `MOQ ${shop.minMoq}` : null;
   const title = firstFitting(
     [
       moqTitle ? `${shop.name} — ${primary.label}, ${moqTitle}, ${place}` : `${shop.name} — ${primary.label}, ${place}`,
-      moqTitle ? `${shop.name} — ${primary.label}, ${moqTitle}, ${shop.state}` : `${shop.name} — ${primary.label}, ${shop.state}`,
-      moqTitle ? `${shop.name} — ${primary.short}, ${moqTitle}, ${shop.state}` : `${shop.name} — ${primary.short}, ${shop.state}`,
-      `${shop.name} — ${primary.label}, ${shop.state}`,
-      `${shop.name} — ${primary.short}, ${shop.state}`,
+      stateBit
+        ? moqTitle
+          ? `${shop.name} — ${primary.label}, ${moqTitle}, ${stateBit}`
+          : `${shop.name} — ${primary.label}, ${stateBit}`
+        : moqTitle
+          ? `${shop.name} — ${primary.label}, ${moqTitle}`
+          : `${shop.name} — ${primary.label}`,
+      stateBit
+        ? moqTitle
+          ? `${shop.name} — ${primary.short}, ${moqTitle}, ${stateBit}`
+          : `${shop.name} — ${primary.short}, ${stateBit}`
+        : `${shop.name} — ${primary.short}`,
+      stateBit ? `${shop.name} — ${primary.label}, ${stateBit}` : `${shop.name} — ${primary.label}`,
+      stateBit ? `${shop.name} — ${primary.short}, ${stateBit}` : `${shop.name} — ${primary.short}`,
       shop.name,
     ],
     TITLE_MAX,
@@ -345,13 +446,18 @@ export function shopPageCopy(shop: Shop): { title: string; description: string }
   const minimum = shop.moqBasis === "published" ? `Published minimum ${shop.minMoq}.` : "Minimum order is not published.";
   const certLine = cert ? ` ${cert} claimed.` : "";
   const rfqLine = shop.rfqEmail ? " Direct RFQ on the listing." : " Specs and quote path on the listing.";
+  const inPlace = shop.city && shop.state ? `${shop.city}, ${shop.state}` : shop.state || shop.city || "";
   const description = clipMeta(
     firstFitting(
       [
-        `${shop.name} ${primary.label} ${kind} in ${place}. ${minimum}${certLine}${rfqLine}`,
-        `${shop.name} ${primary.label} in ${place}. ${minimum}${certLine}${rfqLine}`,
-        `${shop.name} ${primary.label} in ${place}. ${minimum}${certLine}`,
-        `${shop.name} ${primary.label} in ${shop.state}. ${minimum}`,
+        inPlace
+          ? `${shop.name} ${primary.label} ${kind} in ${inPlace}. ${minimum}${certLine}${rfqLine}`
+          : `${shop.name} ${primary.label} ${kind}. ${minimum}${certLine}${rfqLine}`,
+        inPlace
+          ? `${shop.name} ${primary.label} in ${inPlace}. ${minimum}${certLine}${rfqLine}`
+          : `${shop.name} ${primary.label}. ${minimum}${certLine}${rfqLine}`,
+        inPlace ? `${shop.name} ${primary.label} in ${inPlace}. ${minimum}${certLine}` : `${shop.name} ${primary.label}. ${minimum}${certLine}`,
+        shop.state ? `${shop.name} ${primary.label} in ${shop.state}. ${minimum}` : `${shop.name} ${primary.label}. ${minimum}`,
       ],
       DESCRIPTION_MAX,
     ),

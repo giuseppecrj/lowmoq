@@ -1928,6 +1928,13 @@ dialog.sheet-dialog {
   color: var(--graphite);
 }
 
+.shop-name + .claimed-mark,
+.verified-badge + .claimed-mark,
+.phone-card-title + .claimed-mark,
+.claimed-mark + .claimed-mark {
+  margin-left: 8px;
+}
+
 .verified-badge {
   margin-left: 8px;
   padding: 0;
@@ -1977,6 +1984,13 @@ dialog.sheet-dialog {
   grid-template-columns: 120px minmax(0, 1fr);
   padding: 12px 0;
 }
+
+.agent-ready { margin-top: 28px; }
+.agent-ready h2 { font-size: 18px; font-weight: 500; margin: 0 0 8px; }
+.copy-url { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 12px; }
+.copy-url code { font-family: var(--mono); font-size: 13px; word-break: break-all; }
+.copy-quiet { display: inline-flex; align-items: baseline; gap: 8px; margin: 0; padding: 0; border: 0; }
+.copy-quiet .text-link { font-size: 13px; }
 
 .shop-page .notes {
   margin-top: 22px;

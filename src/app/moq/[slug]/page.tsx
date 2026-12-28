@@ -41,7 +41,7 @@ export default async function MoqPage({ params }: { params: Promise<Params> }) {
   const id = moqFromSlug(slug);
   if (!id) notFound();
   const rows = shopsForMoq(id);
-  const states = [...new Set(rows.map((shop) => shop.state))].sort();
+  const states = [...new Set(rows.map((shop) => shop.state).filter(Boolean))].sort();
   const links = [
     ...MOQ_TIERS.filter((tier) => tier.id !== id).map((tier) => ({ href: `/moq/${tier.id}`, label: `MOQ ${tier.label}` })),
     ...coveredProcessIds(rows).map((processId) => ({ href: `/process/${processId}`, label: processMeta(processId).label })),

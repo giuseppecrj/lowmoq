@@ -2,9 +2,11 @@
 
 import Link from "next/link";
 import {
+  hasVerifiedMcp,
   kindLabel,
   leadBand,
   orderedProcesses,
+  placeLine,
   processMeta,
   type Shop,
 } from "@/lib/catalog";
@@ -51,12 +53,18 @@ export function ShopCards({
               <span className="shop-entry-meta">
                 <span className="shop-code">{shop.code}</span>
                 <span className="phone-place">
-                  {shop.city}, {shop.state}
+                  {placeLine(shop)}
                 </span>
               </span>
               <span className="phone-card-name shop-entry-name">
                 <span className="phone-card-title">{shop.name}</span>
                 {claimedIds.includes(shop.id) ? <span className="claimed-mark">Claimed</span> : null}
+                {hasVerifiedMcp(shop) ? (
+                  <>
+                    {" "}
+                    <span className="claimed-mark">MCP</span>
+                  </>
+                ) : null}
               </span>
               <span className="shop-entry-kind">{kindLabel(shop)}</span>
               <dl className="shop-entry-specs">

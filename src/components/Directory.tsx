@@ -7,6 +7,7 @@ import { shops } from "@/data/shops";
 import {
   LEAD_BANDS,
   MATERIAL_FAMILIES,
+  DFM_CHECKS,
   MOQ_TIERS,
   PROCESS_GROUPS,
   PROCESSES,
@@ -18,6 +19,7 @@ import {
   placeLine,
   processMeta,
   stateName,
+  type DfmCheck,
   type LeadBandId,
   type MaterialFamilyId,
   type ProcessId,
@@ -55,11 +57,15 @@ function describe(state: FilterState, shown: number, total: number): string {
   if (state.prototypeOnly) bits.push("Prototype-friendly");
   if (state.dfmOnly) bits.push("DFM help");
   if (state.floorOnly) bits.push("Floor shops");
+  if (state.hasMcp) bits.push("Has MCP");
+  if (state.dfmCheck) bits.push(DFM_CHECKS.find((item) => item.id === state.dfmCheck)?.label ?? state.dfmCheck);
   if (state.q.trim()) bits.push(`"${state.q.trim()}"`);
   return bits.join("  ·  ");
 }
 
-const STATE_CODES = [...new Set(shops.map((shop) => shop.state))].sort((a, b) => stateName(a).localeCompare(stateName(b)));
+const STATE_CODES = [...new Set(shops.map((shop) => shop.state).filter(Boolean))].sort((a, b) =>
+  stateName(a).localeCompare(stateName(b)),
+);
 
 function emptyReason(state: FilterState): string {
   if (state.qty && !state.includeUnpublished) {
@@ -248,6 +254,8 @@ export function Directory({ initialState, claimedIds = [] }: { initialState: Fil
             prototypeOnly: false,
             dfmOnly: false,
             floorOnly: false,
+            hasMcp: false,
+            dfmCheck: null,
           }
         : current,
     );
@@ -363,6 +371,10 @@ export function Directory({ initialState, claimedIds = [] }: { initialState: Fil
                   onChange={() => patch({ includeUnpublished: !state.includeUnpublished })}
                 />
                 <span>Include unpublished minimums</span>
+              </label>
+              <label className="check mcp-toggle">
+                <input type="checkbox" checked={state.hasMcp} onChange={() => patch({ hasMcp: !state.hasMcp })} />
+                <span>Has MCP</span>
               </label>
             </div>
           </div>
@@ -607,6 +619,11 @@ function FilterChips({ state, onPatch }: { state: FilterState; onPatch: (partial
   if (state.qty) chips.push({ key: "qty", label: `${state.qty} parts`, onRemove: () => onPatch({ qty: null }) });
   if (state.includeUnpublished) chips.push({ key: "unpublished", label: "Unpublished minimums", onRemove: () => onPatch({ includeUnpublished: false }) });
   if (state.floorOnly) chips.push({ key: "floor", label: "Direct shops only", onRemove: () => onPatch({ floorOnly: false }) });
+  if (state.hasMcp) chips.push({ key: "hasMcp", label: "Has MCP", onRemove: () => onPatch({ hasMcp: false }) });
+  if (state.dfmCheck) {
+    const check = DFM_CHECKS.find((item) => item.id === state.dfmCheck);
+    chips.push({ key: "dfmCheck", label: check?.label ?? state.dfmCheck, onRemove: () => onPatch({ dfmCheck: null }) });
+  }
   if (chips.length === 0) return null;
   return (
     <div className="phone-chips">
@@ -772,7 +789,37 @@ function IndexPanel({
         <span>Direct shops only</span>
         <span className="check-n" />
       </label>
-      <p className="hint">Prototype availability is separate from a published minimum. MOQ bands count published minimums only.</p>
+      <label className="check">
+        <input type="checkbox" checked={state.hasMcp} onChange={() => onPatch({ hasMcp: !state.hasMcp })} />
+        <span>Has MCP</span>
+        <span className="check-n">{pad(shops.filter((shop) => Boolean(shop.mcpUrl)).length)}</span>
+      </label>
+      <div className="section-head">
+        <h2>DFM check</h2>
+      </div>
+      <label className="check">
+        <input
+          type="radio"
+          name={`dfm-check-${scope}`}
+          checked={state.dfmCheck === null}
+          onChange={() => onPatch({ dfmCheck: null })}
+        />
+        <span>Any</span>
+        <span className="check-n" />
+      </label>
+      {DFM_CHECKS.map((item) => (
+        <label key={item.id} className="check">
+          <input
+            type="radio"
+            name={`dfm-check-${scope}`}
+            checked={state.dfmCheck === item.id}
+            onChange={() => onPatch({ dfmCheck: item.id as DfmCheck })}
+          />
+          <span>{item.label}</span>
+          <span className="check-n">{pad(shops.filter((shop) => shop.dfmCheck === item.id).length)}</span>
+        </label>
+      ))}
+      <p className="hint">Prototype availability is separate from a published minimum. MOQ bands count published minimums only. Has MCP keeps shops with a verified live MCP URL.</p>
       {variant === "side" ? (
         <button type="button" className="btn" style={{ marginTop: 12 }} onClick={onReset}>
           Clear filters
@@ -826,6 +873,12 @@ function SpecTable({ rows, claimedIds, onOpen }: { rows: Shop[]; claimedIds: str
                     {shop.name}
                   </Link>
                   {claimedIds.includes(shop.id) ? <span className="verified-badge">Claimed & Verified</span> : null}
+                  {shop.mcpUrl ? (
+                    <>
+                      {" "}
+                      <span className="claimed-mark">MCP</span>
+                    </>
+                  ) : null}
                 </span>
               </td>
               <td data-label="Place">

@@ -44,6 +44,11 @@ const TOOLS = [
         cert: { type: "string", description: "Certification claimed on the shop site, for example AS9100." },
         directOnly: { type: "boolean", description: "When true, keep floor shops and drop networks." },
         q: { type: "string", description: "Free-text match against name, place, materials, and notes." },
+        hasMcp: { type: "boolean", description: "When true, keep shops with a verified live MCP URL." },
+        dfmCheck: {
+          type: "string",
+          description: "DFM check status: instant-automated, cad-plugin, pre-cut-human, or unknown.",
+        },
         limit: { type: "integer", minimum: 1, maximum: MAX_LIMIT, default: DEFAULT_LIMIT },
       },
     },
@@ -147,6 +152,16 @@ function searchHit(shop: Shop) {
     rfqEmail: row.rfqEmail,
     acceptedFormats: row.acceptedFormats,
     quoteMethod: row.quoteMethod,
+    mcpUrl: row.mcpUrl,
+    mcpDocsUrl: row.mcpDocsUrl,
+    mcpAuth: row.mcpAuth,
+    agentQuoting: row.agentQuoting,
+    agentOrdering: row.agentOrdering,
+    orderTracking: row.orderTracking,
+    llmsTxtUrl: row.llmsTxtUrl,
+    dfmCheck: row.dfmCheck,
+    agentNote: row.agentNote,
+    hasMcp: row.hasMcp,
   };
 }
 
@@ -200,6 +215,14 @@ function toQuery(args: Record<string, unknown>): ShopQuery | { error: string } {
   if (args.directOnly != null) {
     if (typeof args.directOnly !== "boolean") return { error: "directOnly must be a boolean." };
     query.directOnly = args.directOnly ? "true" : "false";
+  }
+  if (args.hasMcp != null) {
+    if (typeof args.hasMcp !== "boolean") return { error: "hasMcp must be a boolean." };
+    query.hasMcp = args.hasMcp ? "true" : "false";
+  }
+  if (args.dfmCheck != null) {
+    if (typeof args.dfmCheck !== "string") return { error: "dfmCheck must be a string." };
+    query.dfmCheck = args.dfmCheck;
   }
   return query;
 }

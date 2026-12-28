@@ -8,6 +8,9 @@ import {
   materialFamilies,
   moqTier,
   publishedMoq,
+  DFM_CHECKS,
+  hasVerifiedMcp,
+  type DfmCheck,
   type LeadBandId,
   type MaterialFamilyId,
   type MoqTierId,
@@ -31,6 +34,8 @@ export type FilterState = {
   prototypeOnly: boolean;
   dfmOnly: boolean;
   floorOnly: boolean;
+  hasMcp: boolean;
+  dfmCheck: DfmCheck | null;
   sort: SortId;
   view: ViewId;
 };
@@ -48,6 +53,8 @@ export const DEFAULT_STATE: FilterState = {
   prototypeOnly: false,
   dfmOnly: false,
   floorOnly: false,
+  hasMcp: false,
+  dfmCheck: null,
   sort: "moq",
   view: "plate",
 };
@@ -56,6 +63,7 @@ const PROCESS_IDS = new Set<string>(PROCESSES.map((item) => item.id));
 const MATERIAL_IDS = new Set<string>(MATERIAL_FAMILIES.map((item) => item.id));
 const LEAD_IDS = new Set<string>(LEAD_BANDS.map((item) => item.id));
 const MOQ_IDS = new Set<string>(MOQ_TIERS.map((item) => item.id));
+const DFM_CHECK_IDS = new Set<string>(DFM_CHECKS.map((item) => item.id));
 
 type QueryInput = Record<string, string | string[] | undefined>;
 
@@ -94,6 +102,8 @@ export function parseState(input: QueryInput): FilterState {
 
   const leadRaw = list(input.lead)[0]?.toLowerCase() ?? "";
   const lead = LEAD_IDS.has(leadRaw) ? (leadRaw as LeadBandId) : null;
+  const dfmCheckRaw = list(input.dfmCheck)[0]?.toLowerCase() ?? "";
+  const dfmCheck = DFM_CHECK_IDS.has(dfmCheckRaw) ? (dfmCheckRaw as DfmCheck) : null;
 
   const modeRaw = list(input.mode)[0]?.toLowerCase();
   const processMode: ProcessMode = modeRaw === "all" ? "all" : "any";
@@ -118,6 +128,8 @@ export function parseState(input: QueryInput): FilterState {
     prototypeOnly: flag(input.proto),
     dfmOnly: flag(input.dfm),
     floorOnly: flag(input.floor),
+    hasMcp: flag(input.hasMcp) || flag(input.mcp),
+    dfmCheck,
     sort,
     view,
   };
@@ -137,6 +149,8 @@ export function stateToQuery(state: FilterState): string {
   if (state.prototypeOnly) params.set("proto", "1");
   if (state.dfmOnly) params.set("dfm", "1");
   if (state.floorOnly) params.set("floor", "1");
+  if (state.hasMcp) params.set("hasMcp", "1");
+  if (state.dfmCheck) params.set("dfmCheck", state.dfmCheck);
   if (state.sort !== "moq") params.set("sort", state.sort);
   if (state.view !== "plate") params.set("view", "ledger");
   const query = params.toString();
@@ -155,6 +169,9 @@ function haystack(shop: Shop): string {
     shop.typicalLeadTime,
     shop.kind,
     shop.processes.join(" "),
+    shop.mcpUrl ?? "",
+    shop.dfmCheck ?? "",
+    shop.agentNote ?? "",
   ]
     .join(" ")
     .toLowerCase();
@@ -185,6 +202,8 @@ export function filterShops(shops: Shop[], state: FilterState): Shop[] {
     if (state.lead && leadBand(shop.typicalLeadTime) !== state.lead) return false;
     if (state.prototypeOnly && !shop.acceptsOneOffPrototypes) return false;
     if (state.dfmOnly && !shop.dfmSupport) return false;
+    if (state.hasMcp && !hasVerifiedMcp(shop)) return false;
+    if (state.dfmCheck && shop.dfmCheck !== state.dfmCheck) return false;
     if (state.processes.length) {
       const has = (id: ProcessId) => shop.processes.includes(id);
       const matched = state.processMode === "all" ? state.processes.every(has) : state.processes.some(has);
@@ -228,7 +247,9 @@ export function activeFilterCount(state: FilterState): number {
     (state.lead ? 1 : 0) +
     (state.prototypeOnly ? 1 : 0) +
     (state.dfmOnly ? 1 : 0) +
-    (state.floorOnly ? 1 : 0)
+    (state.floorOnly ? 1 : 0) +
+    (state.hasMcp ? 1 : 0) +
+    (state.dfmCheck ? 1 : 0)
   );
 }
 
@@ -238,6 +259,8 @@ export function bareLanding(state: FilterState): boolean {
     !state.prototypeOnly &&
     !state.dfmOnly &&
     !state.floorOnly &&
+    !state.hasMcp &&
+    state.dfmCheck === null &&
     state.materials.length === 0 &&
     state.lead === null &&
     state.qty === null &&
