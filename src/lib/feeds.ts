@@ -66,6 +66,7 @@ export function llmsText(): string {
 - SendCutSend alternatives: ${SITE_ORIGIN}/compare/sendcutsend-alternatives
 - Xometry alternatives: ${SITE_ORIGIN}/compare/xometry-alternatives
 - Partner: ${SITE_ORIGIN}/partner
+- Sourcing shortlist: ${SITE_ORIGIN}/sourcing — $149 flat, for one part. The buyer sends a request. We check fit first and email a payment link only if we can find at least 3 fitting US shops. If we can't, the buyer pays nothing.
 - Submit a shop: ${SITE_ORIGIN}/submit
 - Published minimum 1 to 10: ${SITE_ORIGIN}/moq/1-10
 - Published minimum 11 to 50: ${SITE_ORIGIN}/moq/11-50

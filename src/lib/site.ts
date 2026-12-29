@@ -59,6 +59,7 @@ export function publicPaths(list: Shop[] = shops): string[] {
     "/",
     "/submit",
     "/partner",
+    "/sourcing",
     "/blog",
     "/agents",
     ...publishedFindPages(list).map((page) => `/find/${page.slug}`),
