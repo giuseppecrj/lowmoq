@@ -31,6 +31,20 @@ test("sourcing request parser requires name, email, part, and quantity", () => {
     assert.equal(good.value.quantity, "12");
     assert.equal(good.value.cadUrl, "https://example.com/enclosure.step");
   }
+  const sparse = parseSourcingRequest({
+    name: "Ada Buyer",
+    email: "ada@example.com",
+    part: "A small aluminum bracket.",
+    quantity: "about 20",
+  });
+  assert.equal(sparse.ok, true);
+  if (sparse.ok) {
+    assert.equal(sparse.value.process, null);
+    assert.equal(sparse.value.materialFinish, null);
+    assert.equal(sparse.value.locationCerts, null);
+    assert.equal(sparse.value.cadUrl, null);
+    assert.equal(sparse.value.quantity, "about 20");
+  }
 });
 
 test("sourcing route refuses a cross-site post", async () => {
@@ -76,19 +90,63 @@ test("sourcing route saves a $149 request in rfq_leads", async () => {
   assert.ok(payload.id);
 
   const rows = await sql<{
+    process: string | null;
+    material: string | null;
     repeat_volume: string;
     buyer_email: string;
     quantity: string;
+    tolerance_finish: string | null;
+    cad_ready: string | null;
+    target_date: string | null;
     notes: string;
     shop_slugs: string;
-  }>("select repeat_volume, buyer_email, quantity, notes, shop_slugs from rfq_leads where id = $1", [payload.id]);
+  }>(
+    "select process, material, repeat_volume, buyer_email, quantity, tolerance_finish, cad_ready, target_date, notes, shop_slugs from rfq_leads where id = $1",
+    [payload.id],
+  );
   assert.equal(rows[0]?.repeat_volume, SOURCING_MARKER);
   assert.equal(rows[0]?.buyer_email, "ada@example.com");
   assert.equal(rows[0]?.quantity, "12");
+  assert.equal(rows[0]?.cad_ready, "https://example.com/enclosure.step");
+  assert.equal(rows[0]?.tolerance_finish, null);
+  assert.equal(rows[0]?.target_date, null);
   assert.equal(rows[0]?.shop_slugs, "");
   assert.match(rows[0]?.notes ?? "", /LOWMOQ \$149 sourcing request/);
   assert.match(rows[0]?.notes ?? "", /Ada Buyer/);
   assert.match(rows[0]?.notes ?? "", /6061 enclosure/);
+  assert.match(rows[0]?.notes ?? "", /AS9100, Midwest/);
+
+  const sparse = await sourcing(
+    new Request("https://lowmoq.org/api/sourcing", {
+      method: "POST",
+      headers: { "content-type": "application/json", origin: "https://lowmoq.org" },
+      body: JSON.stringify({
+        name: "Ada Buyer",
+        email: "ada@example.com",
+        part: "A small aluminum bracket.",
+        quantity: "about 20",
+      }),
+    }),
+  );
+  assert.equal(sparse.status, 200);
+  const sparsePayload = (await sparse.json()) as { id?: string };
+  assert.ok(sparsePayload.id);
+  const sparseRows = await sql<{
+    process: string | null;
+    material: string | null;
+    quantity: string;
+    tolerance_finish: string | null;
+    cad_ready: string | null;
+    target_date: string | null;
+  }>("select process, material, quantity, tolerance_finish, cad_ready, target_date from rfq_leads where id = $1", [
+    sparsePayload.id,
+  ]);
+  assert.equal(sparseRows[0]?.process, null);
+  assert.equal(sparseRows[0]?.material, null);
+  assert.equal(sparseRows[0]?.quantity, "about 20");
+  assert.equal(sparseRows[0]?.tolerance_finish, null);
+  assert.equal(sparseRows[0]?.cad_ready, null);
+  assert.equal(sparseRows[0]?.target_date, null);
 
   const trappedRows = await sql<{ n: number | string }>(
     "select count(*) as n from rfq_leads where notes like $1",

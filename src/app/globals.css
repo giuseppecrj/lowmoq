@@ -1723,6 +1723,61 @@ dialog.sheet-dialog {
   line-height: 1.5;
 }
 
+.sourcing-page { max-width: 1120px; }
+
+.sourcing-head h1 {
+  margin: 0;
+  max-width: 18ch;
+  font-size: 40px;
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.sourcing-head .lede {
+  margin-top: 12px;
+  max-width: 62ch;
+}
+
+.sourcing-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.9fr);
+  gap: 36px;
+  align-items: start;
+}
+
+.sourcing-offer { margin-top: 28px; }
+
+.sourcing-offer h2,
+.sourcing-form-col h2 {
+  margin: 0 0 8px;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.sourcing-offer section + section { margin-top: 22px; }
+
+.sourcing-offer ul {
+  margin: 0;
+  padding-left: 1.15em;
+}
+
+.sourcing-offer li { margin: 0 0 8px; }
+
+.sourcing-offer p { margin: 0; max-width: 62ch; }
+
+.sourcing-offer .sourcing-small {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  max-width: none;
+}
+
+.sourcing-form-col {
+  border: 1px solid var(--line);
+  padding: 16px;
+}
+
 .sourcing-line a,
 .empty .fine a,
 .batch-rfq .fine a {
@@ -2088,6 +2143,9 @@ button.text-link {
   .directory .buyer-hero { margin-bottom: 16px; }
   .directory .buyer-hero h1 { font-size: 30px; max-width: none; letter-spacing: -0.02em; }
   .directory .buyer-hero .lede { font-size: 14px; }
+  .sourcing-head h1 { font-size: 30px; max-width: none; letter-spacing: -0.02em; }
+  .sourcing-layout { grid-template-columns: 1fr; gap: 24px; }
+  .sourcing-offer { margin-top: 20px; }
   .finder-bar { margin-top: 18px; flex-direction: column; gap: 8px; }
   .finder-bar .count { display: none; }
   .finder-row { grid-template-columns: 1fr; gap: 6px; }

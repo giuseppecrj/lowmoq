@@ -157,7 +157,7 @@ export function BatchRfqDrawer({
     <div className="batch-rfq">
       <p className="fine">Enter the part once. LOWMOQ drafts a shop-ready note for each selected listing. Nothing is emailed for you.</p>
       <p className="fine">
-        Need shops named for this part? <Link href="/sourcing">$149 sourcing shortlist</Link>.
+        Rather have us find the shops? <Link href="/sourcing">Get a shortlist for $149</Link>.
       </p>
 
       <div className="rfq-grid">

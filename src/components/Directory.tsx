@@ -284,8 +284,7 @@ export function Directory({ initialState, claimedIds = [] }: { initialState: Fil
             Compare {shops.length} shops by process, published minimum, and lead time.
           </p>
           <p className="fine sourcing-line">
-            <Link href="/sourcing">$149 sourcing shortlist</Link>
-            {" "}for one part.
+            Rather have us find the shops? <Link href="/sourcing">Get a shortlist for $149</Link>.
           </p>
           <div className="finder-bar">
             <label className="search">
@@ -448,8 +447,7 @@ export function Directory({ initialState, claimedIds = [] }: { initialState: Fil
                     Clear filters
                   </button>
                   <p className="fine">
-                    <Link href="/sourcing">$149 sourcing shortlist</Link>
-                    {" "}for one part.
+                    Rather have us find the shops? <Link href="/sourcing">Get a shortlist for $149</Link>.
                   </p>
                 </div>
               ) : (
