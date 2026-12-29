@@ -41,6 +41,7 @@ test("every process is in a group and public paths are unique", () => {
   assert.ok(paths.includes("/blog/published-minimums-74-shops"));
   assert.ok(paths.includes("/blog/lot-charge-step-only-rfq"));
   assert.ok(paths.includes("/blog/anodizing-masking-small-batch-cnc"));
+  assert.ok(paths.includes("/blog/clean-drc-not-fab-ready-pcb"));
   assert.ok(paths.includes("/process/anodizing"));
   assert.ok(paths.includes("/agents"));
   assert.equal(paths.some((path) => path === "/notes" || path.startsWith("/notes/")), false);

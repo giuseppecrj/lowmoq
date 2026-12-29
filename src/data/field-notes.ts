@@ -632,6 +632,63 @@ export const fieldNotes = [
       },
     ],
   },
+  {
+    slug: "clean-drc-not-fab-ready-pcb",
+    title: "A clean DRC isn't a buildable board: where small-batch PCBA actually stalls",
+    dek: "A routing pass with zero DRC and ERC errors is not a buildable board. For 5 to 50 assembled boards, the stall is often a part MOQ, a consignment wait, or a 50-ohm antenna path.",
+    published: "2026-12-28",
+    sourceHref: "https://x.com/MattiaFiumara/status/2137473636009488663",
+    sourceLabel: "Mattia Fiumara on 28 AI routing attempts",
+    links: [
+      { href: "/shop/screaming-circuits", label: "Screaming Circuits" },
+      { href: "/shop/cyber-city-circuits", label: "Cyber City Circuits" },
+      { href: "/shop/cusack-electronics", label: "Cusack Electronics" },
+      { href: "/shop/advanced-pcb", label: "AdvancedPCB" },
+      { href: "/shop/sierra-circuits", label: "Sierra Circuits" },
+      { href: "/shop/circuithub", label: "CircuitHub" },
+      { href: "/find/no-minimum-us-pcb-assembly", label: "No-minimum US PCB assembly" },
+      { href: "/process/pcb", label: "PCB" },
+      { href: "/agents", label: "Agent directory" },
+    ],
+    sections: [
+      {
+        heading: "Zero DRC errors, still not fab-ready",
+        paragraphs: [
+          "Mattia Fiumara, a founding engineer at Schematik, ran 28 AI routing attempts on a system-on-module board. The winner passed with zero DRC and ERC errors. It still wasn't ready to fab. His fix list works as a checklist for anyone ordering 5 to 50 assembled boards.",
+          "Pin numbers were swapped on an IC. Vias were smaller than they needed to be, and making them bigger cut a little cost. An antenna path was not matched to 50 ohms, which took a copper simulation to fix. A flash chip was low on stock and was swapped for one with the same footprint and specs. A modem the assembler does not stock, with an MOQ of 400, was bought from Digi-Key and shipped in on consignment.",
+          "The first three are layout problems. The last two are supply problems, and those decide when your boards ship.",
+        ],
+      },
+      {
+        heading: "The board minimum is 1. The part minimum isn't.",
+        paragraphs: [
+          "Several US assembly shops publish a minimum of one: Screaming Circuits (/shop/screaming-circuits) in Canby, OR, Cyber City Circuits (/shop/cyber-city-circuits) in North Augusta, SC, and Cusack Electronics (/shop/cusack-electronics) in Holland, MI. On the bare-board side, AdvancedPCB (/shop/advanced-pcb) in Aurora, CO publishes standard-technology quantities from 1 to 1,000 and up.",
+          "None of that helps if one BOM line only ships in reels of 400. The board minimum belongs to the shop. The part minimum belongs to the distributor, and it lands on your quote as extra cost or a consignment step.",
+        ],
+      },
+      {
+        heading: "The clock starts when the parts land",
+        paragraphs: [
+          "Read the turn-time fine print. Screaming Circuits offers 24-hour, 48-hour, 5-day, and 10-day assembly turns, and the clock starts when the materials are in. Cyber City Circuits quotes 3, 5, and 10 business-day turns that start after parts, boards, and stencil arrive. So a 48-hour turn on a consigned build means 48 hours after your distributor box clears receiving, not 48 hours after you place the order.",
+          "Screaming Circuits also doesn't fabricate bare boards, so the boards are a second shipment to track.",
+        ],
+      },
+      {
+        heading: "A pre-RFQ pass that catches this",
+        paragraphs: [
+          "Before you send a BOM anywhere, check stock and MOQ for every line at two distributors. Flag any part with an MOQ above your build quantity or thin stock. Pick a same-footprint alternate for each flagged part now and list it on the BOM, the way Mattia did with the flash.",
+          "Mark each line turnkey or consigned. Consigned lines need a ship date in the RFQ. Treat RF traces and controlled impedance as a stackup question for the fab. DRC won't catch a 50-ohm mismatch. Check drill and via sizes against the fab's standard capability. Undersized vias can cost more than they save.",
+        ],
+      },
+      {
+        heading: "Where to send it",
+        paragraphs: [
+          "The no-minimum US PCB assembly list (/find/no-minimum-us-pcb-assembly) covers the shops with a published minimum of one. The full PCB process page (/process/pcb) lists 11 US fabs and assemblers, including Sierra Circuits (/shop/sierra-circuits) (turnkey assembled boards in as fast as 5 days) and CircuitHub (/shop/circuithub) (prototypes and production batches from 3 days, with an MCP endpoint for quoting after sign-in; see /agents).",
+          "If your layout came out of an AI router, assume nobody has checked the supply side yet. Do that before you ask for a turn time.",
+        ],
+      },
+    ],
+  },
 ] satisfies FieldNote[];
 
 export function fieldNoteBySlug(slug: string): FieldNote | undefined {
