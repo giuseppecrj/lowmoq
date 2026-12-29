@@ -625,7 +625,7 @@ export const fieldNotes = [
       {
         heading: "One-stop machining vs. separate US finishing floors",
         paragraphs: [
-          "The 13 US shops on LOWMOQ's anodizing and finishing (/process/anodizing) page split into two lanes.",
+          "The 15 US shops on LOWMOQ's anodizing and finishing (/process/anodizing) page split into two lanes.",
           "For flat brackets, panels, and early prototypes with no masking, one-stop floors cut out a second vendor handoff. SendCutSend (/shop/sendcutsend) in Reno, NV starts at a 1-piece MOQ with ±0.005 in laser and CNC-routed tolerance; cutting runs about 1 to 4 business days, and anodizing adds 1 to 7 business days. Front Panel Express (/shop/front-panel-express) in Kent, WA also starts at 1 piece, with 5 business days on orders up to $2,000 and paid 1-day or 3-day expedites. eMachineShop (/shop/emachineshop) in Mahwah, NJ pairs CNC machining (/process/cnc-machining) and anodizing at a 1-piece MOQ, publishing ±0.005 in linear tolerance with localized features down to a 0.002 in span.",
           "When a housing needs masked bores, conductive ground pads, or MIL-spec hardcoat, split the job. Machine the raw parts at a local CNC shop, then send the lot to a dedicated US finisher that takes prototype runs, such as Anoplate (/shop/anoplate) (ISO 9001, DFM support, quoted per lot) or AOTCO (/shop/aotco) in Billerica, MA (prototype and production lines, DFM support, quoted per lot). Compare flat-part anodize options on SendCutSend alternatives (/compare/sendcutsend-alternatives), or filter all verified US floors through LOWMOQ's agent directory (/agents).",
         ],

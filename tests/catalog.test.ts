@@ -7,7 +7,7 @@ import { validateShops } from "../src/lib/shop-schema";
 
 test("directory has a real verified set and no invented social proof", () => {
   assert.deepEqual(validateShops(shops), []);
-  assert.equal(shops.length, 94);
+  assert.equal(shops.length, 99);
   assert.ok(
     shops.every(
       (shop) =>
@@ -17,7 +17,8 @@ test("directory has a real verified set and no invented social proof", () => {
         shop.lastVerified === "2026-12-23" ||
         shop.lastVerified === "2026-12-24" ||
         shop.lastVerified === "2026-12-25" ||
-        shop.lastVerified === "2026-12-27",
+        shop.lastVerified === "2026-12-27" ||
+        shop.lastVerified === "2026-12-28",
     ),
   );
   for (const id of ["chatelet-manufacturing", "poeller-precision", "acclaim-aerospace", "cyber-city-circuits"]) {
@@ -67,6 +68,11 @@ test("directory has a real verified set and no invented social proof", () => {
     const shop = shops.find((item) => item.id === id);
     assert.ok(shop, id);
     assert.equal(shop.lastVerified, "2026-12-27");
+  }
+  for (const id of ["minalex", "uniflex", "bam-innovations", "steiner-metalworks", "mjm-manufacturing"]) {
+    const shop = shops.find((item) => item.id === id);
+    assert.ok(shop, id);
+    assert.equal(shop.lastVerified, "2026-12-28");
   }
   assert.equal(shops.some((shop) => shop.id === "craftcloud" || shop.id === "ponoko" || shop.id === "traceframe"), false);
   const frontPanel = shops.find((shop) => shop.id === "front-panel-express");
