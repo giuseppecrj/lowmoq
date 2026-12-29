@@ -42,6 +42,7 @@ test("every process is in a group and public paths are unique", () => {
   assert.ok(paths.includes("/blog/lot-charge-step-only-rfq"));
   assert.ok(paths.includes("/blog/anodizing-masking-small-batch-cnc"));
   assert.ok(paths.includes("/blog/clean-drc-not-fab-ready-pcb"));
+  assert.ok(paths.includes("/blog/ai-cad-quote-desk"));
   assert.ok(paths.includes("/process/anodizing"));
   assert.ok(paths.includes("/agents"));
   assert.equal(paths.some((path) => path === "/notes" || path.startsWith("/notes/")), false);
@@ -59,6 +60,7 @@ test("every process is in a group and public paths are unique", () => {
   assert.ok(paths.includes("/state/il"));
   assert.ok(paths.includes("/state/wi"));
   assert.ok(paths.includes("/state/fl"));
+  assert.ok(paths.includes("/state/tn"));
   assert.ok(paths.includes("/state/ri"));
   assert.ok(paths.includes("/shop/chatelet-manufacturing"));
   assert.ok(paths.includes("/shop/poeller-precision"));
@@ -92,6 +94,16 @@ test("every process is in a group and public paths are unique", () => {
   assert.ok(paths.includes("/shop/polysynth"));
   assert.ok(paths.includes("/shop/austin-custom-cnc"));
   assert.ok(paths.includes("/shop/pikkolo-assembly"));
+  assert.ok(paths.includes("/shop/minalex"));
+  assert.ok(paths.includes("/shop/uniflex"));
+  assert.ok(paths.includes("/shop/bam-innovations"));
+  assert.ok(paths.includes("/shop/steiner-metalworks"));
+  assert.ok(paths.includes("/shop/mjm-manufacturing"));
+  assert.ok(paths.includes("/shop/meridian-laboratory"));
+  assert.ok(paths.includes("/shop/bulldog-battery"));
+  assert.ok(paths.includes("/shop/cutprintship"));
+  assert.ok(paths.includes("/shop/american-laser-mark"));
+  assert.ok(paths.includes("/shop/ipa-metall-werks"));
   assert.equal(paths.includes("/state/"), false);
   assert.ok(paths.includes(`/shop/${shops[0]?.id}`));
   assert.equal(paths.some((path) => path.startsWith("/desk") || path.startsWith("/api")), false);

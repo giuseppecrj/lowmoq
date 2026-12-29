@@ -625,7 +625,7 @@ export const fieldNotes = [
       {
         heading: "One-stop machining vs. separate US finishing floors",
         paragraphs: [
-          "The 13 US shops on LOWMOQ's anodizing and finishing (/process/anodizing) page split into two lanes.",
+          "The 17 US shops on LOWMOQ's anodizing and finishing (/process/anodizing) page split into two lanes.",
           "For flat brackets, panels, and early prototypes with no masking, one-stop floors cut out a second vendor handoff. SendCutSend (/shop/sendcutsend) in Reno, NV starts at a 1-piece MOQ with ±0.005 in laser and CNC-routed tolerance; cutting runs about 1 to 4 business days, and anodizing adds 1 to 7 business days. Front Panel Express (/shop/front-panel-express) in Kent, WA also starts at 1 piece, with 5 business days on orders up to $2,000 and paid 1-day or 3-day expedites. eMachineShop (/shop/emachineshop) in Mahwah, NJ pairs CNC machining (/process/cnc-machining) and anodizing at a 1-piece MOQ, publishing ±0.005 in linear tolerance with localized features down to a 0.002 in span.",
           "When a housing needs masked bores, conductive ground pads, or MIL-spec hardcoat, split the job. Machine the raw parts at a local CNC shop, then send the lot to a dedicated US finisher that takes prototype runs, such as Anoplate (/shop/anoplate) (ISO 9001, DFM support, quoted per lot) or AOTCO (/shop/aotco) in Billerica, MA (prototype and production lines, DFM support, quoted per lot). Compare flat-part anodize options on SendCutSend alternatives (/compare/sendcutsend-alternatives), or filter all verified US floors through LOWMOQ's agent directory (/agents).",
         ],
@@ -685,6 +685,61 @@ export const fieldNotes = [
         paragraphs: [
           "The no-minimum US PCB assembly list (/find/no-minimum-us-pcb-assembly) covers the shops with a published minimum of one. The full PCB process page (/process/pcb) lists 11 US fabs and assemblers, including Sierra Circuits (/shop/sierra-circuits) (turnkey assembled boards in as fast as 5 days) and CircuitHub (/shop/circuithub) (prototypes and production batches from 3 days, with an MCP endpoint for quoting after sign-in; see /agents).",
           "If your layout came out of an AI router, assume nobody has checked the supply side yet. Do that before you ask for a turn time.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "ai-cad-quote-desk",
+    title: "The model is free now. The drawing isn't.",
+    dek: "AI can produce valid geometry in minutes. A small shop still has to guess which surfaces matter, and that guessing is now the slowest part of a quote.",
+    published: "2026-12-29",
+    sourceHref: "https://x.com/kamiloai/status/2137125917910573109",
+    sourceLabel: "Kamil Ostrowski on AI CAD and quoting desks",
+    links: [
+      { href: "/process/cnc-machining", label: "CNC machining" },
+      { href: "/shop/poeller-precision", label: "Poeller Precision" },
+      { href: "/shop/richardson-metals", label: "Richardson Metals" },
+      { href: "/shop/fathom", label: "Fathom" },
+      { href: "/shop/austin-custom-cnc", label: "Austin Custom CNC" },
+      { href: "/agents", label: "Agent directory" },
+      { href: "/blog/lot-charge-step-only-rfq", label: "The lot charge, and the STEP file with no drawing" },
+    ],
+    sections: [
+      {
+        heading: "A valid file is not a quotable part",
+        paragraphs: [
+          "Kamil Ostrowski put it bluntly: Claude can generate a 3D model in minutes, and that is \"about to become a nightmare for every machine shop quoting desk.\" The replies came from estimators, engineers, and shop owners, and they mostly agreed on one point. A valid file and a part someone can quote are not the same thing.",
+        ],
+      },
+      {
+        heading: "What the model leaves out",
+        paragraphs: [
+          "A STEP file describes shape. It does not describe intent. Shad Gitiforooz wrote that \"the model isn't the expensive part. It's the drawing,\" and that a missed GD&T callout turns into email chains, drag, and poor fit-up at assembly. Lesya Hendrix, who prototyped Plaid console parts, said she would take a rough model with a clean drawing over the reverse every time.",
+          "That guessing used to be rarer, because engineers sent drawings. Ostrowski later recalled a CNC case where the geometry was completely valid and the manufacturer had the right tools, yet the combination of size, depth, and surface finish would most likely have broken the tool. He expects anyone who can generate a CAD file in an afternoon to raise RFQ volume while documentation quality goes down.",
+        ],
+      },
+      {
+        heading: "Valid geometry, wrong process",
+        paragraphs: [
+          "The second failure is quieter. \"A file can be perfectly valid and still ask for a feature the process can't hold,\" wrote Shengmin Li, whose shop runs FDM at ±0.05 mm and still bounces drawings that assume a machined part. No CAD kernel warns you about tool reach, depth-to-diameter, or a finish one process can't produce.",
+          "A related trap: AI tools now redraw old paper prints as clean 3D models. SP4N suggested putting the date of the field measurement next to the bolt spacing on a retrofit bracket, because \"a 30-year-old drawing can look just as precise in CAD.\" Ostrowski agreed that a clean CAD file hides outdated assumptions just as easily as missing tolerances.",
+        ],
+      },
+      {
+        heading: "What small US shops actually ask for",
+        paragraphs: [
+          "As of December 29, 2026, LOWMOQ lists 35 direct US floors under CNC machining (/process/cnc-machining). Eighteen take quotes by email or by email plus a form, and nine run instant quotes. Thirteen publish the file formats they accept, and eight of those name PDF next to the model.",
+          "Poeller Precision (/shop/poeller-precision) in Lake City, MN prefers STEP, DXF, and PDF, and says a quote comes back within one business day. Richardson Metals (/shop/richardson-metals) in Colorado Springs, CO prints zero high minimums and accepts native SolidWorks and Inventor files along with PDF. Fathom (/shop/fathom) in Hartland, WI takes quote files through a web form, and a person still reviews those files, which only matters if the drawing goes with the model.",
+          "Instant portals catch a different set of problems. Austin Custom CNC (/shop/austin-custom-cnc) runs automated DFM checks and a keyless MCP, but its own note says prices are estimates and the shop confirms before cutting. An automated check can catch geometry it can't machine. It cannot tell you which bore is a bearing fit.",
+        ],
+      },
+      {
+        heading: "A five-minute fix before you send",
+        paragraphs: [
+          "Attach a 2D PDF, or state a general tolerance such as ±0.005 in or ISO 2768-m. Mark only the two or three critical features, and leave the rest at the general tolerance. Name the alloy and finish: 6061-T6, bead blast, clear anodize. \"Aluminum\" is not a spec. If the geometry came from an old print or an AI tool, say so, and give the date the dimensions were last measured.",
+          "If an agent built your RFQ, run it through LOWMOQ's pre-flight check (/agents) first. The check_rfq tool flags a STEP package with no 2D PDF and no stated general tolerance, vague materials such as \"aluminum,\" and file formats the named shop does not accept. For the pricing side of the same problem, see the lot charge and the STEP file with no drawing (/blog/lot-charge-step-only-rfq).",
+          "The model is free now. The drawing is what gets you a quote.",
         ],
       },
     ],

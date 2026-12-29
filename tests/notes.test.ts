@@ -19,7 +19,7 @@ test("field notes validate and link the catalog", () => {
   assert.ok(bySlug.get("small-batch-plastics")?.links.some((link) => link.href === "/moq/50-plus"));
   assert.equal(bySlug.get("forty-eight-hour-rfq")?.title, "What to send a machine shop for a faster quote");
   assert.ok(bySlug.get("forty-eight-hour-rfq")?.links.some((link) => link.href === "/"));
-  assert.equal(fieldNotes.length, 14);
+  assert.equal(fieldNotes.length, 15);
   for (const slug of [
     "us-cnc-backlog-margin",
     "instant-quote-tolerance-trap",
@@ -183,7 +183,7 @@ test("field notes validate and link the catalog", () => {
   assert.match(maskingText, /MIL-A-8625 Type II Class 2 black/);
   assert.match(maskingText, /DWG and PDF/);
   const anodizingCount = shopsForProcess("anodizing").length;
-  assert.equal(anodizingCount, 13);
+  assert.equal(anodizingCount, 17);
   assert.match(maskingText, new RegExp(`The ${anodizingCount} US shops`));
   assert.match(maskingText, /filter all verified US floors/);
   const paths = publicPaths();
@@ -299,6 +299,68 @@ test("field notes validate and link the catalog", () => {
   assert.ok(hub);
   assert.match(hub.typicalLeadTime, /Prototypes and production batches from 3 days/);
   assert.equal(hub.agentQuoting, "mcp-auth");
+  const cadNote = bySlug.get("ai-cad-quote-desk");
+  assert.ok(cadNote);
+  assert.equal(cadNote.title, "The model is free now. The drawing isn't.");
+  assert.equal(cadNote.published, "2026-12-29");
+  assert.equal(cadNote.sourceHref, "https://x.com/kamiloai/status/2137125917910573109");
+  assert.equal(
+    cadNote.dek,
+    "AI can produce valid geometry in minutes. A small shop still has to guess which surfaces matter, and that guessing is now the slowest part of a quote.",
+  );
+  for (const href of [
+    "/process/cnc-machining",
+    "/shop/poeller-precision",
+    "/shop/richardson-metals",
+    "/shop/fathom",
+    "/shop/austin-custom-cnc",
+    "/agents",
+    "/blog/lot-charge-step-only-rfq",
+  ]) {
+    assert.ok(cadNote.links.some((link) => link.href === href), href);
+  }
+  const cadText = cadNote.sections.flatMap((section) => section.paragraphs).join(" ");
+  assert.match(cadText, /As of December 29, 2026/);
+  assert.match(cadText, /35 direct US floors under CNC machining/);
+  assert.match(cadText, /Eighteen take quotes by email or by email plus a form/);
+  assert.match(cadText, /nine run instant quotes/);
+  assert.match(cadText, /Thirteen publish the file formats they accept/);
+  assert.match(cadText, /eight of those name PDF/);
+  assert.match(cadText, /nightmare for every machine shop quoting desk/);
+  assert.match(cadText, /the model isn't the expensive part/);
+  assert.match(cadText, /FDM at ±0\.05 mm/);
+  assert.match(cadText, /30-year-old drawing can look just as precise in CAD/);
+  assert.match(cadText, /check_rfq/);
+  assert.match(cadText, /STEP package with no 2D PDF/);
+  assert.match(cadText, /vague materials such as "aluminum/);
+  assert.match(cadText, /file formats the named shop does not accept/);
+  for (const href of cadNote.links.map((link) => link.href)) {
+    assert.ok(paths.includes(href), href);
+  }
+  const poeller = shops.find((shop) => shop.id === "poeller-precision");
+  assert.ok(poeller);
+  assert.equal(poeller.city, "Lake City");
+  assert.equal(poeller.state, "MN");
+  assert.deepEqual(poeller.acceptedFormats, ["DXF", "PDF", "STEP"]);
+  assert.match(poeller.typicalLeadTime, /within one business day/);
+  const richardson = shops.find((shop) => shop.id === "richardson-metals");
+  assert.ok(richardson);
+  assert.equal(richardson.city, "Colorado Springs");
+  assert.equal(richardson.state, "CO");
+  assert.ok(richardson.acceptedFormats?.includes("SolidWorks"));
+  assert.ok(richardson.acceptedFormats?.includes("Inventor"));
+  assert.ok(richardson.acceptedFormats?.includes("PDF"));
+  const fathom = shops.find((shop) => shop.id === "fathom");
+  assert.ok(fathom);
+  assert.equal(fathom.city, "Hartland");
+  assert.equal(fathom.state, "WI");
+  assert.equal(fathom.quoteMethod, "web-form");
+  const austin = shops.find((shop) => shop.id === "austin-custom-cnc");
+  assert.ok(austin);
+  assert.equal(austin.dfmCheck, "instant-automated");
+  assert.equal(austin.mcpAuth, "keyless");
+  assert.match(austin.agentNote ?? "", /Prices are estimates/);
+  assert.match(austin.agentNote ?? "", /confirms price and timing before cutting/);
   const article = articleJsonLd(fieldNotes[0]);
   assert.equal(article["@type"], "Article");
   assert.match(String(article.url), /^https:\/\/lowmoq.org\/blog\//);
