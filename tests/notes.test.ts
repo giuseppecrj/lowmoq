@@ -19,7 +19,7 @@ test("field notes validate and link the catalog", () => {
   assert.ok(bySlug.get("small-batch-plastics")?.links.some((link) => link.href === "/moq/50-plus"));
   assert.equal(bySlug.get("forty-eight-hour-rfq")?.title, "What to send a machine shop for a faster quote");
   assert.ok(bySlug.get("forty-eight-hour-rfq")?.links.some((link) => link.href === "/"));
-  assert.equal(fieldNotes.length, 13);
+  assert.equal(fieldNotes.length, 14);
   for (const slug of [
     "us-cnc-backlog-margin",
     "instant-quote-tolerance-trap",
@@ -229,6 +229,76 @@ test("field notes validate and link the catalog", () => {
   assert.equal(aotco.state, "MA");
   assert.equal(aotco.dfmSupport, true);
   assert.match(aotco.typicalLeadTime, /Prototypes and production lines/);
+  const pcbNote = bySlug.get("clean-drc-not-fab-ready-pcb");
+  assert.ok(pcbNote);
+  assert.equal(pcbNote.title, "A clean DRC isn't a buildable board: where small-batch PCBA actually stalls");
+  assert.equal(pcbNote.published, "2026-12-28");
+  assert.equal(pcbNote.sourceHref, "https://x.com/MattiaFiumara/status/2137473636009488663");
+  for (const href of [
+    "/shop/screaming-circuits",
+    "/shop/cyber-city-circuits",
+    "/shop/cusack-electronics",
+    "/shop/advanced-pcb",
+    "/shop/sierra-circuits",
+    "/shop/circuithub",
+    "/find/no-minimum-us-pcb-assembly",
+    "/process/pcb",
+    "/agents",
+  ]) {
+    assert.ok(pcbNote.links.some((link) => link.href === href), href);
+  }
+  const pcbText = pcbNote.sections.flatMap((section) => section.paragraphs).join(" ");
+  assert.match(pcbText, /Mattia Fiumara/);
+  assert.match(pcbText, /28 AI routing attempts/);
+  assert.match(pcbText, /zero DRC and ERC errors/);
+  assert.match(pcbText, /MOQ of 400/);
+  assert.match(pcbText, /Digi-Key/);
+  assert.match(pcbText, /clock starts when the materials are in/);
+  assert.match(pcbText, /parts, boards, and stencil arrive/);
+  assert.match(pcbText, /11 US fabs and assemblers/);
+  assert.match(pcbText, /turnkey assembled boards in as fast as 5 days/);
+  assert.match(pcbText, /prototypes and production batches from 3 days/);
+  const pcbCount = shopsForProcess("pcb").length;
+  assert.equal(pcbCount, 11);
+  assert.match(pcbText, new RegExp(`lists ${pcbCount} US fabs and assemblers`));
+  for (const href of pcbNote.links.map((link) => link.href)) {
+    assert.ok(paths.includes(href), href);
+  }
+  const screaming = shops.find((shop) => shop.id === "screaming-circuits");
+  assert.ok(screaming);
+  assert.equal(screaming.city, "Canby");
+  assert.equal(screaming.state, "OR");
+  assert.equal(screaming.minMoq, 1);
+  assert.equal(screaming.moqBasis, "published");
+  assert.match(screaming.typicalLeadTime, /24 hours, 48 hours, 5 days, and 10 days/);
+  assert.match(screaming.typicalLeadTime, /clock starts when the materials are in/);
+  assert.match(screaming.notes, /do not fabricate bare boards/);
+  const cyber = shops.find((shop) => shop.id === "cyber-city-circuits");
+  assert.ok(cyber);
+  assert.equal(cyber.city, "North Augusta");
+  assert.equal(cyber.state, "SC");
+  assert.equal(cyber.minMoq, 1);
+  assert.equal(cyber.moqBasis, "published");
+  assert.match(cyber.typicalLeadTime, /3-day, 5-day, and 10-day turns/);
+  assert.match(cyber.typicalLeadTime, /parts, boards, and stencil arrive/);
+  const cusack = shops.find((shop) => shop.id === "cusack-electronics");
+  assert.ok(cusack);
+  assert.equal(cusack.city, "Holland");
+  assert.equal(cusack.state, "MI");
+  assert.equal(cusack.minMoq, 1);
+  assert.equal(cusack.moqBasis, "published");
+  const advanced = shops.find((shop) => shop.id === "advanced-pcb");
+  assert.ok(advanced);
+  assert.equal(advanced.city, "Aurora");
+  assert.equal(advanced.state, "CO");
+  assert.match(advanced.notes, /1 to 1000 and up/);
+  const sierra = shops.find((shop) => shop.id === "sierra-circuits");
+  assert.ok(sierra);
+  assert.match(sierra.typicalLeadTime, /Turnkey assembled PCBs in as fast as 5 days/);
+  const hub = shops.find((shop) => shop.id === "circuithub");
+  assert.ok(hub);
+  assert.match(hub.typicalLeadTime, /Prototypes and production batches from 3 days/);
+  assert.equal(hub.agentQuoting, "mcp-auth");
   const article = articleJsonLd(fieldNotes[0]);
   assert.equal(article["@type"], "Article");
   assert.match(String(article.url), /^https:\/\/lowmoq.org\/blog\//);
