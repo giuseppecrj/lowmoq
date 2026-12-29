@@ -29,6 +29,7 @@ test("llms.txt names the canonical directory and blog", async () => {
   assert.match(text, /\/llms-full\.txt/);
   assert.match(text, /\/skills\/index\.json/);
   assert.match(text, /\/agents/);
+  assert.match(text, /\/sourcing/);
   assert.match(text, /\/find\/prototype-sheet-metal-under-50/);
   assert.match(text, /\/shop\/neomek/);
   assert.match(text, /\/shop\/adcour/);

@@ -8,6 +8,7 @@ export function SiteHeader() {
           LOWMOQ
         </Link>
         <nav className="site-nav" aria-label="Site">
+          <Link href="/sourcing">Sourcing</Link>
           <Link href="/blog">Blog</Link>
           <Link href="/agents">Agents</Link>
           <Link href="/partner">Partner</Link>

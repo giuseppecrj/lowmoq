@@ -16,6 +16,7 @@ export default function robots(): MetadataRoute.Robots {
         "/api/dispatch",
         "/api/track",
         "/api/rfq",
+        "/api/sourcing",
       ],
     },
     sitemap: `${SITE_ORIGIN}/sitemap.xml`,

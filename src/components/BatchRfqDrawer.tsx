@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { OutboundLink } from "@/components/OutboundLink";
 import { trackRfqMailto } from "@/components/RfqMailto";
@@ -155,6 +156,9 @@ export function BatchRfqDrawer({
   return (
     <div className="batch-rfq">
       <p className="fine">Enter the part once. LOWMOQ drafts a shop-ready note for each selected listing. Nothing is emailed for you.</p>
+      <p className="fine">
+        Rather have us find the shops? <Link href="/sourcing">Get a shortlist for $149</Link>.
+      </p>
 
       <div className="rfq-grid">
         <label>
