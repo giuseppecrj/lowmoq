@@ -1494,7 +1494,7 @@ export const extraShops: Shop[] = [
     tolerance: "As tight as +/- 0.001 in on one or more dimensions, depending on the shape.",
     sweetSpot: "Miniature custom aluminum extrusions up to 3.500 in diameter, with cutting, CNC machining, and finishing",
     notes:
-      "Whitehouse Station miniature aluminum extruder. The sales deck prints a minimum order requirement of one or more, and custom solutions print no minimums. Profiles run up to 3.500 inches in diameter and 1.5 pounds per foot, with sections as small as 0.020 inches. Alloys named on the contact page are 1100, 3003, 6063, 6463, and 6061. Value-added work includes precision cutting, deburring, tumbling, CNC machining, and finishing. The sales deck lists anodize, iridite, paint, and custom finishing. Engineering reviews CAD for profile geometry, manufacturability, tolerances, and material. AS9100, ISO 9001, and ITAR registration are claimed. Short runs, long runs, legacy parts, and prototypes are named. This row uses metal fabrication for extrusion; a separate extrusion process is not in the catalog.",
+      "Whitehouse Station miniature aluminum extruder. The sales deck prints a minimum order requirement of one or more, and custom solutions print no minimums. Profiles run up to 3.500 inches in diameter and 1.5 pounds per foot, with sections as small as 0.020 inches. Alloys named on the contact page are 1100, 3003, 6063, 6463, and 6061. Value-added work includes precision cutting, deburring, tumbling, CNC machining, and finishing. The sales deck lists anodize, iridite, paint, and custom finishing. Engineering reviews CAD for profile geometry, manufacturability, tolerances, and material. AS9100, ISO 9001, and ITAR registration are claimed. Short runs, long runs, legacy parts, and prototypes are named.",
     rfqExtra: ["Send a drawing or CAD with alloy, critical tolerances, cut length, and any machining or finish."],
     websiteUrl: "https://www.minalex.com/",
     rfqEmail: "info@minalex.com",
@@ -1544,7 +1544,7 @@ export const extraShops: Shop[] = [
     materials: ["Li-ion cells", "LiFePO4 cells", "LiPo cells", "NiMH/NiCd cells", "Lithium primary cells"],
     sweetSpot: "Single-unit custom battery packs with BMS integration, spot welding, and capacity and internal-resistance testing",
     notes:
-      "Grand Rapids custom battery-pack and electromechanical builder. The battery-pack page prints a minimum order of one, from single prototypes through pilot and production. Packs cover Li-ion, LiFePO4, LiPo, NiMH/NiCd, and lithium primary, in 18650, 21700, pouch, and prismatic formats, with BMS integration, spot-welded construction, and capacity and internal-resistance testing. Wire harness assembly is a separate lane. The visible contact line prints Grand Rapids, Michigan; a street was not on that page. CAGE 9GG26 is printed. This row uses metal fabrication for pack assembly; a battery process is not in the catalog.",
+      "Grand Rapids custom battery-pack and electromechanical builder. The battery-pack page prints a minimum order of one, from single prototypes through pilot and production. Packs cover Li-ion, LiFePO4, LiPo, NiMH/NiCd, and lithium primary, in 18650, 21700, pouch, and prismatic formats, with BMS integration, spot-welded construction, and capacity and internal-resistance testing. Wire harness assembly is a separate lane. The visible contact line prints Grand Rapids, Michigan. CAGE 9GG26 is printed.",
     rfqExtra: ["This is a battery-pack builder. Send chemistry, voltage, capacity, envelope, BMS or protection needs, and quantity."],
     websiteUrl: "https://www.bam-innovations.com/",
     rfqEmail: "sales@bam-innovations.com",
@@ -1598,7 +1598,7 @@ export const extraShops: Shop[] = [
     tolerance: "Laser-cut connector cutouts to plus or minus 0.005 in.",
     sweetSpot: "One-piece sheet metal enclosures, laser cut, formed, welded, and finished, from a Miami Gardens plant",
     notes:
-      "Miami Gardens sheet metal fabricator. The enclosure FAQ prints no minimum order and says one enclosure is a valid quantity. Laser cutting, CNC turret punching, press brake forming, welding, and CNC machining run in the Miami Gardens plant. Each quote includes a manufacturability review. AS9100 Rev D, ISO 9001:2015, and ITAR registration are claimed. Deburring, graining, hardware insertion, and laser marking happen in house. Powder coating, anodizing, plating, and silkscreen are scheduled with outside finishing sources and inspected back at the plant. This row uses finishing for that managed powder coat and anodize path.",
+      "Miami Gardens sheet metal fabricator. The enclosure FAQ prints no minimum order and says one enclosure is a valid quantity. Laser cutting, CNC turret punching, press brake forming, welding, and CNC machining run in the Miami Gardens plant. Each quote includes a manufacturability review. AS9100 Rev D, ISO 9001:2015, and ITAR registration are claimed. Deburring, graining, hardware insertion, and laser marking happen in house. Powder coating, anodizing, plating, and silkscreen are scheduled with outside finishing sources and inspected back at the plant.",
     rfqExtra: ["Send STEP and PDF, plus material, thickness, finish, hardware, and quantity. Powder coat and anodize are managed with outside finishers."],
     websiteUrl: "https://mjmmfg.com/",
     rfqEmail: "sales@mjmmfg.com",
@@ -1624,7 +1624,7 @@ export const extraShops: Shop[] = [
     materials: ["ML6 polyurethane", "Polyurethane"],
     sweetSpot: "No-minimum custom molded ML6 polyurethane, including overmolding and one-off prototypes",
     notes:
-      "Middleton polyurethane molder. The custom-molded polyurethane page prints no minimum order quantity and names prototypes, small runs, and full production. Custom molded and cast ML6 polyurethane, overmolding onto metals, plastics, or non-metallic substrates, and in-house mold making are published. CNC and manual machining support the work. Custom parts can be molded onto pieces up to 18 inches in diameter and about 28 inches long. Sales engineering reviews dimensions, durometer, and application requirements at quote. This row uses urethane casting for molded polyurethane; a separate overmolding process is not in the catalog.",
+      "Middleton polyurethane molder. The custom-molded polyurethane page prints no minimum order quantity and names prototypes, small runs, and full production. Custom molded and cast ML6 polyurethane, overmolding onto metals, plastics, or non-metallic substrates, and in-house mold making are published. CNC and manual machining support the work. Custom parts can be molded onto pieces up to 18 inches in diameter and about 28 inches long. Sales engineering reviews dimensions, durometer, and application requirements at quote.",
     rfqExtra: ["Send dimensions, durometer, quantity, and whether the urethane overmolds onto metal, plastic, or another substrate."],
     websiteUrl: "https://www.meridianlab.com/",
     quoteMethod: "web-form",
@@ -1648,7 +1648,7 @@ export const extraShops: Shop[] = [
     materials: ["NiCd cells", "NiMH cells", "Lithium-ion cells", "18650 cells", "21700 cells"],
     sweetSpot: "Single custom battery packs with BMS matching, in-house spot welding, and load testing",
     notes:
-      "Willoughby custom battery-pack shop. The custom-pack page prints no minimum and says one pack for one machine is a job they take. Custom packs cover NiCd, NiMH, and lithium-ion, including 18650 and 21700 cells with a battery management system matched to the pack. Spot welding, load testing, and battery rebuilding run in the Willoughby shop. Spec review covers voltage, runtime, connector, charger, and how the equipment is used. Every pack is assembled and tested at that shop. This row uses metal fabrication for pack assembly; a battery process is not in the catalog.",
+      "Willoughby custom battery-pack shop. The custom-pack page prints no minimum and says one pack for one machine is a job they take. Custom packs cover NiCd, NiMH, and lithium-ion, including 18650 and 21700 cells with a battery management system matched to the pack. Spot welding, load testing, and battery rebuilding run in the Willoughby shop. Spec review covers voltage, runtime, connector, charger, and how the equipment is used. Every pack is assembled and tested at that shop.",
     rfqExtra: ["This is a battery-pack builder. Send chemistry, voltage, capacity, envelope, BMS or protection needs, and quantity."],
     websiteUrl: "https://bulldogbattery.com/",
     quoteMethod: "web-form",
@@ -1672,7 +1672,7 @@ export const extraShops: Shop[] = [
     tolerance: "Fiber laser metal cutting to plus or minus 0.005 in.",
     sweetSpot: "One-piece laser-cut and UV-printed metal panels, with engraving and assembly in the same facility",
     notes:
-      "Newcastle laser-cutting, UV-printing, engraving, and assembly shop. The services page prints order one part or one thousand, from prototypes to production, without setup fees. Fiber laser cutting of metals, CO2 cutting of non-metals, full-color UV printing on metal and other rigid materials, laser engraving, CNC bending, and assembly are published. Powder coating and anodizing are listed as finishing. The materials page says cutting, printing, and finishing happen in the facility. Files are reviewed before the quote. A street was not on the pages checked. This row uses finishing for UV printing, powder coat, and anodizing.",
+      "Newcastle laser-cutting, UV-printing, engraving, and assembly shop. The services page prints order one part or one thousand, from prototypes to production, without setup fees. Fiber laser cutting of metals, CO2 cutting of non-metals, full-color UV printing on metal and other rigid materials, laser engraving, CNC bending, and assembly are published. Powder coating and anodizing are listed as finishing. The materials page says cutting, printing, and finishing happen in the facility. Files are reviewed before the quote.",
     rfqExtra: ["Send DXF for cutting and layered AI or PDF artwork for UV print. Name material, thickness, finish, and quantity."],
     websiteUrl: "https://www.cutprintship.com/",
     acceptedFormats: ["AI", "PDF", "EPS", "SVG", "DXF", "DWG", "PNG", "TIFF", "JPG", "STL"],
@@ -1696,7 +1696,7 @@ export const extraShops: Shop[] = [
     materials: ["Metals", "Plastic", "Wood", "Rubber", "Black anodized aluminum"],
     sweetSpot: "No-minimum laser engraving and marking, plus industrial screen printing and pad printing",
     notes:
-      "Kenosha laser-marking and industrial-printing shop, started in 1993. The laser-engraving page prints no minimum lot size, from prototypes to large production runs. YAG, CO2, and fiber lasers engrave metals, plastic, and wood, including black anodized aluminum, on flat, curved, or recessed surfaces. Laser cutting is published for plastic, wood, rubber, adhesives, paper, and cardboard. Industrial screen printing and pad printing are also offered. In-house engineers fixture and tool the jobs. Same-day quotes and free samples are advertised. A street was not on the contact page. This row uses laser cutting for marking and cutting, and finishing for screen and pad printing; a marking process is not in the catalog.",
+      "Kenosha laser-marking and industrial-printing shop, started in 1993. The laser-engraving page prints no minimum lot size, from prototypes to large production runs. YAG, CO2, and fiber lasers engrave metals, plastic, and wood, including black anodized aluminum, on flat, curved, or recessed surfaces. Laser cutting is published for plastic, wood, rubber, adhesives, paper, and cardboard. Industrial screen printing and pad printing are also offered. In-house engineers fixture and tool the jobs. Same-day quotes and free samples are advertised.",
     rfqExtra: ["Name the substrate, mark method, artwork, and quantity. Ask for a sample mark on your material before the lot."],
     websiteUrl: "https://almtech.com/",
     quoteMethod: "web-form",
