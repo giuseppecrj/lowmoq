@@ -19,7 +19,7 @@ test("field notes validate and link the catalog", () => {
   assert.ok(bySlug.get("small-batch-plastics")?.links.some((link) => link.href === "/moq/50-plus"));
   assert.equal(bySlug.get("forty-eight-hour-rfq")?.title, "What to send a machine shop for a faster quote");
   assert.ok(bySlug.get("forty-eight-hour-rfq")?.links.some((link) => link.href === "/"));
-  assert.equal(fieldNotes.length, 15);
+  assert.equal(fieldNotes.length, 16);
   for (const slug of [
     "us-cnc-backlog-margin",
     "instant-quote-tolerance-trap",
@@ -361,6 +361,77 @@ test("field notes validate and link the catalog", () => {
   assert.equal(austin.mcpAuth, "keyless");
   assert.match(austin.agentNote ?? "", /Prices are estimates/);
   assert.match(austin.agentNote ?? "", /confirms price and timing before cutting/);
+  const resinNote = bySlug.get("resin-minimum-molding-moq");
+  assert.ok(resinNote);
+  assert.equal(resinNote.title, "The resin minimum behind your molding minimum");
+  assert.equal(resinNote.published, "2026-12-30");
+  assert.equal(resinNote.sources?.[0]?.href, "https://x.com/lucasme_12/status/2138051947878097228");
+  assert.equal(resinNote.sources?.[1]?.href, "https://x.com/astra_weii/status/2138268832074473684");
+  for (const href of [
+    "/shop/armstrong-rm",
+    "/shop/harbec",
+    "/shop/crescent-industries",
+    "/shop/allan-industries",
+    "/shop/uniflex",
+    "/find/short-run-us-injection-molding",
+    "/process/urethane-casting",
+    "/process/injection-molding",
+  ]) {
+    assert.ok(resinNote.links.some((link) => link.href === href), href);
+  }
+  const resinText = resinNote.sections.flatMap((section) => section.paragraphs).join(" ");
+  assert.match(resinText, /purveyor of polymers/);
+  assert.match(resinText, /our own personal pain in buying raw plastics for manufacturing/);
+  assert.match(resinText, /where a factory pays for far more resin than a new product run/);
+  assert.match(resinText, /the material certificate arrives with the shipment and the lot number matches the packaging/);
+  assert.match(resinText, /astra_weii on X/);
+  assert.match(resinText, /quantities from 1 to 5,000/);
+  assert.match(resinText, /rapid injection with cast tooling/);
+  assert.match(resinText, /ISO 9001:2015 is claimed/);
+  assert.match(resinText, /classifies it at 25/);
+  assert.match(resinText, /ISO 13485 and ITAR/);
+  assert.match(resinText, /classified at 100/);
+  assert.match(resinText, /Material CoC on request/);
+  assert.match(resinText, /FAI\/PPAP scoped per job/);
+  assert.match(resinText, /no strict minimum for cast urethane/);
+  assert.match(resinText, /2-4 weeks for runs of 1 to 10 units/);
+  for (const href of resinNote.links.map((link) => link.href)) {
+    assert.ok(paths.includes(href), href);
+  }
+  const armstrong = shops.find((shop) => shop.id === "armstrong-rm");
+  assert.ok(armstrong);
+  assert.equal(armstrong.city, "East Syracuse");
+  assert.equal(armstrong.state, "NY");
+  assert.match(armstrong.notes, /quantities from 1 to 5,000/);
+  assert.match(armstrong.notes, /rapid injection with cast tooling/);
+  assert.match(armstrong.notes, /ISO 9001:2015 is claimed/);
+  const harbec = shops.find((shop) => shop.id === "harbec");
+  assert.ok(harbec);
+  assert.equal(harbec.city, "Ontario");
+  assert.equal(harbec.state, "NY");
+  assert.equal(harbec.moqBasis, "classified");
+  assert.equal(harbec.minMoq, 25);
+  assert.match(harbec.notes, /medical and aerospace components/);
+  const crescent = shops.find((shop) => shop.id === "crescent-industries");
+  assert.ok(crescent);
+  assert.equal(crescent.city, "New Freedom");
+  assert.equal(crescent.state, "PA");
+  assert.equal(crescent.moqBasis, "classified");
+  assert.equal(crescent.minMoq, 100);
+  assert.match(crescent.notes, /ISO 13485 and ITAR are claimed/);
+  assert.match(crescent.notes, /cleanroom work/);
+  const allan = shops.find((shop) => shop.id === "allan-industries");
+  assert.ok(allan);
+  assert.equal(allan.city, "Kansas City");
+  assert.equal(allan.state, "MO");
+  assert.match(allan.notes, /Material CoC on request/);
+  assert.match(allan.notes, /FAI\/PPAP scoped per job/);
+  const uniflex = shops.find((shop) => shop.id === "uniflex");
+  assert.ok(uniflex);
+  assert.equal(uniflex.city, "Brighton");
+  assert.equal(uniflex.state, "MI");
+  assert.match(uniflex.notes, /no strict minimum order quantity/);
+  assert.match(uniflex.typicalLeadTime, /1-10 units: 2-4 weeks/);
   const article = articleJsonLd(fieldNotes[0]);
   assert.equal(article["@type"], "Article");
   assert.match(String(article.url), /^https:\/\/lowmoq.org\/blog\//);

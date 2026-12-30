@@ -744,6 +744,64 @@ export const fieldNotes = [
       },
     ],
   },
+  {
+    slug: "resin-minimum-molding-moq",
+    title: "The resin minimum behind your molding minimum",
+    dek: "A molder's piece minimum often starts upstream, with how the plastic gets bought. For regulated parts, the paperwork has to travel with the pellets.",
+    published: "2026-12-30",
+    sources: [
+      {
+        href: "https://x.com/lucasme_12/status/2138051947878097228",
+        label: "Lucas Medal on buying raw plastics, X",
+      },
+      {
+        href: "https://x.com/astra_weii/status/2138268832074473684",
+        label: "astra_weii reply on resin MOQs and lot certs, X",
+      },
+    ],
+    links: [
+      { href: "/shop/armstrong-rm", label: "Armstrong RM" },
+      { href: "/shop/harbec", label: "Harbec" },
+      { href: "/shop/crescent-industries", label: "Crescent Industries" },
+      { href: "/shop/allan-industries", label: "Allan Industries" },
+      { href: "/shop/uniflex", label: "Uniflex" },
+      { href: "/find/short-run-us-injection-molding", label: "Short-run US injection molding" },
+      { href: "/process/urethane-casting", label: "Urethane casting" },
+      { href: "/process/injection-molding", label: "Injection molding" },
+    ],
+    sections: [
+      {
+        heading: "Where the number comes from",
+        paragraphs: [
+          "Lucas Medal, who calls himself a \"purveyor of polymers\" on X, started Blue Ocean Materials this year out of what he describes as \"our own personal pain in buying raw plastics for manufacturing.\" In the replies, astra_weii on X, whose bio describes field notes on China sourcing, named the part small buyers feel: minimum order quantities \"where a factory pays for far more resin than a new product run\" needs.",
+          "That is the hidden line in many short-run molding quotes. When you ask for a specific grade in a specific color, the molder buys it in whatever package the distributor sells. Your run might use a fraction of it. The rest sits on a shelf, gets written off, or gets folded into your unit price. Add the material burned while the press is purged and the process is dialed in, and a small order can pay for more plastic than it ships.",
+          "So a high minimum is not always about press time or tooling. Sometimes it is just the bag.",
+        ],
+      },
+      {
+        heading: "Questions that move the number",
+        paragraphs: [
+          "Before you accept a molder's MOQ, ask what sets it: whether the minimum is driven by press time, tooling, or material; whether they stock a grade close to your spec, in natural or black, that you could switch to; whether you can buy and consign the resin yourself; and, if they buy it, who keeps the leftover and whether it is on your invoice.",
+          "A shop that can run a resin it already has on the floor can often quote lower quantities without changing anything else. That is a spec decision you control, and it is worth making before you lock the drawing.",
+        ],
+      },
+      {
+        heading: "Certs that match the lot",
+        paragraphs: [
+          "The same reply names the second trap for aerospace and medical work: fast material only helps if \"the material certificate arrives with the shipment and the lot number matches the packaging.\" A fast part with a cert that cannot be traced to the bag it came from is a part you may not be able to use.",
+          "Put it in the RFQ, not after the PO. Ask for a certificate of conformance that names the resin grade and lot, and say whether you need a first article report.",
+        ],
+      },
+      {
+        heading: "Where to start in the catalog",
+        paragraphs: [
+          "Published specs from LOWMOQ listings: Armstrong RM (/shop/armstrong-rm) in East Syracuse, NY publishes quantities from 1 to 5,000 and lists rapid injection with cast tooling. ISO 9001:2015 is claimed. Harbec (/shop/harbec) in Ontario, NY lists certifications covering injection molding of medical and aerospace components. No piece minimum is published, so LOWMOQ classifies it at 25. Crescent Industries (/shop/crescent-industries) in New Freedom, PA claims ISO 13485 and ITAR and lists cleanroom work. No piece minimum is published; classified at 100.",
+          "If the run is small enough that molding does not pay yet, Allan Industries (/shop/allan-industries) in Kansas City, MO publishes Material CoC on request and FAI/PPAP scoped per job for printed parts. Uniflex (/shop/uniflex) in Brighton, MI prints no strict minimum for cast urethane and lists 2-4 weeks for runs of 1 to 10 units.",
+          "Compare the rest on short-run US injection molding (/find/short-run-us-injection-molding) and urethane casting (/process/urethane-casting). Whoever you pick, ask what sets the minimum before you negotiate it.",
+        ],
+      },
+    ],
+  },
 ] satisfies FieldNote[];
 
 export function fieldNoteBySlug(slug: string): FieldNote | undefined {
