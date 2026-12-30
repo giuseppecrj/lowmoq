@@ -1,6 +1,7 @@
 process.env.LOWMOQ_PGLITE = "memory";
 
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import test from "node:test";
 import { POST as sourcing } from "../src/app/api/sourcing/route";
 import { closeLocalDb, sql } from "../src/lib/db";
@@ -16,6 +17,16 @@ const body = {
   locationCerts: "AS9100, Midwest",
   cadUrl: "https://example.com/enclosure.step",
 };
+
+test("shop pages offer a compact sourcing shortlist link in the body", async () => {
+  const source = await readFile(new URL("../src/app/shop/[slug]/page.tsx", import.meta.url), "utf8");
+  assert.match(source, /className="fine sourcing-line"/);
+  assert.match(source, /Want a few alternatives to this shop\?/);
+  assert.match(source, /href="\/sourcing"/);
+  assert.match(source, /Get a shortlist for \$149/);
+  assert.match(source, /Visit shop website/);
+  assert.match(source, /Request quote/);
+});
 
 test("sourcing request parser requires name, email, part, and quantity", () => {
   const missing = parseSourcingRequest({ email: "ada@example.com", part: "A bracket.", quantity: "4" });

@@ -1717,6 +1717,12 @@ dialog.sheet-dialog {
 
 .sourcing-line { margin-top: 10px; }
 
+.shop-page .sourcing-line {
+  margin-top: 16px;
+  max-width: 62ch;
+  line-height: 1.5;
+}
+
 .sourcing-confirm {
   margin: 12px 0 0;
   font-size: 15px;

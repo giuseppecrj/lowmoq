@@ -228,6 +228,10 @@ export default async function ShopPage({ params }: { params: Promise<Params> }) 
         <ShortlistButton shopId={shop.id} quiet />
         <ClaimForm shopId={shop.id} shopName={shop.name} quiet />
       </div>
+      <p className="fine sourcing-line">
+        Want a few alternatives to this shop? We&apos;ll find 3 to 5 US shops for your part.{" "}
+        <Link href="/sourcing">Get a shortlist for $149</Link>.
+      </p>
       <section id="request-quote">
         <h2>Request a quote</h2>
         <RfqBuilder shops={[shop]} catalog={shops} heading="" />
