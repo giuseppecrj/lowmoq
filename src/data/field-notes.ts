@@ -802,6 +802,68 @@ export const fieldNotes = [
       },
     ],
   },
+  {
+    slug: "copper-tariff-small-batch-quote",
+    title: "What the Jan. 1 copper tariff changes on a small-batch quote",
+    dek: "A 15% tariff on imported refined copper starts January 1, 2027 and doubles in 2028. US shops don't import cathode, but their copper and brass quotes can still move. What to ask before you sign.",
+    published: "2026-12-31",
+    sources: [
+      {
+        href: "https://www.whitehouse.gov/presidential-actions/2026/12/further-strengthening-actions-taken-to-adjust-imports-of-copper-into-the-united-states/",
+        label: "Copper proclamation, White House (Dec 30, 2026)",
+      },
+      {
+        href: "https://www.whitehouse.gov/fact-sheets/2026/12/fact-sheet-president-donald-j-trump-addresses-national-security-risks-by-protecting-the-american-copper-refining-industry/",
+        label: "Copper fact sheet, White House",
+      },
+      {
+        href: "https://x.com/Bobo_Hao_X/status/2138636687907430880",
+        label: "Bobo_Hao_X market recap flagging the tariff, X",
+      },
+    ],
+    links: [
+      { href: "/shop/sendcutsend", label: "SendCutSend" },
+      { href: "/shop/osh-cut", label: "OSH Cut" },
+      { href: "/shop/fotofab", label: "Fotofab" },
+      { href: "/shop/tech-etch", label: "Tech-Etch" },
+      { href: "/shop/bokers", label: "Boker's" },
+      { href: "/process/laser-cutting", label: "Laser cutting" },
+      { href: "/process/photochemical", label: "Photochemical" },
+      { href: "/process/stamping", label: "Stamping" },
+      { href: "/compare/sendcutsend-alternatives", label: "SendCutSend alternatives" },
+    ],
+    sections: [
+      {
+        heading: "What was signed",
+        paragraphs: [
+          "On December 30, 2026, the White House published a Section 232 proclamation that puts a 15 percent tariff on imported refined copper products listed in its Annex. It covers goods entered for consumption on or after 12:01 a.m. eastern time on January 1, 2027, and rises to 30 percent on January 1, 2028. The fact sheet says the scope includes copper alloys. The proclamation says the tariff is in addition to any other duties, and the fact sheet says Commerce will propose more copper derivative inclusions \"in the coming weeks.\" Certain copper products have carried a 50% Section 232 rate since July 2025.",
+        ],
+      },
+      {
+        heading: "Why a US shop's quote can move",
+        paragraphs: [
+          "A domestic laser house or machine shop is not importing cathode. It buys sheet, plate, and bar from mills and distributors, and their feedstock is refined copper and alloy. When the import price of that feedstock rises, domestic prices have room to follow. Nothing in the proclamation sets what your shop pays for copper sheet next week. It does mean a copper or brass quote dated in December may not hold in January, and a 2027 quote may not hold in 2028.",
+        ],
+      },
+      {
+        heading: "What to ask before you sign the PO",
+        paragraphs: [
+          "Ask how long the quote is valid, and whether material is priced at quote or at order. Ask whether your alloy and gauge are already on the floor, because stock in the building was bought before the tariff. Ask whether there is a material escalation clause, and what it is tied to.",
+          "If you need the same part all of 2027, ask whether one larger lot now beats two runs on either side of the 30 percent step. Weigh that against the cash it ties up. Ask whether the part needs copper at all. If it is structure, not a current or heat path, ask the shop if aluminum or steel would do the job.",
+        ],
+      },
+      {
+        heading: "Copper and brass shops in the catalog",
+        paragraphs: [
+          "In a December 31, 2026 snapshot, 20 of 110 LOWMOQ listings name copper, brass, bronze, or beryllium copper in materials or notes. Five of those rows:",
+          "SendCutSend (/shop/sendcutsend) in Reno, NV lists brass and copper. The listing records no minimum and a published floor of 1. Cutting runs about 1–4 business days. OSH Cut (/shop/osh-cut) in Spanish Fork, UT lists copper and brass, with no minimum on the listing, and standard prototype laser work in about 3 business days.",
+          "Fotofab (/shop/fotofab) in Chicago etches copper alloys. The listing says the minimum order is two sheets, not two pieces, and 10 business days is standard. No piece minimum is published, so LOWMOQ classifies the floor. Tech-Etch (/shop/tech-etch) in Plymouth, MA lists beryllium copper. Its Innovation Center quotes flat parts in 2–5 days. A piece number was not published, so that floor is classified as well.",
+          "Boker's (/shop/bokers) in Minneapolis stamps brass and copper washers and shims. The listing records a published minimum run of 25 from the stamping page, and notes that the washer FAQ prints a minimum of 100, with smaller deliveries on request.",
+          "For more, browse laser cutting (/process/laser-cutting), photochemical etching (/process/photochemical), stamping (/process/stamping), or SendCutSend alternatives (/compare/sendcutsend-alternatives).",
+        ],
+      },
+    ],
+  },
 ] satisfies FieldNote[];
 
 export function fieldNoteBySlug(slug: string): FieldNote | undefined {

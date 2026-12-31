@@ -19,7 +19,7 @@ test("field notes validate and link the catalog", () => {
   assert.ok(bySlug.get("small-batch-plastics")?.links.some((link) => link.href === "/moq/50-plus"));
   assert.equal(bySlug.get("forty-eight-hour-rfq")?.title, "What to send a machine shop for a faster quote");
   assert.ok(bySlug.get("forty-eight-hour-rfq")?.links.some((link) => link.href === "/"));
-  assert.equal(fieldNotes.length, 16);
+  assert.equal(fieldNotes.length, 17);
   for (const slug of [
     "us-cnc-backlog-margin",
     "instant-quote-tolerance-trap",
@@ -432,6 +432,79 @@ test("field notes validate and link the catalog", () => {
   assert.equal(uniflex.state, "MI");
   assert.match(uniflex.notes, /no strict minimum order quantity/);
   assert.match(uniflex.typicalLeadTime, /1-10 units: 2-4 weeks/);
+  const copperNote = bySlug.get("copper-tariff-small-batch-quote");
+  assert.ok(copperNote);
+  assert.equal(copperNote.title, "What the Jan. 1 copper tariff changes on a small-batch quote");
+  assert.equal(copperNote.published, "2026-12-31");
+  assert.equal(
+    copperNote.sources?.[0]?.href,
+    "https://www.whitehouse.gov/presidential-actions/2026/12/further-strengthening-actions-taken-to-adjust-imports-of-copper-into-the-united-states/",
+  );
+  assert.equal(
+    copperNote.sources?.[1]?.href,
+    "https://www.whitehouse.gov/fact-sheets/2026/12/fact-sheet-president-donald-j-trump-addresses-national-security-risks-by-protecting-the-american-copper-refining-industry/",
+  );
+  assert.equal(copperNote.sources?.[2]?.href, "https://x.com/Bobo_Hao_X/status/2138636687907430880");
+  assert.equal(copperNote.sources?.[2]?.label, "Bobo_Hao_X market recap flagging the tariff, X");
+  for (const href of [
+    "/shop/sendcutsend",
+    "/shop/osh-cut",
+    "/shop/fotofab",
+    "/shop/tech-etch",
+    "/shop/bokers",
+    "/process/laser-cutting",
+    "/process/photochemical",
+    "/process/stamping",
+    "/compare/sendcutsend-alternatives",
+  ]) {
+    assert.ok(copperNote.links.some((link) => link.href === href), href);
+    assert.ok(paths.includes(href), href);
+  }
+  const copperText = copperNote.sections.flatMap((section) => section.paragraphs).join(" ");
+  assert.match(copperText, /15 percent tariff on imported refined copper products listed in its Annex/);
+  assert.match(copperText, /12:01 a\.m\. eastern time on January 1, 2027/);
+  assert.match(copperText, /30 percent on January 1, 2028/);
+  assert.match(copperText, /includes copper alloys/);
+  assert.match(copperText, /in addition to any other duties/);
+  assert.match(copperText, /in the coming weeks/);
+  assert.match(copperText, /50% Section 232 rate since July 2025/);
+  assert.match(copperText, /20 of 110 LOWMOQ listings/);
+  const copperListings = shops.filter((shop) =>
+    /copper|brass|bronze/i.test(`${shop.materials.join(" ")} ${shop.notes}`),
+  );
+  assert.equal(shops.length, 110);
+  assert.equal(copperListings.length, 20);
+  const sendcutsend = shops.find((shop) => shop.id === "sendcutsend");
+  assert.ok(sendcutsend);
+  assert.ok(sendcutsend.materials.includes("Brass"));
+  assert.ok(sendcutsend.materials.includes("Copper"));
+  assert.equal(sendcutsend.moqBasis, "published");
+  assert.match(sendcutsend.notes, /No minimum/);
+  assert.match(sendcutsend.typicalLeadTime, /1–4 business days/);
+  const oshCut = shops.find((shop) => shop.id === "osh-cut");
+  assert.ok(oshCut);
+  assert.ok(oshCut.materials.includes("Copper"));
+  assert.ok(oshCut.materials.includes("Brass"));
+  assert.match(oshCut.notes, /No minimum/);
+  assert.match(oshCut.typicalLeadTime, /about 3 business days/);
+  const fotofab = shops.find((shop) => shop.id === "fotofab");
+  assert.ok(fotofab);
+  assert.ok(fotofab.materials.includes("Copper alloys"));
+  assert.equal(fotofab.moqBasis, "classified");
+  assert.match(fotofab.notes, /two sheets, not two pieces/);
+  assert.match(fotofab.typicalLeadTime, /10 business days standard/);
+  const techEtch = shops.find((shop) => shop.id === "tech-etch");
+  assert.ok(techEtch);
+  assert.ok(techEtch.materials.includes("Beryllium copper"));
+  assert.equal(techEtch.moqBasis, "classified");
+  assert.match(techEtch.typicalLeadTime, /flat parts 2–5 days/);
+  const bokers = shops.find((shop) => shop.id === "bokers");
+  assert.ok(bokers);
+  assert.ok(bokers.materials.includes("Brass"));
+  assert.ok(bokers.materials.includes("Copper"));
+  assert.equal(bokers.moqBasis, "published");
+  assert.equal(bokers.minMoq, 25);
+  assert.match(bokers.notes, /minimum run of 25/);
   const article = articleJsonLd(fieldNotes[0]);
   assert.equal(article["@type"], "Article");
   assert.match(String(article.url), /^https:\/\/lowmoq.org\/blog\//);
