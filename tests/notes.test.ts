@@ -183,7 +183,7 @@ test("field notes validate and link the catalog", () => {
   assert.match(maskingText, /MIL-A-8625 Type II Class 2 black/);
   assert.match(maskingText, /DWG and PDF/);
   const anodizingCount = shopsForProcess("anodizing").length;
-  assert.equal(anodizingCount, 18);
+  assert.equal(anodizingCount, 19);
   assert.match(maskingText, new RegExp(`The ${anodizingCount} US shops`));
   assert.match(maskingText, /filter all verified US floors/);
   const paths = publicPaths();
