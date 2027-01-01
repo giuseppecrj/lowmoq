@@ -169,6 +169,30 @@ const PAGES: FindPage[] = [
     ],
     match: (shop) => floor(shop) && shop.processes.includes("cnc-machining") && /AS9100/i.test(shop.notes),
   },
+  {
+    slug: "low-moq-us-laser-marking",
+    title: "US laser marking shops with a published low minimum",
+    description:
+      "US laser marking and engraving shops in the LOWMOQ catalog that publish a minimum of 10 or fewer. Unpublished minimums stay off this page.",
+    lede: "Laser-marking floors with a published minimum of 10 or fewer. Confirm the current floor, any dollar minimum, and the mark spec on the quote.",
+    guidance: [
+      "A published piece floor is separate from a dollar project minimum. Read the shop note for both.",
+      "Name the substrate, finish, mark content, and whether the part is flat, curved, or a tube.",
+    ],
+    faqs: [
+      {
+        question: "Does a missing minimum count as a low minimum?",
+        answer:
+          "No. This page lists shops that published a minimum of 10 or fewer. An unpublished minimum stays unpublished.",
+      },
+      {
+        question: "Are laser-cutting shops included?",
+        answer:
+          "Only when the shop also lists laser marking. Cutting and marking are separate processes on this index.",
+      },
+    ],
+    match: (shop) => floor(shop) && shop.processes.includes("laser-marking") && publishedAtMost(shop, 10),
+  },
 ];
 
 export function findShops(page: FindPage, list: Shop[] = shops): Shop[] {

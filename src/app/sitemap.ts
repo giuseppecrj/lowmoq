@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { absoluteUrl, publicPaths } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date("2026-12-31T00:00:00.000Z");
+  const lastModified = new Date("2027-01-01T00:00:00.000Z");
   return publicPaths().map((path) => ({
     url: absoluteUrl(path),
     lastModified,

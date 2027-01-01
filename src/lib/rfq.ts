@@ -18,6 +18,11 @@ const PROCESS_LINES: Record<ProcessId, string[]> = {
     "Laser: flag holes that are small relative to thickness. They may be drilled.",
     "Laser: say whether tabs or micro-joints are acceptable.",
   ],
+  "laser-marking": [
+    "Mark: name the substrate, finish, and whether the mark is a serial, logo, or data matrix.",
+    "Mark: say if the part is flat, curved, or a tube, and which face takes the mark.",
+    "Mark: send vector artwork and the quantity, plus a sample if the shop tests a first piece.",
+  ],
   waterjet: [
     "Waterjet: material and thickness, and which edges cannot accept taper.",
     "Waterjet: call out composites, rubber, or anything that cannot take heat.",

@@ -141,6 +141,8 @@ test("openapi, llms-full, find pages, and agents path are published", async () =
   assert.ok(paths.includes("/find/itar-low-moq-cnc"));
   assert.ok(paths.includes("/find/as9100-low-moq-machining"));
   assert.ok(paths.includes("/find/no-minimum-us-pcb-assembly"));
+  assert.ok(paths.includes("/find/low-moq-us-laser-marking"));
+  assert.ok(paths.includes("/process/laser-marking"));
 });
 
 test("partsbadger metadata leads with published facts", () => {
@@ -190,6 +192,7 @@ test("agents and find pages publish canonical metadata", async () => {
   assert.deepEqual(params.sort(), [
     "as9100-low-moq-machining",
     "itar-low-moq-cnc",
+    "low-moq-us-laser-marking",
     "no-minimum-us-pcb-assembly",
     "prototype-sheet-metal-under-50",
     "short-run-us-injection-molding",
