@@ -472,8 +472,8 @@ test("field notes validate and link the catalog", () => {
   const copperListings = shops.filter((shop) =>
     /copper|brass|bronze/i.test(`${shop.materials.join(" ")} ${shop.notes}`),
   );
-  assert.equal(shops.length, 110);
-  assert.equal(copperListings.length, 20);
+  assert.equal(shops.length, 113);
+  assert.equal(copperListings.length, 23);
   const sendcutsend = shops.find((shop) => shop.id === "sendcutsend");
   assert.ok(sendcutsend);
   assert.ok(sendcutsend.materials.includes("Brass"));

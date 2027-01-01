@@ -2,6 +2,7 @@ export const PROCESSES = [
   { id: "cnc-machining", label: "CNC machining", short: "CNC" },
   { id: "sheet-metal", label: "Sheet metal", short: "SHEET" },
   { id: "laser-cutting", label: "Laser cutting", short: "LASER" },
+  { id: "laser-marking", label: "Laser marking", short: "MARK" },
   { id: "waterjet", label: "Waterjet", short: "WJET" },
   { id: "stamping", label: "Stamping", short: "STAMP" },
   { id: "photochemical", label: "Photochemical", short: "ETCH" },
@@ -28,7 +29,7 @@ export const PROCESS_GROUPS: { label: string; ids: ProcessId[] }[] = [
   { label: "Molding", ids: ["injection-molding", "urethane-casting", "silicone", "casting"] },
   { label: "Additive", ids: ["3d-printing"] },
   { label: "Electronics", ids: ["pcb"] },
-  { label: "Finish & shop", ids: ["anodizing", "woodworking", "ceramics", "soft-goods"] },
+  { label: "Finish & shop", ids: ["laser-marking", "anodizing", "woodworking", "ceramics", "soft-goods"] },
 ];
 
 export const REGIONS = [

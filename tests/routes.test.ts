@@ -119,6 +119,11 @@ test("every process is in a group and public paths are unique", () => {
   assert.ok(paths.includes("/shop/batteryspace"));
   assert.ok(paths.includes("/shop/korzon-screen-printing"));
   assert.ok(paths.includes("/shop/arz-machining"));
+  assert.ok(paths.includes("/shop/a-to-z-engraving"));
+  assert.ok(paths.includes("/shop/abc-laser-engraving"));
+  assert.ok(paths.includes("/shop/highland-rim-engraving"));
+  assert.ok(paths.includes("/process/laser-marking"));
+  assert.ok(paths.includes("/find/low-moq-us-laser-marking"));
   assert.equal(paths.includes("/state/"), false);
   assert.ok(paths.includes(`/shop/${shops[0]?.id}`));
   assert.equal(paths.some((path) => path.startsWith("/desk") || path.startsWith("/api")), false);

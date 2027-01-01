@@ -7,7 +7,7 @@ import { validateShops } from "../src/lib/shop-schema";
 
 test("directory has a real verified set and no invented social proof", () => {
   assert.deepEqual(validateShops(shops), []);
-  assert.equal(shops.length, 110);
+  assert.equal(shops.length, 113);
   assert.ok(
     shops.every(
       (shop) =>
@@ -21,7 +21,8 @@ test("directory has a real verified set and no invented social proof", () => {
         shop.lastVerified === "2026-12-28" ||
         shop.lastVerified === "2026-12-29" ||
         shop.lastVerified === "2026-12-30" ||
-        shop.lastVerified === "2026-12-31",
+        shop.lastVerified === "2026-12-31" ||
+        shop.lastVerified === "2027-01-01",
     ),
   );
   for (const id of ["chatelet-manufacturing", "poeller-precision", "acclaim-aerospace", "cyber-city-circuits"]) {
@@ -98,6 +99,14 @@ test("directory has a real verified set and no invented social proof", () => {
     assert.ok(shop, id);
     assert.equal(shop.lastVerified, "2026-12-31");
     assert.equal(shop.moqBasis, "classified");
+  }
+  for (const id of ["a-to-z-engraving", "abc-laser-engraving", "highland-rim-engraving"]) {
+    const shop = shops.find((item) => item.id === id);
+    assert.ok(shop, id);
+    assert.equal(shop.lastVerified, "2027-01-01");
+    assert.equal(shop.moqBasis, "published");
+    assert.equal(shop.minMoq, 1);
+    assert.ok(shop.processes.includes("laser-marking"));
   }
   assert.equal(shops.some((shop) => shop.id === "craftcloud" || shop.id === "ponoko" || shop.id === "traceframe"), false);
   const frontPanel = shops.find((shop) => shop.id === "front-panel-express");

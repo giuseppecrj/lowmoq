@@ -4,6 +4,7 @@ const PATHS: Record<ProcessId, string> = {
   "cnc-machining": "M4 14h8M6 10h4M8 4v12M14 6h6v8h-6z",
   "sheet-metal": "M4 8h16v3H4zM4 13h16v3H4z",
   "laser-cutting": "M5 19 19 5M8 5h3M5 8v3",
+  "laser-marking": "M5 7h14v10H5zM8 12h8M8 15h5",
   waterjet: "M12 4v8M8 16c0 2 8 2 8 0M7 12h10",
   stamping: "M6 6h12v4H6zM9 10v8h6v-8",
   photochemical: "M5 7h14v10H5zM8 10h8M8 13h5",
