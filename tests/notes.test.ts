@@ -19,7 +19,7 @@ test("field notes validate and link the catalog", () => {
   assert.ok(bySlug.get("small-batch-plastics")?.links.some((link) => link.href === "/moq/50-plus"));
   assert.equal(bySlug.get("forty-eight-hour-rfq")?.title, "What to send a machine shop for a faster quote");
   assert.ok(bySlug.get("forty-eight-hour-rfq")?.links.some((link) => link.href === "/"));
-  assert.equal(fieldNotes.length, 17);
+  assert.equal(fieldNotes.length, 18);
   for (const slug of [
     "us-cnc-backlog-margin",
     "instant-quote-tolerance-trap",
@@ -505,6 +505,66 @@ test("field notes validate and link the catalog", () => {
   assert.equal(bokers.moqBasis, "published");
   assert.equal(bokers.minMoq, 25);
   assert.match(bokers.notes, /minimum run of 25/);
+  const blanketNote = bySlug.get("blanket-po-vs-extra-stock");
+  assert.ok(blanketNote);
+  assert.equal(blanketNote.title, "The extra parts on the shelf aren't free");
+  assert.equal(blanketNote.published, "2027-01-01");
+  assert.equal(blanketNote.sourceHref, "https://x.com/MFG_SMB/status/2138696684192358529");
+  for (const href of [
+    "/shop/partsbadger",
+    "/shop/armstrong-rm",
+    "/shop/front-panel-express",
+    "/shop/poeller-precision",
+    "/process/cnc-machining",
+    "/compare/xometry-alternatives",
+    "/blog/lot-charge-step-only-rfq",
+  ]) {
+    assert.ok(blanketNote.links.some((link) => link.href === href), href);
+    assert.ok(paths.includes(href), href);
+  }
+  const blanketText = blanketNote.sections.flatMap((section) => section.paragraphs).join(" ");
+  assert.match(blanketText, /about \$80k of aluminum manifolds that we scrapped/);
+  assert.match(
+    blanketText,
+    /The idea of running out a bit of extra stock and holding parts on your shelf that are not on a blanket PO is just adding risk and overhead/,
+  );
+  assert.match(blanketText, /a product line that they stopped making/);
+  assert.match(blanketText, /fills down time/);
+  assert.match(blanketText, /sometimes it works for 5 or 10 years/);
+  assert.match(
+    blanketText,
+    /how much you can work an agreement out with your customer that they will buy before any revisions or product line cancellations/,
+  );
+  assert.match(blanketText, /quantities from 1 to 100,000 or more/);
+  assert.match(blanketText, /ISO 9001:2015 and AS9100D are claimed/);
+  assert.match(blanketText, /quantities from 1 to 5,000 across casting, RIM, and CNC/);
+  assert.match(blanketText, /no production minimum/);
+  assert.match(blanketText, /volume discounts starting at five of the same design/);
+  assert.match(blanketText, /5 business days for orders up to \$2,000/);
+  assert.match(blanketText, /run by one machinist/);
+  assert.match(blanketText, /within one business day/);
+  const partsbadger = shops.find((shop) => shop.id === "partsbadger");
+  assert.ok(partsbadger);
+  assert.equal(partsbadger.city, "Cedarburg");
+  assert.equal(partsbadger.state, "WI");
+  assert.match(partsbadger.notes, /quantities from 1 to 100,000 or more/);
+  assert.match(partsbadger.notes, /ISO 9001:2015 and AS9100D are claimed/);
+  assert.equal(armstrong.city, "East Syracuse");
+  assert.equal(armstrong.state, "NY");
+  assert.match(armstrong.notes, /quantities from 1 to 5,000/);
+  assert.ok(armstrong.processes.includes("casting"));
+  assert.match(armstrong.notes, /RIM polyurethane/);
+  assert.ok(armstrong.processes.includes("cnc-machining"));
+  assert.equal(panels.city, "Kent");
+  assert.equal(panels.state, "WA");
+  assert.match(panels.notes, /No production minimum/);
+  assert.match(panels.notes, /Volume discounts start at five of the same design/);
+  assert.match(panels.typicalLeadTime, /5 business days for orders up to \$2,000/);
+  assert.equal(poeller.city, "Lake City");
+  assert.equal(poeller.state, "MN");
+  assert.match(poeller.notes, /run by one machinist/);
+  assert.match(poeller.notes, /one-off prototype or a production run/);
+  assert.match(poeller.typicalLeadTime, /within one business day/);
   const article = articleJsonLd(fieldNotes[0]);
   assert.equal(article["@type"], "Article");
   assert.match(String(article.url), /^https:\/\/lowmoq.org\/blog\//);

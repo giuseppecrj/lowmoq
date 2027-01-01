@@ -45,6 +45,7 @@ test("every process is in a group and public paths are unique", () => {
   assert.ok(paths.includes("/blog/clean-drc-not-fab-ready-pcb"));
   assert.ok(paths.includes("/blog/ai-cad-quote-desk"));
   assert.ok(paths.includes("/blog/resin-minimum-molding-moq"));
+  assert.ok(paths.includes("/blog/blanket-po-vs-extra-stock"));
   assert.ok(paths.includes("/find/short-run-us-injection-molding"));
   assert.ok(paths.includes("/process/urethane-casting"));
   assert.ok(paths.includes("/process/injection-molding"));
