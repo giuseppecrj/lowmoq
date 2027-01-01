@@ -864,6 +864,59 @@ export const fieldNotes = [
       },
     ],
   },
+  {
+    slug: "blanket-po-vs-extra-stock",
+    title: "The extra parts on the shelf aren't free",
+    dek: "A machine shop owner scrapped about $80k of aluminum manifolds nobody had ordered. Here is how to buy the setup savings without owning the shelf.",
+    published: "2027-01-01",
+    sourceHref: "https://x.com/MFG_SMB/status/2138696684192358529",
+    sourceLabel: "Russell Winter on extra stock and blanket POs, X",
+    links: [
+      { href: "/shop/partsbadger", label: "PartsBadger" },
+      { href: "/shop/armstrong-rm", label: "Armstrong RM" },
+      { href: "/shop/front-panel-express", label: "Front Panel Express" },
+      { href: "/shop/poeller-precision", label: "Poeller Precision" },
+      { href: "/process/cnc-machining", label: "CNC machining" },
+      { href: "/compare/xometry-alternatives", label: "Xometry alternatives" },
+      { href: "/blog/lot-charge-step-only-rfq", label: "The lot charge, and the STEP file with no drawing" },
+    ],
+    sections: [
+      {
+        heading: "$80k of parts nobody ordered",
+        paragraphs: [
+          'On Dec. 31, Russell Winter (MFG_SMB on X), who describes himself as a small machine shop owner and 3rd gen tool & die maker, posted a photo of a scrap pile: "about $80k of aluminum manifolds that we scrapped." His lesson was blunt: "The idea of running out a bit of extra stock and holding parts on your shelf that are not on a blanket PO is just adding risk and overhead." Asked what happened, he said he thinks it was "a product line that they stopped making."',
+          "That is a shop-side story, but the buyer is half of it.",
+        ],
+      },
+      {
+        heading: 'Why "run a few extra" feels free',
+        paragraphs: [
+          'On a small-batch job most of the cost is setup: programming, fixturing, first article. Once the part is dialed in, the next 50 pieces are cheap. So running 200 when the PO says 50 looks like a win for both sides. The shop fills idle spindle time and the buyer gets a lower unit price next time. Winter admits it "fills down time" and that "sometimes it works for 5 or 10 years."',
+          "The failure mode is a revision or a cancellation. Parts cut to rev B are scrap the day rev C ships, and parts with no PO behind them belong to nobody on paper. The shop eats it, or the next quote quietly prices that risk in.",
+        ],
+      },
+      {
+        heading: "Ask for a blanket PO instead",
+        paragraphs: [
+          "A blanket PO commits to a total quantity and a unit price over a period, then releases parts in scheduled lots. The shop can buy material and plan setups against a real number. You only own what the paper says you own.",
+          'Winter\'s rule for how much to commit: "how much you can work an agreement out with your customer that they will buy before any revisions or product line cancellations." Put these five lines in the RFQ: Expected total quantity over 12 months, and the release size you want. The revision status, and whether a change is likely. Who owns finished parts if the revision changes mid-blanket. What you pay for material already bought or cut if you cancel. Whether the shop may run ahead of releases at all. If yes, how many, and whose shelf.',
+          "If the design is still moving, don't commit. Buy the release you need and pay the setup. That is what the lot charge (/blog/lot-charge-step-only-rfq) is for.",
+        ],
+      },
+      {
+        heading: "Where to quote it",
+        paragraphs: [
+          "Published specs from LOWMOQ listings (catalog snapshot, Jan. 1, 2027):",
+          "PartsBadger (/shop/partsbadger) in Cedarburg, WI publishes quantities from 1 to 100,000 or more. ISO 9001:2015 and AS9100D are claimed. Big enough to quote a 12-month blanket.",
+          "Armstrong RM (/shop/armstrong-rm) in East Syracuse, NY publishes quantities from 1 to 5,000 across casting, RIM, and CNC. Useful if a manifold could become a casting plus finish machining later.",
+          "Front Panel Express (/shop/front-panel-express) in Kent, WA publishes no production minimum, volume discounts starting at five of the same design, and 5 business days for orders up to $2,000. Small releases stay cheap without a shelf.",
+          "Poeller Precision (/shop/poeller-precision) in Lake City, MN is run by one machinist and names both one-off prototypes and production runs. A quote comes back within one business day. With one person's capacity, a release schedule matters more, not less.",
+          "Compare more on CNC machining (/process/cnc-machining) and Xometry alternatives (/compare/xometry-alternatives).",
+          "Price the release schedule, not the shelf.",
+        ],
+      },
+    ],
+  },
 ] satisfies FieldNote[];
 
 export function fieldNoteBySlug(slug: string): FieldNote | undefined {
